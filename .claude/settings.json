@@ -11,7 +11,5 @@
         ],
         "deny": ["Write(node_modules/**)", "Bash(rm -rf *)", "Bash(sudo *)"]
     },
-    "model": {
-        "default": "claude-sonnet-4-20250514"
-    }
+    "model": "openai/gpt-5.2-codex"
 }
