@@ -48,11 +48,11 @@ npm run lint         # ESLint 검사
 import { memo } from 'react';
 
 interface Props {
-  // props 정의
+    // props 정의
 }
 
 export const ComponentName = memo(({ prop }: Props) => {
-  return <div>...</div>;
+    return <div>...</div>;
 });
 
 ComponentName.displayName = 'ComponentName';
@@ -67,8 +67,10 @@ ComponentName.displayName = 'ComponentName';
  * @returns 반환값 설명
  */
 export function useHookName(param: Type) {
-  // 구현
-  return { /* ... */ };
+    // 구현
+    return {
+        /* ... */
+    };
 }
 ```
 
@@ -79,10 +81,10 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 describe('ComponentName', () => {
-  it('should render correctly', () => {
-    render(<ComponentName />);
-    expect(screen.getByText('...')).toBeInTheDocument();
-  });
+    it('should render correctly', () => {
+        render(<ComponentName />);
+        expect(screen.getByText('...')).toBeInTheDocument();
+    });
 });
 ```
 
@@ -90,4 +92,5 @@ describe('ComponentName', () => {
 
 - ARIA 속성은 불리언 값 사용 (`aria-pressed={true}` not `"true"`)
 - 인라인 스타일 최소화, CSS 클래스 사용 권장
+- 커뮤니케이션은 한국어만 사용 (설명, 질문, 응답 포함)
 - 한국어 UI, 영어 코드/변수명
