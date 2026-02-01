@@ -97,7 +97,7 @@ const TemplateEditor = memo((props: TemplateEditorProps) => {
                 </div>
             )}
 
-            <div className="mt-8 space-y-8">
+            <div className="mt-8 space-y-4">
                 <TemplateItemsPanel
                     items={template.items || []}
                     usesWeights={usesWeights}

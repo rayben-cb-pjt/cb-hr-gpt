@@ -53,7 +53,7 @@ export const SummaryStep = memo(({ template, draft, teams, members }: SummarySte
 
     return (
         <div className="space-y-6 max-w-2xl mx-auto">
-            <div className="text-center mb-8">
+            <div className="text-center mb-4">
                 <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" weight="fill" />
                 <h3 className="text-xl font-bold text-slate-800">평가 캠페인 생성 준비 완료!</h3>
                 <p className="text-slate-500 mt-1">아래 내용을 확인하고 평가를 시작하세요.</p>

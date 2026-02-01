@@ -16,11 +16,24 @@ import { EvaluationAssignment, EvaluationCampaign } from './firestoreEvaluationT
 
 const isE2EMock = import.meta.env.VITE_E2E_MOCK_DATA === 'true';
 
+const findExistingRecurringCampaignId = async (recurringKey: string) => {
+    const q = query(collection(db, 'evaluation_campaigns'), where('recurringKey', '==', recurringKey));
+    const snapshot = await getDocs(q);
+    const existing = snapshot.docs[0];
+    if (!existing) return null;
+    const data = existing.data() as EvaluationCampaign;
+    return data?.id || existing.id;
+};
+
 export const createCampaignRequest = async (
     campaignData: Omit<EvaluationCampaign, 'id' | 'createdAt' | 'updatedAt' | 'status' | 'totalTargets'>,
     assignments: Omit<EvaluationAssignment, 'id' | 'campaignId' | 'status' | 'progress'>[]
 ) => {
     if (isE2EMock) return 'mock-campaign-id';
+    if (campaignData.recurringKey) {
+        const existingId = await findExistingRecurringCampaignId(campaignData.recurringKey);
+        if (existingId) return existingId;
+    }
     const batch = writeBatch(db);
     const campaignRef = doc(collection(db, 'evaluation_campaigns'));
     const campaignId = campaignRef.id;

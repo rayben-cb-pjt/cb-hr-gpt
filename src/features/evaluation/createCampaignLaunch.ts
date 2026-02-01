@@ -34,6 +34,8 @@ export const buildLaunchData = ({
     const periodStart = formData.timing === 'now' ? today : formData.startDate;
     const periodEnd = formData.endDate;
 
+    const recurringKey = formData.isRecurring ? `${template.id}:${cycleKey}` : undefined;
+
     const campaignData: Omit<EvaluationCampaign, 'id' | 'createdAt' | 'updatedAt' | 'status' | 'totalTargets'> = {
         title: formData.name,
         type: template.type,
@@ -41,6 +43,11 @@ export const buildLaunchData = ({
         reportingCategory: formData.reportingCategory,
         evaluationType: formData.evaluationType,
         cycleKey,
+        recurringKey,
+        isRecurring: formData.isRecurring,
+        recurringType: formData.recurringType,
+        recurringStartDay: formData.recurringStartDay,
+        recurringDurationDays: formData.recurringDurationDays,
         periodStart,
         periodEnd,
         dueDate: periodEnd,

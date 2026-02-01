@@ -1,9 +1,8 @@
 import { getAvatarUrl } from '../../utils/avatarUtils';
-import { initialLibraryData } from './templates';
 import type { Evaluation } from '../types';
+import { initialLibraryData } from './templates';
 
-const monthlyPerformanceTemplate =
-    initialLibraryData.find((template) => template.id === 6) || initialLibraryData[0];
+const monthlyPerformanceTemplate = initialLibraryData.find((template) => template.id === 6) || initialLibraryData[0];
 
 export const initialEvaluationsData: Evaluation[] = [
     {
@@ -70,7 +69,7 @@ export const initialEvaluationsData: Evaluation[] = [
     },
     {
         id: 4,
-        name: '리더십 역량 진단',
+        name: '리더십 역량 평가',
         type: '다면평가',
         period: '연간',
         status: '완료',

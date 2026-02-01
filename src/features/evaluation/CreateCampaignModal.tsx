@@ -30,7 +30,7 @@ interface CreateCampaignModalProps {
 const STEPS = ['기본 정보', '템플릿 선택', '대상자 지정', '평가자 지정', '검토 및 시작'];
 
 const StepIndicator = memo(({ step }: { step: number }) => (
-    <ol className="flex items-center w-full text-sm font-medium text-center text-slate-500 mb-8">
+    <ol className="flex items-center w-full text-sm font-medium text-center text-slate-500 mb-4">
         {STEPS.map((s, index) => (
             <li
                 key={s}
@@ -163,7 +163,6 @@ const renderCampaignStepContent = ({
     }
 };
 
-
 const CampaignModalFooter = memo(
     ({
         step,
@@ -238,10 +237,7 @@ const CreateCampaignModal: React.FC<CreateCampaignModalProps> = memo(
             getSelectedMemberObjects,
         } = useCampaignForm({ onClose });
 
-        const selectedTargetMembers = useMemo(
-            () => getSelectedMemberObjects(teams),
-            [getSelectedMemberObjects, teams]
-        );
+        const selectedTargetMembers = useMemo(() => getSelectedMemberObjects(teams), [getSelectedMemberObjects, teams]);
 
         const peerAvailability = useMemo(
             () =>
@@ -254,8 +250,7 @@ const CreateCampaignModal: React.FC<CreateCampaignModalProps> = memo(
             [selectedTargetMembers, teams, formData.peerScope, raterGroups]
         );
 
-        const peerCountValid =
-            !requiresPeer || (formData.peerCount > 0 && peerAvailability.min >= formData.peerCount);
+        const peerCountValid = !requiresPeer || (formData.peerCount > 0 && peerAvailability.min >= formData.peerCount);
 
         const handleLaunch = useCallback(() => {
             const launchData = buildLaunchData({

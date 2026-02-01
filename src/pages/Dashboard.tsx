@@ -1,11 +1,11 @@
-import { Button, ErrorBoundary, PageHeader } from '@/components/common';
-import { ChartSection, InsightSection, StatCard } from '@/components/dashboard';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { currentUser, REPORTING_CATEGORY_OPTIONS } from '@/constants';
+import { ErrorBoundary } from '@/components/common';
+import { ChartSection, InsightSection } from '@/components/dashboard';
+import { ConversationalHeader } from '@/components/dashboard/ConversationalHeader';
+import { StatCard } from '@/components/dashboard/modern/StatCard';
+import { REPORTING_CATEGORY_OPTIONS } from '@/constants';
 import { useDashboardStats } from '@/hooks';
 import { exportDashboardToPDF } from '@/services/pdfExportService';
-import { DownloadSimple } from '@phosphor-icons/react';
+import { AlertCircle, BarChart3, TrendingUp, Users } from 'lucide-react';
 import React, { memo, useRef, useState } from 'react';
 
 const Dashboard: React.FC = memo(() => {
@@ -42,80 +42,88 @@ const Dashboard: React.FC = memo(() => {
         }
     };
 
+    // Helper to get icon for stat
+    const getStatIcon = (title: string) => {
+        if (title.includes('대상') || title.includes('인원')) return <Users size={18} />;
+        if (title.includes('완료') || title.includes('진행')) return <BarChart3 size={18} />;
+        if (title.includes('점수') || title.includes('평균')) return <TrendingUp size={18} />;
+        return <AlertCircle size={18} />;
+    };
+
     return (
-        <>
-            <PageHeader
-                title="성과 대시보드"
-                badge={
-                    isTeamLeader && (
-                        <span className="px-3 py-1 bg-primary/10 text-primary text-sm font-bold rounded-full">
-                            {scopeLabel}
-                        </span>
-                    )
-                }
-                description={`${currentUser.name}님, ${scopeSubtitle}`}
-                action={
-                    <Button variant="default" onClick={handleExportPDF} disabled={isExporting}>
-                        <DownloadSimple className="w-5 h-5 mr-2" weight="bold" />
-                        {isExporting ? 'PDF 생성 중...' : 'PDF 내보내기'}
-                    </Button>
-                }
+        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-8">
+            {/* Header / Controls Section - Unified Glass Panel */}
+            <ConversationalHeader
+                isTeamLeader={isTeamLeader}
+                reportingCategory={reportingCategory}
+                reportingCategoryOptions={reportingCategoryOptions}
+                onCategoryChange={setReportingCategory}
+                onExport={handleExportPDF}
+                isExporting={isExporting}
+                scopeLabel={scopeLabel}
             />
-            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <Label className="text-sm font-semibold text-slate-700">리포팅 분류 기준</Label>
-                    <p className="text-xs text-slate-500 mt-1">
-                        팀별 카테고리와 별개로 대시보드 집계를 위한 기준입니다.
-                    </p>
-                </div>
-                <div className="w-full sm:w-64">
-                    <Select value={reportingCategory} onValueChange={setReportingCategory}>
-                        <SelectTrigger>
-                            <SelectValue placeholder="리포팅 분류 선택" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {reportingCategoryOptions.map((option) => (
-                                <SelectItem key={option} value={option}>
-                                    {option}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                </div>
-            </div>
-            <div ref={dashboardRef}>
+
+            <div ref={dashboardRef} className="space-y-8">
+                {/* Stats Grid */}
                 <ErrorBoundary
-                    fallback={<div className="p-8 text-center text-slate-500">주요 지표를 불러올 수 없습니다.</div>}
+                    fallback={
+                        <div className="p-8 text-center text-slate-500 bg-white rounded-xl border border-dashed border-slate-300">
+                            주요 지표를 불러올 수 없습니다.
+                        </div>
+                    }
                 >
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mb-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {stats.map((stat) => (
-                            <StatCard key={stat.title} {...stat} isLoading={isLoading} />
+                            <StatCard
+                                key={stat.title}
+                                title={stat.title}
+                                value={isLoading ? '...' : stat.value}
+                                trend={stat.trend === 'up' ? 'up' : stat.trend === 'down' ? 'down' : undefined}
+                                trendValue={stat.trendValue}
+                                positive={stat.trend === 'up'}
+                                neutral={stat.trend === 'neutral'}
+                                icon={getStatIcon(stat.title)}
+                                className="shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
+                            />
                         ))}
                     </div>
                 </ErrorBoundary>
-                <ErrorBoundary
-                    fallback={<div className="p-8 text-center text-slate-500">차트 데이터를 불러올 수 없습니다.</div>}
-                >
-                    <ChartSection
-                        isTeamLeader={isTeamLeader}
-                        distributionData={distributionData}
-                        deptPerformanceData={deptPerformanceData}
-                        radarData={radarData}
-                        isLoading={isLoading}
-                    />
-                </ErrorBoundary>
-                <ErrorBoundary
-                    fallback={<div className="p-8 text-center text-slate-500">인사이트 정보를 불러올 수 없습니다.</div>}
-                >
-                    <InsightSection
-                        isTeamLeader={isTeamLeader}
-                        insights={insights}
-                        topPerformers={topPerformers}
-                        isLoading={isLoading}
-                    />
-                </ErrorBoundary>
+
+                {/* Main Content Sections */}
+                <div className="grid grid-cols-1 gap-8">
+                    <ErrorBoundary
+                        fallback={
+                            <div className="p-8 text-center text-slate-500 bg-white rounded-xl border border-dashed border-slate-300">
+                                차트 데이터를 불러올 수 없습니다.
+                            </div>
+                        }
+                    >
+                        <ChartSection
+                            isTeamLeader={isTeamLeader}
+                            distributionData={distributionData}
+                            deptPerformanceData={deptPerformanceData}
+                            radarData={radarData}
+                            isLoading={isLoading}
+                        />
+                    </ErrorBoundary>
+
+                    <ErrorBoundary
+                        fallback={
+                            <div className="p-8 text-center text-slate-500 bg-white rounded-xl border border-dashed border-slate-300">
+                                인사이트 정보를 불러올 수 없습니다.
+                            </div>
+                        }
+                    >
+                        <InsightSection
+                            isTeamLeader={isTeamLeader}
+                            insights={insights}
+                            topPerformers={topPerformers}
+                            isLoading={isLoading}
+                        />
+                    </ErrorBoundary>
+                </div>
             </div>
-        </>
+        </div>
     );
 });
 

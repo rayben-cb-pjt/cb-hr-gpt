@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern HR Dashboard Overview</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: #2463eb;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 text-white">
+<span class="material-symbols-outlined block text-2xl">grid_view</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">ModernHR</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg active-nav" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="text-sm font-medium">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full bg-primary hover:bg-primary/90 text-white py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg">person_add</span>
+                    Add Employee
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Top Navbar -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex-1 max-w-xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-500" placeholder="Search employees, tasks, or reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="text-xs font-semibold text-slate-900 dark:text-white leading-none">Alex Rivera</p>
+<p class="text-[10px] text-slate-500 font-medium mt-1 uppercase tracking-wider">HR Manager</p>
+</div>
+<div class="size-9 rounded-full bg-slate-200 bg-cover bg-center ring-2 ring-primary/10" data-alt="Professional portrait of HR manager Alex Rivera" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLU9raDFGrmLq8iwiL2MLuoj_DOcfugxUq7avdgGvdon-lmwWMjSza5x3MRiZ7k-XiTLJrIGMz7owq9SjSyGQTzWFK7dyA28_Mw-8puB-EV8FYHKMy03-QxEyAHAQwjSR-GXu9wMMfcvERP5KKuMjgp3i6QMbqknHcBSq_QRo1qvA40NoZp06oIcJ-UIDzX_UQZ64XtF9yG9q36wjLMVhFFY5HpddhqaGdt6hNcXlEIZUUPUcz_AWsofViqdo3eLfGgEaLTa-tgyU");'></div>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Page Title -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard Overview</h2>
+<p class="text-slate-500 text-sm mt-1">Welcome back, Alex. Here's what's happening today.</p>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 text-sm font-medium">Total Employees</span>
+<div class="size-10 bg-blue-50 dark:bg-blue-900/30 text-blue-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">group</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">1,248</h3>
+<span class="text-green-600 text-sm font-semibold flex items-center">
+<span class="material-symbols-outlined text-base">arrow_upward</span> 12%
+                            </span>
+</div>
+<p class="text-slate-400 text-xs mt-2">v.s. last month</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 text-sm font-medium">New Hires</span>
+<div class="size-10 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">24</h3>
+<span class="text-emerald-600 text-sm font-semibold">This Month</span>
+</div>
+<p class="text-slate-400 text-xs mt-2">Target: 30 hires</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 text-sm font-medium">Avg Performance</span>
+<div class="size-10 bg-amber-50 dark:bg-amber-900/30 text-amber-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">star</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">4.2</h3>
+<span class="text-slate-400 text-sm">/ 5.0</span>
+</div>
+<p class="text-slate-400 text-xs mt-2">Across 12 departments</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-slate-500 text-sm font-medium">Pending Approvals</span>
+<div class="size-10 bg-rose-50 dark:bg-rose-900/30 text-rose-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">timer</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-slate-900 dark:text-white">18</h3>
+<span class="bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-[10px] font-bold px-2 py-0.5 rounded-full ml-2">URGENT</span>
+</div>
+<p class="text-slate-400 text-xs mt-2">Leave &amp; Reimbursement</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Performance Trends Chart Area -->
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Performance Trends</h3>
+<p class="text-xs text-slate-500">Employee engagement &amp; output monthly overview</p>
+</div>
+<select class="text-xs font-semibold border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 py-1.5 pl-3 pr-8 focus:ring-primary/20">
+<option>Last 6 Months</option>
+<option>Last 12 Months</option>
+</select>
+</div>
+<div class="p-6">
+<div class="h-[300px] w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 300">
+<defs>
+<lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2463eb" stop-opacity="0.15"></stop>
+<stop offset="100%" stop-color="#2463eb" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid lines -->
+<line stroke="#e2e8f0" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#e2e8f0" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+<line stroke="#e2e8f0" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="250" y2="250"></line>
+<!-- Area Chart Path -->
+<path d="M0,250 L100,210 L200,230 L300,140 L400,160 L500,80 L600,100 L700,40 L800,60 L800,300 L0,300 Z" fill="url(#areaGradient)"></path>
+<!-- Line Chart Path -->
+<path d="M0,250 L100,210 L200,230 L300,140 L400,160 L500,80 L600,100 L700,40 L800,60" fill="none" stroke="#2463eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle cx="100" cy="210" fill="white" r="4" stroke="#2463eb" stroke-width="2"></circle>
+<circle cx="300" cy="140" fill="white" r="4" stroke="#2463eb" stroke-width="2"></circle>
+<circle cx="500" cy="80" fill="white" r="4" stroke="#2463eb" stroke-width="2"></circle>
+<circle cx="700" cy="40" fill="white" r="4" stroke="#2463eb" stroke-width="2"></circle>
+</svg>
+<div class="flex justify-between mt-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest px-2">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent Activity</h3>
+<p class="text-xs text-slate-500">Live updates from across the company</p>
+</div>
+<div class="p-0 flex-1 overflow-y-auto max-h-[400px]">
+<div class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Activity Item -->
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-4">
+<div class="size-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl">rocket_launch</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">New Onboarding</p>
+<p class="text-xs text-slate-500 mt-0.5">Jordan Smith joined the Design team as Senior UI Lead.</p>
+<p class="text-[10px] text-slate-400 font-medium mt-2">12 MINUTES AGO</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-4">
+<div class="size-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl">verified</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Leave Approved</p>
+<p class="text-xs text-slate-500 mt-0.5">Sarah Miller's vacation request for Oct 12-18 has been approved.</p>
+<p class="text-[10px] text-slate-400 font-medium mt-2">2 HOURS AGO</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-4">
+<div class="size-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl">edit_document</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Policy Update</p>
+<p class="text-xs text-slate-500 mt-0.5">The 'Remote Work Guidelines v2' was published by Legal.</p>
+<p class="text-[10px] text-slate-400 font-medium mt-2">5 HOURS AGO</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-4">
+<div class="size-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xl">celebration</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Work Anniversary</p>
+<p class="text-xs text-slate-500 mt-0.5">Happy 5-year anniversary to Michael Chen (Engineering)!</p>
+<p class="text-[10px] text-slate-400 font-medium mt-2">YESTERDAY</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/30 text-center">
+<button class="text-xs font-bold text-primary hover:underline">View All Notifications</button>
+</div>
+</div>
+</div>
+<!-- Footer / Quick Links (Optional but good for layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+<div class="flex items-center gap-4 bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/20">
+<span class="material-symbols-outlined text-primary">description</span>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Hiring Report Q3</h4>
+<p class="text-xs text-slate-500">Download PDF • 4.2 MB</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-primary/20 p-1.5 rounded-lg transition-colors">download</button>
+</div>
+<div class="flex items-center gap-4 bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/20">
+<span class="material-symbols-outlined text-primary">event_available</span>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Payroll Schedule</h4>
+<p class="text-xs text-slate-500">Next run: Oct 25, 2023</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-primary/20 p-1.5 rounded-lg transition-colors">visibility</button>
+</div>
+<div class="flex items-center gap-4 bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/20">
+<span class="material-symbols-outlined text-primary">forum</span>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Survey Feedback</h4>
+<p class="text-xs text-slate-500">14 new responses today</p>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-primary/20 p-1.5 rounded-lg transition-colors">arrow_forward</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

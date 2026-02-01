@@ -2,6 +2,7 @@
 
 **역할 이름:** 아틀라스 (Atlas)
 **파일 경로:** `.agent/roles/atlas.md`
+**모델:** GPT-5.2 Codex
 
 ## 개요
 

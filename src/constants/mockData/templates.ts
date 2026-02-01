@@ -7,27 +7,15 @@ const buildScoring = (scores: number[], descriptions: string[]) =>
         score,
     }));
 
-const scoring10 = buildScoring([10, 8, 6, 4, 2], [
-    '기대를 월등히 초과',
-    '기대를 상회',
-    '기대에 부합',
-    '기대에 미흡',
-    '개선 필요',
-]);
-const scoring20 = buildScoring([20, 16, 12, 8, 4], [
-    '목표 120% 이상 달성',
-    '목표 110% 이상 달성',
-    '목표 100% 이상 달성',
-    '목표 90% 이상 달성',
-    '목표 90% 미만',
-]);
-const scoring5 = buildScoring([5, 4, 3, 2, 1], [
-    '탁월',
-    '우수',
-    '양호',
-    '미흡',
-    '부족',
-]);
+const scoring10 = buildScoring(
+    [10, 8, 6, 4, 2],
+    ['기대를 월등히 초과', '기대를 상회', '기대에 부합', '기대에 미흡', '개선 필요']
+);
+const scoring20 = buildScoring(
+    [20, 16, 12, 8, 4],
+    ['목표 120% 이상 달성', '목표 110% 이상 달성', '목표 100% 이상 달성', '목표 90% 이상 달성', '목표 90% 미만']
+);
+const scoring5 = buildScoring([5, 4, 3, 2, 1], ['탁월', '우수', '양호', '미흡', '부족']);
 
 const cloneScoring = (scoring: EvaluationItem['scoring']) => scoring.map((entry) => ({ ...entry }));
 
@@ -51,8 +39,7 @@ export const initialLibraryData: EvaluationTemplate[] = [
         tags: ['하반기', '월별', '성과'],
         version: 1,
         questions: 10,
-        description:
-            '정성 70점(10점 x 7항목) + 정량 30점(20점 x 1항목, 5점 x 2항목)으로 월별 100점 만점 구성.',
+        description: '정성 70점(10점 x 7항목) + 정량 30점(20점 x 1항목, 5점 x 2항목)으로 월별 100점 만점 구성.',
         lastUpdated: '2024-08-01',
         author: '시스템',
         items: [
@@ -172,7 +159,7 @@ export const initialLibraryData: EvaluationTemplate[] = [
     },
     {
         id: 4,
-        name: '리더십 역량 진단',
+        name: '리더십 역량 평가',
         type: '리더십 평가',
         category: '리더십',
         tags: ['리더십'],

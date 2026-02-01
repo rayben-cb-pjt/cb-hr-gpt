@@ -17,7 +17,7 @@ export const StatCard: React.FC<StatCardProps> = memo(
     ({ icon: IconComponent, title, value, change, changeType, iconBgColor, isLoading = false }) => {
         if (isLoading) {
             return (
-                <div className="bg-card/50 backdrop-blur-sm border border-border rounded-[1.5rem] p-6 flex items-center space-x-6">
+                <div className="glass-panel rounded-3xl p-6 flex items-center space-x-6">
                     <Skeleton variant="circular" width={56} height={56} />
                     <div className="space-y-2 flex-1">
                         <Skeleton width={60} height={16} />
@@ -31,27 +31,31 @@ export const StatCard: React.FC<StatCardProps> = memo(
         const isPositive = changeType === 'positive';
 
         return (
-            <div className="bg-card/50 backdrop-blur-sm border border-border rounded-[1.5rem] p-6 flex items-center space-x-6 transition-all duration-200 hover:shadow-lg hover:-translate-y-1 group">
-                {/* Icon with gradient background */}
+            <div className="glass-panel rounded-3xl p-6 flex items-center space-x-6 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-xl group border-none">
+                {/* Icon with refined background */}
                 <div
-                    className={`p-4 rounded-2xl ${iconBgColor} shadow-md transition-transform duration-200 group-hover:scale-105`}
+                    className={`p-4 rounded-2xl ${iconBgColor.replace('bg-', 'bg-').split('/')[0]} bg-primary/10 shadow-md transition-transform duration-300 group-hover:scale-110`}
                 >
-                    <IconComponent className="w-7 h-7 text-white" weight="duotone" />
+                    <IconComponent className="w-7 h-7 text-primary" weight="bold" />
                 </div>
 
                 <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-muted-foreground">{title}</p>
-                    <p className="text-3xl font-bold text-foreground mt-1 tabular-nums">{value}</p>
-                    <div className="flex items-center mt-2 text-sm">
-                        {isPositive ? (
-                            <ArrowUp className="w-4 h-4 mr-1 text-emerald-500" weight="bold" />
-                        ) : (
-                            <ArrowDown className="w-4 h-4 mr-1 text-red-500" weight="bold" />
-                        )}
-                        <span className={`${isPositive ? 'text-emerald-500' : 'text-red-500'} font-semibold`}>
-                            {change}
-                        </span>
-                        <span className="text-muted-foreground ml-1.5">지난 분기 대비</span>
+                    <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest leading-none mb-2">
+                        {title}
+                    </p>
+                    <p className="text-3xl font-black text-slate-900 dark:text-white tabular-nums">{value}</p>
+                    <div className="flex items-center mt-2 text-xs font-bold">
+                        <div
+                            className={`flex items-center px-2 py-1 rounded-lg ${isPositive ? 'bg-accent-lime/10 text-accent-lime' : 'bg-accent-pink/10 text-accent-pink'}`}
+                        >
+                            {isPositive ? (
+                                <ArrowUp className="w-3 h-3 mr-1" weight="bold" />
+                            ) : (
+                                <ArrowDown className="w-3 h-3 mr-1" weight="bold" />
+                            )}
+                            <span>{change}</span>
+                        </div>
+                        <span className="text-slate-400 ml-2 font-medium">vs Last Quarter</span>
                     </div>
                 </div>
             </div>

@@ -30,7 +30,7 @@ export const TEMPLATE_ITEM_PRESETS: Record<string, Omit<EvaluationItem, 'id' | '
             type: '정성',
             title: '협업 및 커뮤니케이션',
             weight: 20,
-            details: { description: '팀원 및 유관 부서와의 원활한 소통과 협력' },
+            details: { description: '팀원 및 유관 팀과의 원활한 소통과 협력' },
         },
         {
             type: '정성',

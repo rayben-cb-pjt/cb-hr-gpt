@@ -1,0 +1,75 @@
+{
+  "id": 1015,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"18342902968371594380\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/0cbee0edbbd14ad591be73bddcc7c88d\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidWjYUhH6JzNY22UHzs6uH0WvmHMuD2KUzNf9wiMfalCkzYDgYXSI1eI-VoQQ0tYYfgvoLMrexDyrmmDgu0oT9d_BdnWzPcl1Gkrv0bGjZYDgKtm6QPTx4wCJchoTIwgXrmEYrpCtO3oApG0QSGGt8Y_5AbyRzd9520gvSZlm-5bAx_ODF7DWb7kGv1-OPTE5ncuKpEfwo0Yj_AhLOZBz_eAbiDttQtwAkAS5xjIhTsI-mYmHPI8n_d69Xw\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/df4c3c65ecc14f9ab1f5f92ee346c0ad\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzUyZTFkYjg2ZTFjMTQwZjBiNDQ5YzMwMjRiNjZmNTVlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"6515019f14ab4f8eaa9d49259b2e6b23\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2348\",\"title\":\"Minimalist Focus KPI Library\",\"prompt\":\"Title: Minimalist Focus KPI Library\\nContext: Minimalist HR SaaS KPI Library for distraction-free metric management.\\nDescription of the screen: An ultra-minimalist KPI Library screen. The design is predominantly white with extensive whitespace and high-quality Inter typography. The interface follows a single-column, center-aligned list structure to maintain focus. Each KPI entry is borderless, using only vertical spacing and font weight for hierarchy. A single Brand Blue (#2563eb) is used sparingly for active states and primary action text. Features include: 1. A clean list of KPIs showing title, a brief text-based target, and a simple value. 2. A subtle search bar at the top with a thin bottom border. 3. Sidebar navigation is replaced by a minimal top-level breadcrumb. 4. Hover states are extremely subtle, using a very light gray background shift. The overall aesthetic is monochromatic, distraction-free, and elegant. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/6515019f14ab4f8eaa9d49259b2e6b23\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Minimalist Focus KPI Library\"}},{\"text\":\"The \\\"Minimalist Focus\\\" KPI Library has been generated:\\n\\n- Minimalist Focus KPI Library: An elegant and distraction-free interface utilizing extreme whitespace and refined typography to present organizational metrics in a clean, focused list format.\\n\\nWould you like to design a minimalist \\\"KPI Detail\\\" view or perhaps a \\\"Goals Progress\\\" page that follows this same understated aesthetic?\"},{\"suggestion\":\"Design a Minimalist KPI Detail view\"},{\"suggestion\":\"Create a Minimalist Goals Progress page\"},{\"suggestion\":\"Add a \\\"Focus Toggle\\\" to hide secondary metric details\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2348",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzUyZTFkYjg2ZTFjMTQwZjBiNDQ5YzMwMjRiNjZmNTVlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/df4c3c65ecc14f9ab1f5f92ee346c0ad"
+                },
+                "id": "6515019f14ab4f8eaa9d49259b2e6b23",
+                "name": "projects/5760083008672865858/screens/6515019f14ab4f8eaa9d49259b2e6b23",
+                "prompt": "Title: Minimalist Focus KPI Library\nContext: Minimalist HR SaaS KPI Library for distraction-free metric management.\nDescription of the screen: An ultra-minimalist KPI Library screen. The design is predominantly white with extensive whitespace and high-quality Inter typography. The interface follows a single-column, center-aligned list structure to maintain focus. Each KPI entry is borderless, using only vertical spacing and font weight for hierarchy. A single Brand Blue (#2563eb) is used sparingly for active states and primary action text. Features include: 1. A clean list of KPIs showing title, a brief text-based target, and a simple value. 2. A subtle search bar at the top with a thin bottom border. 3. Sidebar navigation is replaced by a minimal top-level breadcrumb. 4. Hover states are extremely subtle, using a very light gray background shift. The overall aesthetic is monochromatic, distraction-free, and elegant. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidWjYUhH6JzNY22UHzs6uH0WvmHMuD2KUzNf9wiMfalCkzYDgYXSI1eI-VoQQ0tYYfgvoLMrexDyrmmDgu0oT9d_BdnWzPcl1Gkrv0bGjZYDgKtm6QPTx4wCJchoTIwgXrmEYrpCtO3oApG0QSGGt8Y_5AbyRzd9520gvSZlm-5bAx_ODF7DWb7kGv1-OPTE5ncuKpEfwo0Yj_AhLOZBz_eAbiDttQtwAkAS5xjIhTsI-mYmHPI8n_d69Xw",
+                  "name": "projects/5760083008672865858/files/0cbee0edbbd14ad591be73bddcc7c88d"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#2463eb",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Minimalist Focus KPI Library",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#2463eb",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Minimalist Focus KPI Library"
+          }
+        },
+        {
+          "text": "The \"Minimalist Focus\" KPI Library has been generated:\n\n- Minimalist Focus KPI Library: An elegant and distraction-free interface utilizing extreme whitespace and refined typography to present organizational metrics in a clean, focused list format.\n\nWould you like to design a minimalist \"KPI Detail\" view or perhaps a \"Goals Progress\" page that follows this same understated aesthetic?"
+        },
+        {
+          "suggestion": "Design a Minimalist KPI Detail view"
+        },
+        {
+          "suggestion": "Create a Minimalist Goals Progress page"
+        },
+        {
+          "suggestion": "Add a \"Focus Toggle\" to hide secondary metric details"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "18342902968371594380"
+    }
+  }
+}

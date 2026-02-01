@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Power User Login | HR SaaS Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d56c9",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-900": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased h-screen overflow-hidden">
+<div class="flex h-full w-full">
+<!-- Left Panel: System Status Dashboard (Dark) -->
+<aside class="hidden lg:flex flex-col w-[400px] xl:w-[480px] bg-slate-900 text-white p-8 border-r border-white/10 overflow-y-auto">
+<div class="flex items-center gap-3 mb-10">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">analytics</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">HR SaaS <span class="text-slate-400 font-normal italic">Admin</span></h1>
+</div>
+<div class="space-y-1">
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">System Health Monitor</h2>
+<!-- Stat Card: Uptime -->
+<div class="bg-white/5 border border-white/10 rounded-lg p-4 mb-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="text-slate-400 text-xs font-medium uppercase tracking-wider">System Uptime</p>
+<p class="text-2xl font-bold tabular-nums">99.98%</p>
+</div>
+<span class="text-emerald-400 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +0.01%
+                        </span>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full stroke-emerald-500 fill-none" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0 25 L10 20 L20 22 L30 15 L40 18 L50 10 L60 12 L70 5 L80 8 L90 2 L100 4" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Stat Card: Latency -->
+<div class="bg-white/5 border border-white/10 rounded-lg p-4 mb-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Avg Latency</p>
+<p class="text-2xl font-bold tabular-nums">42<span class="text-sm font-normal text-slate-400 ml-1">ms</span></p>
+</div>
+<span class="text-emerald-400 text-xs font-bold uppercase px-2 py-0.5 bg-emerald-400/10 rounded">Optimal</span>
+</div>
+<div class="mt-4 flex gap-1 items-end h-8">
+<div class="flex-1 bg-emerald-500/40 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-emerald-500/40 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-emerald-500/40 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-emerald-500/40 h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-emerald-500/60 h-[80%] rounded-t-sm"></div>
+<div class="flex-1 bg-emerald-500/40 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-emerald-500/40 h-[20%] rounded-t-sm"></div>
+<div class="flex-1 bg-emerald-500/80 h-[90%] rounded-t-sm"></div>
+</div>
+</div>
+<!-- Stat Card: Active Sessions -->
+<div class="bg-white/5 border border-white/10 rounded-lg p-4 mb-8">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Active Sessions</p>
+<p class="text-2xl font-bold tabular-nums">1,240</p>
+</div>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-slate-900 bg-slate-700"></div>
+<div class="w-6 h-6 rounded-full border border-slate-900 bg-slate-600"></div>
+<div class="w-6 h-6 rounded-full border border-slate-900 bg-primary flex items-center justify-center text-[8px] font-bold">+12</div>
+</div>
+</div>
+</div>
+<!-- Module Status Grid -->
+<div class="space-y-3">
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Module Status</p>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex items-center gap-2 text-xs bg-white/5 px-3 py-2 rounded">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-slate-300">Auth Service</span>
+</div>
+<div class="flex items-center gap-2 text-xs bg-white/5 px-3 py-2 rounded">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-slate-300">Payroll Engine</span>
+</div>
+<div class="flex items-center gap-2 text-xs bg-white/5 px-3 py-2 rounded">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-slate-300">Reporting API</span>
+</div>
+<div class="flex items-center gap-2 text-xs bg-white/5 px-3 py-2 rounded">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-slate-300">DB Clusters</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-10 text-[10px] text-slate-500 uppercase tracking-widest border-t border-white/5">
+                Last Refresh: <span class="tabular-nums">2023-10-27 14:42:01 UTC</span>
+</div>
+</aside>
+<!-- Right Panel: Login Form & Alerts -->
+<main class="flex-1 flex flex-col justify-center items-center bg-[#f8f9fa] dark:bg-background-dark p-6">
+<div class="w-full max-w-[400px]">
+<!-- Header -->
+<div class="mb-8 text-center lg:text-left">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Welcome Back</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Enter your credentials to access the admin portal</p>
+</div>
+<!-- Form Section -->
+<div class="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-hidden">
+<form action="#" class="p-5 space-y-4" method="POST">
+<!-- Company ID -->
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" for="company-id">Company Instance ID</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">domain</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded text-sm focus:ring-primary focus:border-primary placeholder:text-slate-400" id="company-id" name="company-id" placeholder="e.g. ACME-HR-01" type="text"/>
+</div>
+</div>
+<!-- Username -->
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" for="username">Administrator Username</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">person</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded text-sm focus:ring-primary focus:border-primary placeholder:text-slate-400" id="username" name="username" placeholder="j.doe@company.com" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500" for="password">Security Credentials</label>
+<a class="text-[10px] font-bold text-primary uppercase hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">lock</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded text-sm focus:ring-primary focus:border-primary placeholder:text-slate-400" id="password" name="password" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full py-2.5 bg-slate-900 dark:bg-primary hover:bg-slate-800 dark:hover:bg-primary/90 text-white text-sm font-bold rounded transition-all flex items-center justify-center gap-2 group" type="submit">
+                            Secure Authentication
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">login</span>
+</button>
+</form>
+</div>
+<!-- Recent Security Alerts Feed -->
+<div class="mt-8 border-t border-slate-200 dark:border-slate-800 pt-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-amber-500">warning</span>
+                            Recent Security Alerts
+                        </h3>
+<a class="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors" href="#">VIEW LOGS</a>
+</div>
+<div class="space-y-3">
+<!-- Alert Item 1 -->
+<div class="flex gap-3 items-start group">
+<div class="mt-1 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></div>
+<div class="flex-1">
+<p class="text-[11px] text-slate-700 dark:text-slate-300 leading-normal">
+<span class="font-bold">Unusual Login Attempt:</span> Failed authentication attempt from IP <span class="tabular-nums font-medium">192.168.1.105</span> (Frankfurt, DE).
+                                </p>
+<span class="text-[10px] text-slate-400 tabular-nums uppercase">14 minutes ago</span>
+</div>
+</div>
+<!-- Alert Item 2 -->
+<div class="flex gap-3 items-start group">
+<div class="mt-1 w-1.5 h-1.5 rounded-full bg-primary shrink-0"></div>
+<div class="flex-1">
+<p class="text-[11px] text-slate-700 dark:text-slate-300 leading-normal">
+<span class="font-bold">Compliance Reminder:</span> API Key Rotation for 'Production-Core-Service' due in <span class="font-medium">3 days</span>.
+                                </p>
+<span class="text-[10px] text-slate-400 tabular-nums uppercase">2 hours ago</span>
+</div>
+</div>
+<!-- Alert Item 3 -->
+<div class="flex gap-3 items-start group">
+<div class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+<div class="flex-1">
+<p class="text-[11px] text-slate-700 dark:text-slate-300 leading-normal">
+<span class="font-bold">System Maintenance:</span> Successfully patched <span class="font-medium">Node-04</span> cluster with latest security definitions.
+                                </p>
+<span class="text-[10px] text-slate-400 tabular-nums uppercase">6 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="mt-10 flex justify-center gap-6 text-[10px] text-slate-400 font-medium uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">System Support</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Audit Logs</a>
+</div>
+</div>
+</main>
+</div>
+</body></html>

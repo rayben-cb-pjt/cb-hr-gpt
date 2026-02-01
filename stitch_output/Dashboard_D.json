@@ -1,0 +1,75 @@
+{
+  "id": 1003,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"11935280031694008456\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/bdbb5d178cf441a88e64b53241559a8f\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidXo7dIt1Am1tl2_vprH1dANvVSVOh7e9Usu81Z_gtKsDiL4cTHC8lelpXtnWOdtA31rNoGfoDGUWE75uPrNdi4o3-fy29HferREXPCQs8SKtApf9NGF9XePL16nRmdx9sXudqS5vNETFj40BrLJnX6zcv281mOSu86GYYEVAxPZtwOp807GaTIEizwz_kw4U1XBcw-NyyJ00aEvHJ96qjqLy1jDJfm1fNfdhXWEe3XsCvXxpO-6eA7FBw\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/1dd95852d2674910b8f5e50d73cee8ff\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzc1MGNlOTI0OGVjMDQyMWZhYTlkZjRkOWVhYzhlZDEyEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"06325c2d8e27443b933afe3b605b3703\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Minimalist Focus HR Dashboard\",\"prompt\":\"Title: Minimalist Focus HR Dashboard\\nContext: Minimalist HR SaaS Dashboard for distraction-free management.\\nDescription of the screen: An ultra-minimalist HR dashboard focusing on extreme whitespace and elegant typography. The layout is monochromatic with a single Brand Blue (#2563eb) accent. It features a clean, simple left sidebar with thin-line icons. The main area contains: 1. A large, welcoming greeting in bold Inter typography. 2. Two simple, borderless metric sections for 'Team Size' and 'Engagement' with plenty of breathing room. 3. A 'Focus Areas' list that uses subtle light gray backgrounds and clean text. 4. A minimalist activity feed with no borders, using only vertical rhythm to separate items. The top bar is entirely white with a subtle, thin divider. All interactions use soft, deliberate transitions. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/06325c2d8e27443b933afe3b605b3703\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Minimalist Focus HR Dashboard\"}},{\"text\":\"The \\\"Minimalist Focus\\\" dashboard has been generated:\\n\\n- Minimalist Focus HR Dashboard: An elegant and distraction-free interface characterized by generous whitespace, refined typography, and a monochromatic palette with subtle blue accents.\\n\\nWould you like to see a minimalist \\\"Settings\\\" page or perhaps an \\\"Employee Directory\\\" that follows this same clean aesthetic?\"},{\"suggestion\":\"Design the Minimalist Employee Directory\"},{\"suggestion\":\"Design a Minimalist Settings page\"},{\"suggestion\":\"Add a \\\"Focus Mode\\\" toggle to the dashboard\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzc1MGNlOTI0OGVjMDQyMWZhYTlkZjRkOWVhYzhlZDEyEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/1dd95852d2674910b8f5e50d73cee8ff"
+                },
+                "id": "06325c2d8e27443b933afe3b605b3703",
+                "name": "projects/5760083008672865858/screens/06325c2d8e27443b933afe3b605b3703",
+                "prompt": "Title: Minimalist Focus HR Dashboard\nContext: Minimalist HR SaaS Dashboard for distraction-free management.\nDescription of the screen: An ultra-minimalist HR dashboard focusing on extreme whitespace and elegant typography. The layout is monochromatic with a single Brand Blue (#2563eb) accent. It features a clean, simple left sidebar with thin-line icons. The main area contains: 1. A large, welcoming greeting in bold Inter typography. 2. Two simple, borderless metric sections for 'Team Size' and 'Engagement' with plenty of breathing room. 3. A 'Focus Areas' list that uses subtle light gray backgrounds and clean text. 4. A minimalist activity feed with no borders, using only vertical rhythm to separate items. The top bar is entirely white with a subtle, thin divider. All interactions use soft, deliberate transitions. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidXo7dIt1Am1tl2_vprH1dANvVSVOh7e9Usu81Z_gtKsDiL4cTHC8lelpXtnWOdtA31rNoGfoDGUWE75uPrNdi4o3-fy29HferREXPCQs8SKtApf9NGF9XePL16nRmdx9sXudqS5vNETFj40BrLJnX6zcv281mOSu86GYYEVAxPZtwOp807GaTIEizwz_kw4U1XBcw-NyyJ00aEvHJ96qjqLy1jDJfm1fNfdhXWEe3XsCvXxpO-6eA7FBw",
+                  "name": "projects/5760083008672865858/files/bdbb5d178cf441a88e64b53241559a8f"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#2463eb",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Minimalist Focus HR Dashboard",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#2463eb",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Minimalist Focus HR Dashboard"
+          }
+        },
+        {
+          "text": "The \"Minimalist Focus\" dashboard has been generated:\n\n- Minimalist Focus HR Dashboard: An elegant and distraction-free interface characterized by generous whitespace, refined typography, and a monochromatic palette with subtle blue accents.\n\nWould you like to see a minimalist \"Settings\" page or perhaps an \"Employee Directory\" that follows this same clean aesthetic?"
+        },
+        {
+          "suggestion": "Design the Minimalist Employee Directory"
+        },
+        {
+          "suggestion": "Design a Minimalist Settings page"
+        },
+        {
+          "suggestion": "Add a \"Focus Mode\" toggle to the dashboard"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "11935280031694008456"
+    }
+  }
+}

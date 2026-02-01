@@ -5,7 +5,13 @@
  */
 
 import { Evaluation, Member, Team } from '../constants';
-import { CapabilityRadarData, DashboardStats, DepartmentPerformance, Performer, ScoreDistribution } from '../types/dashboard';
+import {
+    CapabilityRadarData,
+    DashboardStats,
+    DepartmentPerformance,
+    Performer,
+    ScoreDistribution,
+} from '../types/dashboard';
 
 export type ActiveMembersByTeam = Map<string, Member[]>;
 
@@ -112,17 +118,17 @@ export function calculateDashboardStats(
     teams: Team[],
     evaluations: Evaluation[],
     isTeamLeader: boolean = false,
-    teamName?: string,
-    activeMembersByTeam?: ActiveMembersByTeam
+    teamName?: string
 ): DashboardStats {
     // 팀장 모드인 경우 해당 팀만 필터링
     const filteredTeams = isTeamLeader && teamName ? teams.filter((t) => t.name === teamName) : teams;
 
-    // 1. 총 인원 계산
-    const totalMembers = filteredTeams.reduce(
-        (sum, team) => sum + getActiveMembers(team, activeMembersByTeam).length,
-        0
-    );
+    // 1. 총 인원 계산 (전체 인원 일치를 위해 모든 상태 포함)
+    const totalMembers = filteredTeams.reduce((sum, team) => {
+        const teamMembersCount = (team.members || []).length;
+        const partMembersCount = team.parts.reduce((pSum, part) => pSum + part.members.length, 0);
+        return sum + teamMembersCount + partMembersCount;
+    }, 0);
 
     // 2. 완료된 평가 수
     const completedEvaluations = evaluations.filter((e) => e.status === '완료').length;

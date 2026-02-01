@@ -1,0 +1,75 @@
+{
+  "id": 1001,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"16829943408836983279\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/476b8a1b2370435ba63c362c2010022d\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidXcPV7jwmEHiEasSDB7JVWu3uSsU7pYi7v_MAJ386jkGC4w3-UB1XDXwybPuASFrg5N8bZil9qBZSqZEbbU7EzDqYZISN4AbglnbYA8owaMDrqUd0YxpjJw-o7mkJzwxFt6iyjn4k0tXZI2ESrHgDNqctRQans_nEvoMNNi4bPB_TiOUxwfbd8u6iWaM4gzvwTjCAKZVdmOQ6FHRpGkwilExgOtLmlq61lp1NNkCijL2e2N7CxKI7269S0\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/9e003a5d36eb4804a2555c3efd0e6515\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzkwMWNkN2M0MjVhZDRiMzk5YWI3YzI4NjAxNWMxZjFlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"016cc4970a2f4cc299fddb8546a9b412\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Corporate Login Interface\",\"prompt\":\"Title: Corporate Login Interface\\nContext: Standard Corporate HR SaaS Login Page.\\nDescription of the screen: A professional, high-fidelity corporate login page. The background is a clean, very light gray (#f8fafc) to provide a professional canvas. The login form is centered in a white card with sharp, 1px slate-200 borders and a subtle shadow. It features the 'HR Nexus' logo at the top. Input fields for 'Email' and 'Password' are clearly labeled with slate-700 text and have standard blue-600 focus states. The primary 'Sign In' button is a solid corporate blue (#1d4ed8) with a rounded-md radius and a subtle hover darken effect. Includes 'Forgot Password?' and 'Remember Me' options. Typography is clean Inter. The layout is fully responsive and conveys trust and security. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/016cc4970a2f4cc299fddb8546a9b412\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#1d4fd7\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#1d4fd7\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Corporate Login Interface\"}},{\"text\":\"The \\\"Standard Corporate\\\" Login Page has been generated:\\n\\n- Corporate Login Interface: A professional and secure login screen featuring a clean white-and-blue aesthetic, structured form elements, and clear typography designed to build user trust.\\n\\nWould you like to design the \\\"Forgot Password\\\" flow or a \\\"Two-Factor Authentication\\\" screen in this same corporate style?\"},{\"suggestion\":\"Design the Forgot Password flow\"},{\"suggestion\":\"Design a Two-Factor Authentication screen\"},{\"suggestion\":\"Add a \\\"Social Login\\\" section to the login form\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzkwMWNkN2M0MjVhZDRiMzk5YWI3YzI4NjAxNWMxZjFlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/9e003a5d36eb4804a2555c3efd0e6515"
+                },
+                "id": "016cc4970a2f4cc299fddb8546a9b412",
+                "name": "projects/5760083008672865858/screens/016cc4970a2f4cc299fddb8546a9b412",
+                "prompt": "Title: Corporate Login Interface\nContext: Standard Corporate HR SaaS Login Page.\nDescription of the screen: A professional, high-fidelity corporate login page. The background is a clean, very light gray (#f8fafc) to provide a professional canvas. The login form is centered in a white card with sharp, 1px slate-200 borders and a subtle shadow. It features the 'HR Nexus' logo at the top. Input fields for 'Email' and 'Password' are clearly labeled with slate-700 text and have standard blue-600 focus states. The primary 'Sign In' button is a solid corporate blue (#1d4ed8) with a rounded-md radius and a subtle hover darken effect. Includes 'Forgot Password?' and 'Remember Me' options. Typography is clean Inter. The layout is fully responsive and conveys trust and security. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidXcPV7jwmEHiEasSDB7JVWu3uSsU7pYi7v_MAJ386jkGC4w3-UB1XDXwybPuASFrg5N8bZil9qBZSqZEbbU7EzDqYZISN4AbglnbYA8owaMDrqUd0YxpjJw-o7mkJzwxFt6iyjn4k0tXZI2ESrHgDNqctRQans_nEvoMNNi4bPB_TiOUxwfbd8u6iWaM4gzvwTjCAKZVdmOQ6FHRpGkwilExgOtLmlq61lp1NNkCijL2e2N7CxKI7269S0",
+                  "name": "projects/5760083008672865858/files/476b8a1b2370435ba63c362c2010022d"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#1d4fd7",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Corporate Login Interface",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#1d4fd7",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Corporate Login Interface"
+          }
+        },
+        {
+          "text": "The \"Standard Corporate\" Login Page has been generated:\n\n- Corporate Login Interface: A professional and secure login screen featuring a clean white-and-blue aesthetic, structured form elements, and clear typography designed to build user trust.\n\nWould you like to design the \"Forgot Password\" flow or a \"Two-Factor Authentication\" screen in this same corporate style?"
+        },
+        {
+          "suggestion": "Design the Forgot Password flow"
+        },
+        {
+          "suggestion": "Design a Two-Factor Authentication screen"
+        },
+        {
+          "suggestion": "Add a \"Social Login\" section to the login form"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "16829943408836983279"
+    }
+  }
+}

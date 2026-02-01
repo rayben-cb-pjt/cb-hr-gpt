@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OrgAnalytics - Data Dense Chart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .org-line-v { width: 1px; background-color: #cbd5e1; height: 16px; margin: 0 auto; }
+        .org-line-h { height: 1px; background-color: #cbd5e1; position: absolute; top: 0; }
+        .node-card { width: 160px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Left Sidebar: Compact Navigation -->
+<aside class="w-16 flex flex-col items-center py-4 bg-slate-900 text-slate-400 border-r border-slate-800 shrink-0">
+<div class="mb-8 text-primary">
+<span class="material-symbols-outlined !text-3xl">bubble_chart</span>
+</div>
+<div class="flex flex-col gap-6">
+<button class="p-2 rounded-lg bg-slate-800 text-white"><span class="material-symbols-outlined">account_tree</span></button>
+<button class="p-2 rounded-lg hover:bg-slate-800 hover:text-white"><span class="material-symbols-outlined">groups</span></button>
+<button class="p-2 rounded-lg hover:bg-slate-800 hover:text-white"><span class="material-symbols-outlined">analytics</span></button>
+<button class="p-2 rounded-lg hover:bg-slate-800 hover:text-white"><span class="material-symbols-outlined">layers</span></button>
+<button class="p-2 rounded-lg hover:bg-slate-800 hover:text-white"><span class="material-symbols-outlined">filter_alt</span></button>
+</div>
+<div class="mt-auto flex flex-col gap-6">
+<button class="p-2 rounded-lg hover:bg-slate-800 hover:text-white"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded-full bg-slate-700 bg-cover bg-center" data-alt="User profile avatar small" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoiVnDyh6od54laui_y5i7GnVwK8g8gjMdTY40Ri5rCue8QF0MrPC2aVG2SEl8jT4TBT4URZ_I15lL3zc-l7ypddssVuAQ1AP92RoMaz66xo3zupiXvqZM4M5XNYZAeZZJvqeZF3eqyRF99djkuzwhgJmkWAo6oXtSwwqxn8UVo6Ag2yAvzcn1cYvbXB7jjhIKKRixiRGBbBEjjRgTIU6ugOVPwtCxaoYjyJ14Sy_kGY9kDrvaOyd29xh1qt11hrucRmwtUa6JIkI')"></div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Navigation / Search -->
+<header class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex items-center px-4 justify-between shrink-0">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-slate-400 !text-lg">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-800 border-none rounded focus:ring-1 focus:ring-primary" placeholder="Search employee or dept..." type="text"/>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+<!-- Chips: High Density Filter Set -->
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-[11px] font-medium border border-slate-200 dark:border-slate-700">
+                            Dept: Engineering <span class="material-symbols-outlined !text-[14px]">expand_more</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-[11px] font-medium border border-slate-200 dark:border-slate-700">
+                            Level: L5-L8 <span class="material-symbols-outlined !text-[14px]">expand_more</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-[11px] font-medium border border-slate-200 dark:border-slate-700">
+                            Loc: SF / NY <span class="material-symbols-outlined !text-[14px]">expand_more</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary rounded text-[11px] font-semibold border border-primary/20">
+                            Active Only
+                        </button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1 px-3 py-1.5 bg-slate-900 text-white rounded text-xs font-bold hover:bg-slate-800">
+<span class="material-symbols-outlined !text-sm">download</span> Export
+                    </button>
+</div>
+</header>
+<!-- Org Chart Canvas -->
+<div class="flex-1 relative overflow-auto bg-[#f8f9fa] dark:bg-slate-950 p-8 scrollbar-hide">
+<!-- Zoom Controls -->
+<div class="fixed bottom-6 right-[340px] z-10 flex flex-col bg-white dark:bg-slate-800 shadow-lg rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 border-b border-slate-200 dark:border-slate-700"><span class="material-symbols-outlined">add</span></button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 border-b border-slate-200 dark:border-slate-700 font-bold text-[10px]">85%</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 border-b border-slate-200 dark:border-slate-700"><span class="material-symbols-outlined">remove</span></button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700"><span class="material-symbols-outlined">fullscreen</span></button>
+</div>
+<!-- Tree Visualization Mock -->
+<div class="flex flex-col items-center">
+<!-- Root Node -->
+<div class="relative flex flex-col items-center">
+<div class="node-card bg-white dark:bg-slate-900 border border-primary ring-2 ring-primary/20 rounded shadow-sm p-2">
+<div class="flex gap-2 items-center mb-1">
+<div class="w-6 h-6 rounded-full bg-cover bg-center border border-slate-200 shadow-sm" data-alt="CEO Sarah Jenkins avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAE_VGVyvgVWR9Hlo35tvfdkIjbrL-w2z7QRXCKN7_ax_zoP6Oek77MNlSoEnwbQYnQRzAJrk66_jWDHv6wYFnu4OT-kiPNyCQ8vj_U4wpr1kSjtuC_JIvO9F-Ub-BoNwuLcngjWJ-a3rNinHeIn_i4W0ZxEPcmKDMiMZwY1lHI9uKaTE87vOykAjjxh_txnbsauj4ukw8cRd8MhSamOYRdIgjZ8bmQ5spnMD5Pga2AH9h4VxhLsHkL9o2N6hHwFVom9-bcOL3ytX8')"></div>
+<div class="overflow-hidden">
+<div class="text-[11px] font-bold leading-none truncate">Sarah Jenkins</div>
+<div class="text-[9px] text-slate-500 leading-none truncate">CEO &amp; Founder</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-2 border-t border-slate-100 dark:border-slate-800 pt-1 mt-1 tabular-nums">
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Perf</span>
+<span class="text-[10px] font-semibold">4.9/5</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Tenure</span>
+<span class="text-[10px] font-semibold">8.2y</span>
+</div>
+</div>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-4 bg-primary text-white rounded-full flex items-center justify-center text-[9px] font-bold border-2 border-white dark:border-slate-900">
+                                4
+                            </div>
+</div>
+<div class="org-line-v"></div>
+</div>
+<!-- Level 1 Connector -->
+<div class="relative w-full max-w-4xl flex justify-center">
+<div class="absolute top-0 h-[1px] bg-slate-300 left-12 right-12"></div>
+</div>
+<!-- Level 1 Nodes -->
+<div class="flex gap-8 mt-0 items-start">
+<!-- Node Column 1 -->
+<div class="flex flex-col items-center relative">
+<div class="h-4 w-px bg-slate-300"></div>
+<div class="node-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-sm p-2 hover:border-primary transition-colors cursor-pointer group">
+<div class="flex gap-2 items-center mb-1">
+<div class="w-6 h-6 rounded-full bg-cover bg-center" data-alt="CTO Marcus avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDfV9KCNPLy6aXbzlDp6_szObXig0jPFAC65tzZt5bSCdDvXsZLo2tBcy19mLa5EpPasLn2Owj21-1PxF_kXtS5v9kzlM7_MEPVrgtaBhjj7t8L9REqWhIrq_8XNQzsc1WbbPHwk-fAd6sHW4_MNcZV3l5oDwowNFw4vwhG-xwN-PH0MXAYNYkXSQlcokdIZPUrzfs3PtOm_v-jzjmmHgAu6gjC1ucLnf_1a7VX5lY2BtWfxKnZLzKPemp4GEUxupo15O0pDSSRG6A')"></div>
+<div class="overflow-hidden">
+<div class="text-[11px] font-bold leading-none truncate">Marcus Thorne</div>
+<div class="text-[9px] text-slate-500 leading-none truncate">CTO</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-2 border-t border-slate-100 dark:border-slate-800 pt-1 mt-1 tabular-nums">
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Perf</span>
+<span class="text-[10px] font-semibold">4.7/5</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Tenure</span>
+<span class="text-[10px] font-semibold">4.5y</span>
+</div>
+</div>
+</div>
+<div class="org-line-v"></div>
+<div class="relative w-full flex justify-center">
+<div class="absolute top-0 h-[1px] bg-slate-300 left-[-4px] right-[-4px]"></div>
+<div class="flex gap-4 mt-4">
+<div class="flex flex-col items-center relative">
+<div class="absolute -top-4 h-4 w-px bg-slate-300"></div>
+<div class="node-card scale-90 origin-top bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-1.5 opacity-80">
+<div class="text-[10px] font-bold">L. Chen</div>
+<div class="text-[8px] text-slate-500">VP Eng</div>
+</div>
+</div>
+<div class="flex flex-col items-center relative">
+<div class="absolute -top-4 h-4 w-px bg-slate-300"></div>
+<div class="node-card scale-90 origin-top bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-1.5 opacity-80">
+<div class="text-[10px] font-bold">D. Ross</div>
+<div class="text-[8px] text-slate-500">Head Architecture</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Node Column 2 -->
+<div class="flex flex-col items-center relative">
+<div class="h-4 w-px bg-slate-300"></div>
+<div class="node-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-sm p-2 hover:border-primary transition-colors cursor-pointer">
+<div class="flex gap-2 items-center mb-1">
+<div class="w-6 h-6 rounded-full bg-cover bg-center" data-alt="CFO Linda avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBVKIlVJaXl0uQzT7dMkFYlEtpvu4EZIkYONGIsKSc5TmKZyRHMcOYaBcnh887o-zoBQj2hmivY8XZOdJ3AYSC_IWu_d_3JVEGP1ndvvO02WmPXg9uyujgbbuRwqe8NWwaMY0pCcZEJvGLPIa_OGGJ4EgSmNI36iB4NfQCIFJ4cG-K2IYsBUnQ5ZHFII28Seooly3dfGPSYdwJCpxGOFqc38rOXOkXLo_dKFBMRdFbiabqN_cy3BPz9lCGZoUcbeEHeSHlT6mCkvWc')"></div>
+<div class="overflow-hidden">
+<div class="text-[11px] font-bold leading-none truncate">Linda Vo</div>
+<div class="text-[9px] text-slate-500 leading-none truncate">CFO</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-2 border-t border-slate-100 dark:border-slate-800 pt-1 mt-1 tabular-nums">
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Perf</span>
+<span class="text-[10px] font-semibold">4.2/5</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Tenure</span>
+<span class="text-[10px] font-semibold">3.1y</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Node Column 3 -->
+<div class="flex flex-col items-center relative">
+<div class="h-4 w-px bg-slate-300"></div>
+<div class="node-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-sm p-2 hover:border-primary transition-colors cursor-pointer">
+<div class="flex gap-2 items-center mb-1">
+<div class="w-6 h-6 rounded-full bg-cover bg-center" data-alt="COO Elena avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoPZZ6TdN5eqvRUl0ZE6B_WbqJEjuXlfYbXzvUozHwoF7GLvbMH1awZcnrkngjuu5xHCcbffPe0hF8vzKcYtaOpTuhdz62DzeNWJ4TfT4-B6FSNO4pHmnS14dDFTHcGCotIk71rsSKVZtzTRPQl33kUUrt3yvhFjNIsBlTIunm5JRXe6zUV3YApeYGVIoVzUrAgNBAvPZQu1TgrXjS1QcePJMa4QfiIREB0D1qAOV3_mL03WXyKnuJXLqIHl7ebVCoRWaUCj7pRVU')"></div>
+<div class="overflow-hidden">
+<div class="text-[11px] font-bold leading-none truncate">Elena Grigorescu</div>
+<div class="text-[9px] text-slate-500 leading-none truncate">COO</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-2 border-t border-slate-100 dark:border-slate-800 pt-1 mt-1 tabular-nums">
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Perf</span>
+<span class="text-[10px] font-semibold">4.8/5</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[8px] text-slate-400 uppercase tracking-tight">Tenure</span>
+<span class="text-[10px] font-semibold">1.2y</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Analytics Panel -->
+<aside class="w-80 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+<div class="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Node Details</h3>
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded"><span class="material-symbols-outlined !text-lg">close</span></button>
+</div>
+<div class="flex-1 overflow-auto p-4 flex flex-col gap-6">
+<!-- Selected Profile -->
+<div class="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="w-12 h-12 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Large profile avatar Sarah" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBUF_a7aQLH9wLEetUF0lHazwpG9OcrJnzpRsHga_KOyYniiftQHBUOS6T5PJd9ttNMQ3TX0MhHwwV-CzY6EeHGUkDuM4P1uzrRtv8aBY7bdecHJG-Yy88FU1TOcygt8o1dYhPAmCk1l4X_CKvErW9zKDT0wAwlxs20HCHeNyQPsbRa625i9UwbuHCBPnzIeRELavM0GC_M1_Aax-7eAATcVKW4LnMpoyc7zVxvlTSOMnIybiXpN-1p2N1Bvetg2DEqIbbior7r_Yw')"></div>
+<div>
+<h4 class="text-sm font-bold">Sarah Jenkins</h4>
+<p class="text-xs text-slate-500">Chief Executive Officer</p>
+<div class="flex gap-1 mt-1">
+<span class="px-1.5 py-0.5 bg-green-100 text-green-700 text-[9px] font-bold rounded">LEVEL 10</span>
+<span class="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded">EXECUTIVE</span>
+</div>
+</div>
+</div>
+<!-- Team KPIs -->
+<div class="flex flex-col gap-3">
+<h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Team Health KPIs</h5>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2 border border-slate-100 dark:border-slate-800 rounded bg-white dark:bg-slate-900">
+<div class="text-[10px] text-slate-500">Retention Risk</div>
+<div class="text-lg font-bold tabular-nums text-green-600">Low</div>
+<div class="w-full bg-slate-100 h-1 mt-1 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-[15%]"></div>
+</div>
+</div>
+<div class="p-2 border border-slate-100 dark:border-slate-800 rounded bg-white dark:bg-slate-900">
+<div class="text-[10px] text-slate-500">Budget Util.</div>
+<div class="text-lg font-bold tabular-nums">92%</div>
+<div class="w-full bg-slate-100 h-1 mt-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[92%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Headcount Breakdown -->
+<div class="flex flex-col gap-3">
+<h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Headcount Breakdown</h5>
+<div class="space-y-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[10px]">
+<span>Engineering</span>
+<span class="font-bold">142</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[10px]">
+<span>Marketing</span>
+<span class="font-bold">48</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-slate-400 h-full w-[22%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[10px]">
+<span>Sales</span>
+<span class="font-bold">34</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-slate-400 h-full w-[13%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Feed -->
+<div class="flex flex-col gap-3">
+<h5 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Recent Status Changes</h5>
+<div class="space-y-3">
+<div class="flex gap-3 items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-blue-500 shrink-0"></div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold">David Ross promoted</span>
+<span class="text-[10px] text-slate-500">to Principal Architect • 2d ago</span>
+</div>
+</div>
+<div class="flex gap-3 items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-orange-500 shrink-0"></div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold">Linda Vo - OOO</span>
+<span class="text-[10px] text-slate-500">Vacation (1 week) • 3d ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full py-2 bg-primary text-white rounded text-xs font-bold shadow-lg shadow-primary/20">
+                    Full Profile Analytics
+                </button>
+</div>
+</aside>
+</div>
+</body></html>

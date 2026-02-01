@@ -1,7 +1,7 @@
 import { Briefcase, Clock, ShieldCheck, Users } from '@phosphor-icons/react';
 import { useMemo } from 'react';
 import { StatCardProps } from '../../components/dashboard/StatCard';
-import { TEAM_LEADER_TEAM_ID, TEAM_LEADER_TEAM_NAME, currentUser } from '../../constants';
+import { currentUser, TEAM_LEADER_TEAM_ID, TEAM_LEADER_TEAM_NAME } from '../../constants';
 import { useRole } from '../../contexts/RoleContext';
 import {
     buildActiveMembersByTeam,
@@ -11,10 +11,10 @@ import {
     calculateTeamPerformance,
 } from '../../services/dashboardService';
 import { generateInsights, identifyPerformers } from '../../services/insightsService';
+import { resolveReportingCategory } from '../../utils/reportingCategoryUtils';
 import { resolveTeamScope, TeamScope } from '../../utils/teamScope';
 import { useEvaluationData } from '../evaluation/useEvaluationData';
 import { useOrganizationData } from '../organization/useOrganizationData';
-import { resolveReportingCategory } from '../../utils/reportingCategoryUtils';
 
 /**
  * Dashboard Stats Hook
@@ -80,7 +80,7 @@ export const useDashboardStats = (options: UseDashboardStatsOptions = {}) => {
         return [
             {
                 icon: Users,
-                title: isTeamLeader ? '총 팀원' : '총 인원',
+                title: isTeamLeader ? '팀원' : '전체 인원',
                 value: `${totalMembers}명`,
                 change: `${changes.members}명`,
                 changeType: 'positive',
@@ -114,12 +114,20 @@ export const useDashboardStats = (options: UseDashboardStatsOptions = {}) => {
     }, [dashboardStats, isTeamLeader]);
 
     const distributionData = useMemo(
-        () => calculateGradeDistribution(teams, reportingFilteredEvaluations, isTeamLeader, teamName, activeMembersByTeam),
+        () =>
+            calculateGradeDistribution(
+                teams,
+                reportingFilteredEvaluations,
+                isTeamLeader,
+                teamName,
+                activeMembersByTeam
+            ),
         [teams, reportingFilteredEvaluations, isTeamLeader, teamName, activeMembersByTeam]
     );
 
     const deptPerformanceData = useMemo(
-        () => calculateTeamPerformance(teams, reportingFilteredEvaluations, isTeamLeader, teamName, activeMembersByTeam),
+        () =>
+            calculateTeamPerformance(teams, reportingFilteredEvaluations, isTeamLeader, teamName, activeMembersByTeam),
         [teams, reportingFilteredEvaluations, isTeamLeader, teamName, activeMembersByTeam]
     );
 

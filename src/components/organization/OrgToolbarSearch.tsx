@@ -40,7 +40,7 @@ export const OrgToolbarSearch = memo(
         return (
             <div className="flex flex-col sm:flex-row gap-4 sm:items-end">
                 <SearchInput
-                    placeholder="구성원 이름, 부서로 검색..."
+                    placeholder="구성원 이름, 팀으로 검색..."
                     value={searchTerm}
                     onChange={onSearchChange}
                     className="w-full sm:flex-1"

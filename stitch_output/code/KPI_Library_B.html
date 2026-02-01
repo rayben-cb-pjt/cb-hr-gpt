@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Creative KPI Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8c27f1",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(25, 16, 34, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(140, 39, 241, 0.3);
+            border-color: rgba(140, 39, 241, 0.5);
+        }
+        .mesh-gradient {
+            background-color: #f7f6f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(140, 39, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(255, 138, 204, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(140, 39, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(123, 227, 218, 0.15) 0px, transparent 50%);
+        }
+        .dark .mesh-gradient {
+            background-color: #191022;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(140, 39, 241, 0.2) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(80, 0, 150, 0.2) 0px, transparent 50%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-display mesh-gradient min-h-screen text-[#140d1c] dark:text-white transition-colors duration-300">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 flex flex-col p-6 h-full">
+<div class="glass-card rounded-xl p-6 flex flex-col h-full gap-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-tight">Creative HR</h1>
+<p class="text-xs text-primary font-medium opacity-80">SaaS KPI Studio</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full bg-primary text-white shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="text-sm font-semibold">KPI Library</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-pink-500">bar_chart</span>
+<span class="text-sm font-semibold">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-blue-500">ads_click</span>
+<span class="text-sm font-semibold">Benchmarks</span>
+</a>
+<div class="mt-auto flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-gray-500">settings</span>
+<span class="text-sm font-semibold">Settings</span>
+</a>
+</div>
+</nav>
+<div class="mt-auto bg-primary/10 p-4 rounded-xl border border-primary/20">
+<p class="text-xs font-bold mb-2 uppercase tracking-wider text-primary">Pro Plan</p>
+<p class="text-xs opacity-70 mb-4">Access all advanced AI-driven metrics.</p>
+<button class="w-full bg-primary text-white rounded-full py-2 text-xs font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                        Upgrade Now
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between px-8 py-6">
+<div class="flex-1 max-w-xl">
+<div class="relative glass-card rounded-full overflow-hidden flex items-center px-4 py-2 border-white/40">
+<span class="material-symbols-outlined text-gray-400 mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-gray-400" placeholder="Search your KPIs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-8">
+<button class="flex items-center gap-2 bg-gradient-to-r from-primary to-pink-500 text-white px-6 py-3 rounded-full font-bold text-sm shadow-xl shadow-primary/30 hover:shadow-primary/50 transition-all">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                        Create KPI
+                    </button>
+<div class="flex items-center gap-3 glass-card rounded-full p-1 pr-4">
+<div class="w-10 h-10 rounded-full bg-cover" data-alt="User profile avatar circle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADe5LHPe5aMzsfdcZsC0clkvcFrg1YsWewxDJsdOC0yG2Gw_35mBUxBxpAMaYG1gdj0PbrTMh_P7ojcB8KtotnNvKc37JlJprZwgRgtIdkxyniUdwaFET3MLQGVr1rGwE_A4vS0KCwYjISLgqE0mnWCYGN-g0c7Jbt3Nh12TLxCkjBRpVypbzYQspXBqiEL0YYtMSxMKGveltvIHPqX8XdjMNlS-crBW6M3ld0z7WBuIl79ZJw0iezNMEXcbiqkY8ANyQXdUKTezI")'></div>
+<span class="text-sm font-bold">Alex Chen</span>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto px-8 pb-12">
+<!-- Page Title Section -->
+<div class="flex flex-col mb-8 mt-4">
+<h2 class="text-5xl font-black tracking-tight mb-2">KPI Library</h2>
+<p class="text-gray-500 dark:text-gray-400 font-medium">Manage and monitor high-impact metrics with glassmorphic insights.</p>
+</div>
+<!-- Filters -->
+<div class="flex gap-3 mb-8">
+<button class="glass-card flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-white/60">
+                        All Categories <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="glass-card flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold">
+                        Retention <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="glass-card flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold">
+                        Acquisition <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="glass-card flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-primary text-white border-none">
+                        Trending
+                    </button>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- KPI Card 1 -->
+<div class="glass-card rounded-xl p-8 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-primary/20 rounded-xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">sentiment_satisfied</span>
+</div>
+<div class="text-right">
+<span class="text-green-500 text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +12.4%
+                                </span>
+<span class="text-[10px] uppercase font-bold text-gray-400">vs last month</span>
+</div>
+</div>
+<h3 class="text-lg font-bold mb-1">Employee NPS</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-4xl font-black">+42</span>
+<span class="text-gray-400 text-sm">/ 100</span>
+</div>
+<div class="w-full h-24">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(140, 39, 241, 0.4);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(140, 39, 241, 0);stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,35 Q10,20 20,25 T40,15 T60,20 T80,5 T100,10 L100,40 L0,40 Z" fill="url(#grad1)"></path>
+<path d="M0,35 Q10,20 20,25 T40,15 T60,20 T80,5 T100,10" fill="none" stroke="#8c27f1" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- KPI Card 2 -->
+<div class="glass-card rounded-xl p-8 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-pink-100 dark:bg-pink-500/20 rounded-xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-pink-500 text-3xl">timer</span>
+</div>
+<div class="text-right">
+<span class="text-red-500 text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_down</span> -5.2%
+                                </span>
+<span class="text-[10px] uppercase font-bold text-gray-400">vs target</span>
+</div>
+</div>
+<h3 class="text-lg font-bold mb-1">Time to Hire</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-4xl font-black">22</span>
+<span class="text-gray-400 text-sm">Days avg.</span>
+</div>
+<div class="w-full h-24">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="grad2" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(236, 72, 153, 0.4);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(236, 72, 153, 0);stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,10 Q20,15 40,30 T80,25 T100,35 L100,40 L0,40 Z" fill="url(#grad2)"></path>
+<path d="M0,10 Q20,15 40,30 T80,25 T100,35" fill="none" stroke="#ec4899" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- KPI Card 3 -->
+<div class="glass-card rounded-xl p-8 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-blue-100 dark:bg-blue-500/20 rounded-xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-blue-500 text-3xl">verified_user</span>
+</div>
+<div class="text-right">
+<span class="text-green-500 text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +2.1%
+                                </span>
+<span class="text-[10px] uppercase font-bold text-gray-400">vs Q3</span>
+</div>
+</div>
+<h3 class="text-lg font-bold mb-1">Retention Rate</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-4xl font-black">94%</span>
+<span class="text-gray-400 text-sm">Total</span>
+</div>
+<div class="w-full h-24">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="grad3" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(59, 130, 246, 0.4);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(59, 130, 246, 0);stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,35 Q10,35 20,30 T40,25 T60,20 T80,15 T100,10 L100,40 L0,40 Z" fill="url(#grad3)"></path>
+<path d="M0,35 Q10,35 20,30 T40,25 T60,20 T80,15 T100,10" fill="none" stroke="#3b82f6" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- KPI Card 4 -->
+<div class="glass-card rounded-xl p-8 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-amber-100 dark:bg-amber-500/20 rounded-xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-amber-500 text-3xl">school</span>
+</div>
+<div class="text-right">
+<span class="text-green-500 text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +15%
+                                </span>
+<span class="text-[10px] uppercase font-bold text-gray-400">vs 2023</span>
+</div>
+</div>
+<h3 class="text-lg font-bold mb-1">Training ROI</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-4xl font-black">3.4x</span>
+<span class="text-gray-400 text-sm">Multiplier</span>
+</div>
+<div class="w-full h-24">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="grad4" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(245, 158, 11, 0.4);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(245, 158, 11, 0);stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,38 Q20,35 40,20 T80,10 T100,5 L100,40 L0,40 Z" fill="url(#grad4)"></path>
+<path d="M0,38 Q20,35 40,20 T80,10 T100,5" fill="none" stroke="#f59e0b" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- KPI Card 5 -->
+<div class="glass-card rounded-xl p-8 flex flex-col relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-purple-100 dark:bg-purple-500/20 rounded-xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-purple-500 text-3xl">payments</span>
+</div>
+<div class="text-right">
+<span class="text-gray-500 text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">horizontal_rule</span> 0%
+                                </span>
+<span class="text-[10px] uppercase font-bold text-gray-400">Stable</span>
+</div>
+</div>
+<h3 class="text-lg font-bold mb-1">Cost Per Hire</h3>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-4xl font-black">$4.2k</span>
+<span class="text-gray-400 text-sm">Budgeted</span>
+</div>
+<div class="w-full h-24">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="grad5" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(168, 85, 247, 0.4);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(168, 85, 247, 0);stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,20 Q25,18 50,22 T100,20 L100,40 L0,40 Z" fill="url(#grad5)"></path>
+<path d="M0,20 Q25,18 50,22 T100,20" fill="none" stroke="#a855f7" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Add KPI Card -->
+<div class="border-2 border-dashed border-primary/30 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-primary/60 hover:bg-primary/5 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl">add</span>
+</div>
+<span class="text-lg font-bold text-primary">Add New Metric</span>
+<p class="text-xs text-gray-400 text-center max-w-[150px]">Select from 50+ templates or create custom logic</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

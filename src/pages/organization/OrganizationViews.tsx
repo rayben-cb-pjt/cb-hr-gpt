@@ -9,7 +9,6 @@ import { OrgStatsSection } from '../../components/organization/OrgStatsSection';
 import { OrgToolbar } from '../../components/organization/OrgToolbar';
 import { Headquarter, Member, Team } from '../../constants';
 
-import { HeadquarterHeader } from '../../components/organization/HeadquarterHeader';
 import { useRole } from '../../contexts/RoleContext';
 
 interface OrganizationViewsProps {
@@ -135,21 +134,23 @@ export const OrganizationViews = memo((props: OrganizationViewsProps) => {
                 isSeedLoading={seedOperation.isLoading}
             />
 
-            <OrganizationPageHeader subtitle={headerSubtitle} />
+            {/* Merged Header with Headquarter Info */}
+            <OrganizationPageHeader
+                subtitle={headerSubtitle}
+                headquarter={
+                    groupedHeadquarters.sections.length === 1 && activeTab === 'orgChart'
+                        ? groupedHeadquarters.sections[0].headquarter
+                        : undefined
+                }
+                onEditHeadquarter={
+                    groupedHeadquarters.sections.length === 1 && activeTab === 'orgChart'
+                        ? () => openHeadquarterModal(groupedHeadquarters.sections[0].headquarter)
+                        : undefined
+                }
+                canManageHeadquarterLead={canManageHeadquarterLead}
+            />
 
             <OrgStatsSection stats={stats} statusFilter={statusFilter} onStatusFilter={handleStatusFilter} />
-
-            {/* Single Headquarter Header (Moved Up - Static, no collapse) */}
-            {groupedHeadquarters.sections.length === 1 && activeTab === 'orgChart' && (
-                <div className="mb-6">
-                    <HeadquarterHeader
-                        headquarter={groupedHeadquarters.sections[0].headquarter}
-                        onEditHeadquarter={() => openHeadquarterModal(groupedHeadquarters.sections[0].headquarter)}
-                        canManageHeadquarterLead={canManageHeadquarterLead}
-                        disableCollapse={true}
-                    />
-                </div>
-            )}
 
             <OrgToolbar
                 searchTerm={searchTerm}

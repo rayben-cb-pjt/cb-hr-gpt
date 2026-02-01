@@ -76,7 +76,7 @@ export const AccessRequestItem: React.FC<AccessRequestItemProps> = ({
                     <div className="font-semibold text-slate-700 dark:text-slate-200">{partTitle}</div>
                 </div>
                 <div>
-                    <div className="text-slate-400 mb-1">매칭 멤버</div>
+                    <div className="text-slate-400 mb-1">매칭 구성원</div>
                     <div className="font-semibold text-slate-700 dark:text-slate-200">{memberName}</div>
                 </div>
             </div>

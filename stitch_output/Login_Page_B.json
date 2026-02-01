@@ -1,0 +1,75 @@
+{
+  "id": 1002,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"9693539807998349199\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/8ff996a05a9549cfa1359a67b0ddd921\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidWbZDwg7sBAHgDj3DB28NnPzZ4yUuN4-ubp2qBpFFY0ue66Kcb6YVbBUHXKUijROpX-teYiFQFsc-JlpN-vinlNevXcaEl671sV1wIoTiy30jcNCaWQkCf3iVljf8V-HeemQfehresO2wAgmbm1AempOaS9ipE1U6HQoyDovanWPcQnVqPas1bTwTW7APzq6gMi7hvm9m8jetDPw44PJ6bssqOau5fwKw4kVRzoEmp4sQ2Tf8ntrEbRS4A\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/b0f7959b9dcf4507b3faa6d21e029c4c\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzU5YmYxMjIwOGU1YzRkNGU5YTE0ZWY3MzRiNzI4NThlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"1d6291a1225d4cb799ce271a739f1cc2\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Modern Creative Login Page\",\"prompt\":\"Title: Modern Creative Login Page\\nContext: Modern Creative HR SaaS Login Page.\\nDescription of the screen: A high-end modern SaaS login page with a creative aesthetic. The background features a vibrant, soft mesh gradient using violet, pink, and cyan tones. The login form is housed in a central glassmorphism panel (bg-white/40 backdrop-blur-xl) with deeply rounded corners (rounded-3xl) and a subtle glowing white border. The 'HR Nexus' logo is a gradient-filled icon. Form fields for 'Email' and 'Password' are minimalist with glass-styled backgrounds and vibrant focus rings. The 'Sign In' button uses an Electric Violet gradient with a soft glowing shadow effect on hover. Below the button, 'Forgot Password?' and 'Sign Up' links are styled with subtle hover glow. The overall look is immersive, high-tech, and visually striking. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/1d6291a1225d4cb799ce271a739f1cc2\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"SPACE_GROTESK\",\"roundness\":\"ROUND_FULL\",\"customColor\":\"#7f0df2\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"SPACE_GROTESK\",\"roundness\":\"ROUND_FULL\",\"customColor\":\"#7f0df2\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Modern Creative Login Page\"}},{\"text\":\"The \\\"Modern Creative\\\" Login Page has been generated:\\n\\n- Modern Creative Login Page: A visually immersive login experience utilizing a soft mesh gradient background, glassmorphism form panels, and vibrant gradient accents for a high-end SaaS feel.\\n\\nWould you like to design a creative \\\"Success/Welcome\\\" animation screen after login or should we create the \\\"Account Setup\\\" flow in this same style?\"},{\"suggestion\":\"Design the Welcome animation screen\"},{\"suggestion\":\"Create the creative Account Setup flow\"},{\"suggestion\":\"Add an interactive \\\"Floating 3D Elements\\\" background to the login page\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzU5YmYxMjIwOGU1YzRkNGU5YTE0ZWY3MzRiNzI4NThlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/b0f7959b9dcf4507b3faa6d21e029c4c"
+                },
+                "id": "1d6291a1225d4cb799ce271a739f1cc2",
+                "name": "projects/5760083008672865858/screens/1d6291a1225d4cb799ce271a739f1cc2",
+                "prompt": "Title: Modern Creative Login Page\nContext: Modern Creative HR SaaS Login Page.\nDescription of the screen: A high-end modern SaaS login page with a creative aesthetic. The background features a vibrant, soft mesh gradient using violet, pink, and cyan tones. The login form is housed in a central glassmorphism panel (bg-white/40 backdrop-blur-xl) with deeply rounded corners (rounded-3xl) and a subtle glowing white border. The 'HR Nexus' logo is a gradient-filled icon. Form fields for 'Email' and 'Password' are minimalist with glass-styled backgrounds and vibrant focus rings. The 'Sign In' button uses an Electric Violet gradient with a soft glowing shadow effect on hover. Below the button, 'Forgot Password?' and 'Sign Up' links are styled with subtle hover glow. The overall look is immersive, high-tech, and visually striking. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidWbZDwg7sBAHgDj3DB28NnPzZ4yUuN4-ubp2qBpFFY0ue66Kcb6YVbBUHXKUijROpX-teYiFQFsc-JlpN-vinlNevXcaEl671sV1wIoTiy30jcNCaWQkCf3iVljf8V-HeemQfehresO2wAgmbm1AempOaS9ipE1U6HQoyDovanWPcQnVqPas1bTwTW7APzq6gMi7hvm9m8jetDPw44PJ6bssqOau5fwKw4kVRzoEmp4sQ2Tf8ntrEbRS4A",
+                  "name": "projects/5760083008672865858/files/8ff996a05a9549cfa1359a67b0ddd921"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#7f0df2",
+                  "font": "SPACE_GROTESK",
+                  "roundness": "ROUND_FULL",
+                  "saturation": 3
+                },
+                "title": "Modern Creative Login Page",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#7f0df2",
+              "font": "SPACE_GROTESK",
+              "roundness": "ROUND_FULL",
+              "saturation": 3
+            },
+            "title": "Modern Creative Login Page"
+          }
+        },
+        {
+          "text": "The \"Modern Creative\" Login Page has been generated:\n\n- Modern Creative Login Page: A visually immersive login experience utilizing a soft mesh gradient background, glassmorphism form panels, and vibrant gradient accents for a high-end SaaS feel.\n\nWould you like to design a creative \"Success/Welcome\" animation screen after login or should we create the \"Account Setup\" flow in this same style?"
+        },
+        {
+          "suggestion": "Design the Welcome animation screen"
+        },
+        {
+          "suggestion": "Create the creative Account Setup flow"
+        },
+        {
+          "suggestion": "Add an interactive \"Floating 3D Elements\" background to the login page"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "9693539807998349199"
+    }
+  }
+}

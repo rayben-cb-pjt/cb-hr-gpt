@@ -119,7 +119,13 @@ export interface Evaluation {
     progress: number;
     score: number | null;
     templateSnapshot?: EvaluationTemplate;
-    answers?: { itemId: number; score: number; grade?: string | undefined; comment: string }[];
+    answers?: {
+        itemId: number;
+        score: number;
+        grade?: string | undefined;
+        comment: string;
+        kpi?: { target: number; actual: number; ratio: number; autoScore: number };
+    }[];
 }
 
 export interface EvaluationTemplate {
@@ -153,10 +159,14 @@ export interface EvaluationItem {
     title: string;
     weight: number;
     details: {
-        metric?: string;
-        target?: string;
-        calculation?: string;
-        description?: string;
+        metric?: string | undefined;
+        target?: string | undefined;
+        calculation?: string | undefined;
+        description?: string | undefined;
+
+        kpiMode?: 'manual' | 'targetActual' | undefined;
+        kpiTargetLabel?: string | undefined;
+        kpiActualLabel?: string | undefined;
     };
     scoringType?: '5grade' | '5point' | '10point' | '100point' | '3level' | 'likert5';
     scoring: { grade: string; description: string; score?: number }[];

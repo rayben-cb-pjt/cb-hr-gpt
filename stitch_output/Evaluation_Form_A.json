@@ -1,0 +1,75 @@
+{
+  "id": 1008,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"12366935897039740251\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/2b0ad146f43a4b6cb9cebca2b3099e3e\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidV8e3ogp3JA4_1Nf59mAq4Xx63NCn36VC7zd9TLUCthDVV4x6mn9wtpKXaq74bU_InFik_wmGPW3CylWj0iiZViwYcDf3EpHKojQfGuvAS48v5rQAVUhjM8inZFTN4_zWY-gdBq0C5w2Dr4k0iE4FWMlsxUtaLrh_e_T3wpmyv4Yw8wKfvwJXLr9E07KZc3rbHc8EPwzXhDq_xx7KBzb9jh1JI8ypMAfvGFx5mkQgmDZ3g-btjh4gUPMUw\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/4a599c4e32364263b40e6217f8322ffa\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2NmZThiODM2ZmM2ODQwNGQ4YjdiZGYzY2E2MzFlNWE3EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"a45aa4e751924ff09559a2a4bfa3e00e\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"3334\",\"title\":\"Corporate Evaluation Form Interface\",\"prompt\":\"Title: Corporate Evaluation Form Interface\\nContext: Standard Corporate HR SaaS Evaluation Form.\\nDescription of the screen: A high-fidelity, professional performance evaluation form. The design is clean and structured with a white background and corporate blue (#1d4ed8) accents. It features a progress stepper at the top. The form is divided into clear sections (Self-Evaluation, Core Competencies, Goals) using white cards with sharp 1px slate-200 borders. Includes form elements like standard text inputs, textareas for feedback, and a structured rating system with custom radio buttons. Primary buttons are solid blue with a rounded-md radius. Typography uses Inter with high contrast for readability and professional trust. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/a45aa4e751924ff09559a2a4bfa3e00e\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#1d4fd7\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#1d4fd7\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Corporate Evaluation Form Interface\"}},{\"text\":\"The \\\"Standard Corporate\\\" Evaluation Form has been generated:\\n\\n- Corporate Evaluation Form Interface: A structured and professional form featuring a progress stepper, clear section dividers, and a clean typography system designed for trust and efficiency in performance reviews.\\n\\nWould you like to see the \\\"Evaluation Success\\\" confirmation page or a \\\"Review History\\\" table in this same corporate style?\"},{\"suggestion\":\"Design the Evaluation Success page\"},{\"suggestion\":\"Create a Review History table\"},{\"suggestion\":\"Add a \\\"Save as Draft\\\" confirmation modal\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "3334",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2NmZThiODM2ZmM2ODQwNGQ4YjdiZGYzY2E2MzFlNWE3EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/4a599c4e32364263b40e6217f8322ffa"
+                },
+                "id": "a45aa4e751924ff09559a2a4bfa3e00e",
+                "name": "projects/5760083008672865858/screens/a45aa4e751924ff09559a2a4bfa3e00e",
+                "prompt": "Title: Corporate Evaluation Form Interface\nContext: Standard Corporate HR SaaS Evaluation Form.\nDescription of the screen: A high-fidelity, professional performance evaluation form. The design is clean and structured with a white background and corporate blue (#1d4ed8) accents. It features a progress stepper at the top. The form is divided into clear sections (Self-Evaluation, Core Competencies, Goals) using white cards with sharp 1px slate-200 borders. Includes form elements like standard text inputs, textareas for feedback, and a structured rating system with custom radio buttons. Primary buttons are solid blue with a rounded-md radius. Typography uses Inter with high contrast for readability and professional trust. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidV8e3ogp3JA4_1Nf59mAq4Xx63NCn36VC7zd9TLUCthDVV4x6mn9wtpKXaq74bU_InFik_wmGPW3CylWj0iiZViwYcDf3EpHKojQfGuvAS48v5rQAVUhjM8inZFTN4_zWY-gdBq0C5w2Dr4k0iE4FWMlsxUtaLrh_e_T3wpmyv4Yw8wKfvwJXLr9E07KZc3rbHc8EPwzXhDq_xx7KBzb9jh1JI8ypMAfvGFx5mkQgmDZ3g-btjh4gUPMUw",
+                  "name": "projects/5760083008672865858/files/2b0ad146f43a4b6cb9cebca2b3099e3e"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#1d4fd7",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Corporate Evaluation Form Interface",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#1d4fd7",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Corporate Evaluation Form Interface"
+          }
+        },
+        {
+          "text": "The \"Standard Corporate\" Evaluation Form has been generated:\n\n- Corporate Evaluation Form Interface: A structured and professional form featuring a progress stepper, clear section dividers, and a clean typography system designed for trust and efficiency in performance reviews.\n\nWould you like to see the \"Evaluation Success\" confirmation page or a \"Review History\" table in this same corporate style?"
+        },
+        {
+          "suggestion": "Design the Evaluation Success page"
+        },
+        {
+          "suggestion": "Create a Review History table"
+        },
+        {
+          "suggestion": "Add a \"Save as Draft\" confirmation modal"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "12366935897039740251"
+    }
+  }
+}

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Dense Evaluation Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .data-grid-row:nth-child(even) { background-color: rgba(246, 247, 248, 0.5); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation (Compact Slate-900) -->
+<aside class="w-16 flex flex-col items-center py-4 bg-slate-900 border-r border-slate-800 shrink-0">
+<div class="mb-8">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">analytics</span>
+</div>
+</div>
+<nav class="flex flex-col gap-4 flex-1">
+<button class="p-2 text-primary bg-primary/10 rounded-lg" title="Overview">
+<span class="material-symbols-outlined">dashboard</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-white transition-colors" title="Competencies">
+<span class="material-symbols-outlined">fact_check</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-white transition-colors" title="KPIs">
+<span class="material-symbols-outlined">query_stats</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-white transition-colors" title="History">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-white transition-colors" title="Team Data">
+<span class="material-symbols-outlined">group</span>
+</button>
+</nav>
+<div class="mt-auto">
+<div class="size-8 rounded-full border border-slate-700 bg-cover bg-center" data-alt="Reviewer profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9msEK6C71fdYznOhFHN2JZ0ndCaL47hnH50zxl6ou9B73yWqCCet6-MRcGb53O4LKPwnIhPqRsSjsQSwquibWewMlLl_W9_IRIqJzeS8_ungTsDzJkCg5UMjpbkKmOI4mn18iRu_yTq5xd6VSof4HhjxTuwlD9kR7ajzLOCAtQTLJBLdnv6_BTniNsCoCj1ob47M1m8oiUpEAUkLYN1KlGAxkp2kk-_D1mt0FWw2gcB0APenivQbYEx6P1oFzMxX7rMQgEYE4gLA')"></div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-[#f8f9fa] dark:bg-slate-950">
+<!-- Compact Performance Header -->
+<header class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-lg bg-cover bg-center border border-slate-200" data-alt="Marcus Wright portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAV1pfdZlemsYqusqIHjXrimbrg4MTSHAAfQhNPYtIGLeUf8PmdcVz4P22vKA-E3cK7AWy_q5KUOkzRuLLIwn2OxzZXyxtUZaM0cdM8yky5YyEjKQkTe6oslESnEJjIeNb99sBFZjS_anOtFKYSlwjRkq9ij5cYmoJu9CUnj1pei70hVryDl35jusJGiP0dsk0mx-SHp1g1EuWn8WaWlRw_vnikUbE8hfjFSV0asUmaXuZ5tctcotTRBcNT39nVSY7iKBhw82LqS5U')"></div>
+<div>
+<h1 class="text-sm font-bold leading-tight">Marcus Wright</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Senior Software Engineer • Eng Dept</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Sparklines placeholders -->
+<div class="flex gap-4">
+<div class="flex flex-col items-end">
+<span class="text-[9px] text-slate-400 uppercase font-bold">Efficiency</span>
+<div class="flex items-end gap-[2px] h-4">
+<div class="w-1 bg-primary/30 h-2 rounded-t-[1px]"></div>
+<div class="w-1 bg-primary/40 h-3 rounded-t-[1px]"></div>
+<div class="w-1 bg-primary/60 h-2 rounded-t-[1px]"></div>
+<div class="w-1 bg-primary h-4 rounded-t-[1px]"></div>
+</div>
+</div>
+<div class="flex flex-col items-end border-l border-slate-200 pl-4">
+<span class="text-[9px] text-slate-400 uppercase font-bold">Error Rate</span>
+<div class="flex items-end gap-[2px] h-4">
+<div class="w-1 bg-red-400/80 h-4 rounded-t-[1px]"></div>
+<div class="w-1 bg-red-400/60 h-3 rounded-t-[1px]"></div>
+<div class="w-1 bg-red-400/40 h-2 rounded-t-[1px]"></div>
+<div class="w-1 bg-green-500 h-1 rounded-t-[1px]"></div>
+</div>
+</div>
+</div>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 text-xs font-bold bg-slate-100 text-slate-700 rounded-md hover:bg-slate-200">Export</button>
+<button class="px-3 py-1.5 text-xs font-bold bg-primary text-white rounded-md shadow-sm">Save Progress</button>
+</div>
+</div>
+</header>
+<div class="flex-1 flex overflow-hidden">
+<!-- Evaluation Form (Dense Grid) -->
+<section class="flex-1 overflow-y-auto p-3 no-scrollbar space-y-3">
+<!-- Section: Quantitative Competencies -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-sm">
+<div class="bg-slate-50 dark:bg-slate-800/50 px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-700 dark:text-slate-300">CORE COMPETENCIES</h3>
+<span class="text-[10px] text-slate-400">Section 1 of 4</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] uppercase text-slate-400 border-b border-slate-100">
+<th class="px-3 py-2 font-semibold">Competency</th>
+<th class="px-3 py-2 font-semibold">Rating (1-5)</th>
+<th class="px-3 py-2 font-semibold">Trend</th>
+<th class="px-3 py-2 font-semibold">Weight</th>
+<th class="px-3 py-2 font-semibold text-right">Self Eval</th>
+</tr>
+</thead>
+<tbody class="text-xs">
+<tr class="data-grid-row border-b border-slate-50">
+<td class="px-3 py-2 font-medium">Technical Proficiency</td>
+<td class="px-3 py-2">
+<div class="flex gap-1">
+<button class="size-6 flex items-center justify-center rounded bg-slate-100 hover:bg-primary/20">1</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100 hover:bg-primary/20">2</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100 hover:bg-primary/20">3</button>
+<button class="size-6 flex items-center justify-center rounded bg-primary text-white font-bold">4</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100 hover:bg-primary/20">5</button>
+</div>
+</td>
+<td class="px-3 py-2">
+<span class="inline-flex items-center text-green-600 text-[10px] font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> 0.2
+                                            </span>
+</td>
+<td class="px-3 py-2 text-slate-500">25%</td>
+<td class="px-3 py-2 text-right font-semibold">4.5</td>
+</tr>
+<tr class="data-grid-row border-b border-slate-50">
+<td class="px-3 py-2 font-medium">Code Quality &amp; Maintenance</td>
+<td class="px-3 py-2">
+<div class="flex gap-1">
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">1</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">2</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">3</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">4</button>
+<button class="size-6 flex items-center justify-center rounded bg-primary text-white font-bold">5</button>
+</div>
+</td>
+<td class="px-3 py-2">
+<span class="inline-flex items-center text-slate-400 text-[10px] font-bold">
+<span class="material-symbols-outlined text-sm">horizontal_rule</span> 0.0
+                                            </span>
+</td>
+<td class="px-3 py-2 text-slate-500">20%</td>
+<td class="px-3 py-2 text-right font-semibold">4.0</td>
+</tr>
+<tr class="data-grid-row border-b border-slate-50">
+<td class="px-3 py-2 font-medium">Communication &amp; Teamwork</td>
+<td class="px-3 py-2">
+<div class="flex gap-1">
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">1</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">2</button>
+<button class="size-6 flex items-center justify-center rounded bg-primary text-white font-bold">3</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">4</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">5</button>
+</div>
+</td>
+<td class="px-3 py-2">
+<span class="inline-flex items-center text-red-600 text-[10px] font-bold">
+<span class="material-symbols-outlined text-sm">trending_down</span> 0.5
+                                            </span>
+</td>
+<td class="px-3 py-2 text-slate-500">15%</td>
+<td class="px-3 py-2 text-right font-semibold">3.5</td>
+</tr>
+<tr class="data-grid-row border-b border-slate-50">
+<td class="px-3 py-2 font-medium">Mentorship &amp; Leadership</td>
+<td class="px-3 py-2">
+<div class="flex gap-1">
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">1</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">2</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">3</button>
+<button class="size-6 flex items-center justify-center rounded bg-primary text-white font-bold">4</button>
+<button class="size-6 flex items-center justify-center rounded bg-slate-100">5</button>
+</div>
+</td>
+<td class="px-3 py-2">
+<span class="inline-flex items-center text-green-600 text-[10px] font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> 1.2
+                                            </span>
+</td>
+<td class="px-3 py-2 text-slate-500">10%</td>
+<td class="px-3 py-2 text-right font-semibold">4.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section: Qualitative Feedback -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-sm flex flex-col">
+<div class="bg-slate-50 dark:bg-slate-800/50 px-3 py-1.5 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Key Strengths</h3>
+</div>
+<div class="p-2 relative flex-1">
+<textarea class="w-full h-32 text-xs border-none focus:ring-0 p-0 resize-none bg-transparent dark:text-slate-100" placeholder="Enter specific examples of exceptional performance..."></textarea>
+<span class="absolute bottom-2 right-2 text-[10px] text-slate-400 font-medium">124 / 1000</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-sm flex flex-col">
+<div class="bg-slate-50 dark:bg-slate-800/50 px-3 py-1.5 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Development Areas</h3>
+</div>
+<div class="p-2 relative flex-1">
+<textarea class="w-full h-32 text-xs border-none focus:ring-0 p-0 resize-none bg-transparent dark:text-slate-100" placeholder="Focus on areas for growth and next steps..."></textarea>
+<span class="absolute bottom-2 right-2 text-[10px] text-slate-400 font-medium">0 / 1000</span>
+</div>
+</div>
+</div>
+<!-- Section: Goals Tracking -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-sm">
+<div class="bg-slate-50 dark:bg-slate-800/50 px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-xs font-bold text-slate-700 dark:text-slate-300">ANNUAL GOALS</h3>
+<button class="text-[10px] text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">add_circle</span> ADD GOAL
+                            </button>
+</div>
+<div class="p-3 space-y-2">
+<div class="flex items-center gap-4 text-xs">
+<div class="flex-1">
+<p class="font-semibold text-slate-800 dark:text-slate-200">Refactor Legacy Checkout Module</p>
+<div class="w-full bg-slate-100 h-1 rounded-full mt-1 overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+<div class="w-20 text-right">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-[10px] font-bold">85% DONE</span>
+</div>
+<div class="w-10">
+<span class="material-symbols-outlined text-slate-300 hover:text-primary cursor-pointer">edit</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<div class="flex-1">
+<p class="font-semibold text-slate-800 dark:text-slate-200">Mentor 2 Junior Devs (Onboarding)</p>
+<div class="w-full bg-slate-100 h-1 rounded-full mt-1 overflow-hidden">
+<div class="bg-primary h-full w-[40%]"></div>
+</div>
+</div>
+<div class="w-20 text-right">
+<span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-[10px] font-bold">IN PROGRESS</span>
+</div>
+<div class="w-10">
+<span class="material-symbols-outlined text-slate-300 hover:text-primary cursor-pointer">edit</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reference Metrics Sidebar (Right) -->
+<aside class="w-64 border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-4 shrink-0 overflow-y-auto no-scrollbar">
+<div>
+<h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest">Contextual Benchmarks</h4>
+<div class="space-y-2">
+<div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+<p class="text-[10px] text-slate-500 font-medium">Overall Team Avg</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-lg font-bold">4.21</span>
+<span class="text-[10px] text-green-600 font-bold">+4% vs Q3</span>
+</div>
+</div>
+<div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+<p class="text-[10px] text-slate-500 font-medium">Previous Rating (2023)</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-lg font-bold">4.50</span>
+<span class="text-[10px] text-slate-400 font-bold">Standard Year</span>
+</div>
+</div>
+<div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+<p class="text-[10px] text-slate-500 font-medium">Peers at Same Level</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-lg font-bold">3.95</span>
+<span class="text-[10px] text-primary font-bold">Above Avg</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+<h4 class="text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest">Recent Feedback</h4>
+<div class="space-y-3">
+<div class="flex gap-2">
+<div class="size-6 rounded-full bg-slate-200 shrink-0"></div>
+<div>
+<p class="text-[11px] leading-tight italic text-slate-600 dark:text-slate-400">"Excellent leadership during the outage last week..."</p>
+<span class="text-[9px] text-slate-400">Jane D. • 4 days ago</span>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="size-6 rounded-full bg-slate-200 shrink-0"></div>
+<div>
+<p class="text-[11px] leading-tight italic text-slate-600 dark:text-slate-400">"Consistently delivers PRs on time with high test coverage."</p>
+<span class="text-[9px] text-slate-400">Mike R. • 2 weeks ago</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 p-3 bg-primary/5 border border-primary/10 rounded-lg">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-base">info</span>
+<span class="text-[10px] font-bold text-primary uppercase">Evaluation Tip</span>
+</div>
+<p class="text-[10px] leading-relaxed text-slate-600 dark:text-slate-300">
+                            Power user mode enabled. Use [Ctrl+S] to quick save and [Tab] to navigate the rating grid.
+                        </p>
+</div>
+</aside>
+</div>
+<!-- Footer Actions -->
+<footer class="h-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-green-500"></div>
+<span class="text-[10px] text-slate-400 uppercase font-bold tracking-tight">Auto-saved at 14:32:01</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-700 uppercase tracking-wide">Cancel</button>
+<button class="px-6 py-1.5 bg-primary text-white text-xs font-bold rounded-md shadow-lg shadow-primary/20 hover:brightness-105 transition-all">SUBMIT EVALUATION</button>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

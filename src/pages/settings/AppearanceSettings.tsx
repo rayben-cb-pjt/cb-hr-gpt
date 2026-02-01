@@ -13,7 +13,7 @@ export const AppearanceSettings = () => {
 
     return (
         <SettingsCard title="화면 설정" description="작업 환경을 커스터마이징합니다.">
-            <div className="space-y-8">
+            <div className="space-y-4">
                 <div>
                     <label className="text-sm font-bold text-slate-900 dark:text-slate-100 block mb-3">테마 설정</label>
                     <div className="grid grid-cols-3 gap-4">

@@ -1,4 +1,4 @@
-import { Plus } from '@phosphor-icons/react';
+import { Files, Plus } from '@phosphor-icons/react';
 import { memo, RefObject } from 'react';
 import { EvaluationTemplate } from '../../constants';
 import { Button, PageHeader } from '../common';
@@ -67,6 +67,7 @@ export const LibraryListMode = memo((props: LibraryListModeProps) => {
             <PageHeader
                 title="평가 템플릿"
                 description="평가에 사용할 템플릿을 관리하세요."
+                icon={Files}
                 action={
                     <Button variant="default" onClick={props.onCreateNew} disabled={props.isBusy}>
                         <Plus className="w-5 h-5 mr-2" weight="bold" />

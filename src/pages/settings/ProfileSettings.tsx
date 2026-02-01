@@ -10,7 +10,7 @@ export const ProfileSettings = () => {
             title="프로필 정보"
             description="Google 계정과 연동되어 관리됩니다. 개인정보 변경은 Google 계정 설정을 이용해주세요."
         >
-            <div className="bg-slate-50 rounded-xl border border-slate-200 p-6 mb-8 flex items-start justify-between">
+            <div className="bg-slate-50 rounded-xl border border-slate-200 p-6 mb-4 flex items-start justify-between">
                 <div className="flex items-center">
                     <div className="relative">
                         <img

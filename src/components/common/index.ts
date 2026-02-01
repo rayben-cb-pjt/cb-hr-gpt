@@ -14,6 +14,7 @@ export * from './IconButton';
 export * from './Input';
 export * from './Modal';
 export * from './PageHeader';
+export * from './SearchableSelect';
 export * from './SearchInput';
 export * from './Skeleton';
 export * from './SortDropdown';

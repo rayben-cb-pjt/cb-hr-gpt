@@ -12,7 +12,7 @@ export const NotificationSettings = () => {
 
     return (
         <SettingsCard title="알림 및 일정" description="다양한 채널로 중요한 알림을 받아보세요.">
-            <div className="space-y-8">
+            <div className="space-y-4">
                 <div>
                     <SectionHeader icon={Calendar} title="일정 동기화" />
                     <div className="bg-white rounded-lg border border-slate-200 p-4">

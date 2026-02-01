@@ -1,0 +1,75 @@
+{
+  "id": 1009,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"8325858596622210945\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/a2acd8583c0c42b5adc5055d9d0d5c50\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidWTCJ5qRNVRoG74fEOTIqsDrthdO08W4neIf48bJKL36IcY9UO0sufEqRQCD8e8KUJrrfjJclNeFh3DM8zrNO1KP8TBiPxdTiMz_KwuvyFtA1mX3lQKZekhHed7Qji_C4_HGHEXTwQiTxaBSkf37_QlXtUEVarn1h937VNo6ucWf-_IUotzSrT32diJdtaAph8ObcXE6n1x8D3B9eFJUjP0YLQB3-vjeSeQ-qOVlJ29EQnnO91oGNBBBEs\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/c59a4bacb40e4f9bb28ae683115ca11d\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2E2YTdjY2VjNjU4MzQzOWViNmU2YTVmYTU2YTQ1OWRhEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"e85b1ba6c271404e92caa9aa6e4c0004\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"3886\",\"title\":\"Modern Creative Evaluation Form\",\"prompt\":\"Title: Modern Creative Evaluation Form\\nContext: Modern Creative HR SaaS Evaluation Form.\\nDescription of the screen: A creative and high-end SaaS evaluation form. The background uses a soft, animated mesh gradient in pastel tones. The form itself is contained within a large glassmorphism panel (bg-white/40 backdrop-blur-xl) with deeply rounded corners (rounded-3xl) and a subtle glowing border. Sections are divided into interactive cards that use vibrant secondary colors (violet, pink, and cyan) for progress indicators and highlights. Features include: 1. A playful, animated progress tracker. 2. Rating scales with glass-styled buttons and soft glows. 3. Feedback text areas with colorful focus states. 4. A 'Success' summary section with high-end typography and subtle floating elements. All interactions feature smooth spring animations and transitions. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/e85b1ba6c271404e92caa9aa6e4c0004\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"SPLINE_SANS\",\"roundness\":\"ROUND_TWELVE\",\"customColor\":\"#2badee\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"SPLINE_SANS\",\"roundness\":\"ROUND_TWELVE\",\"customColor\":\"#2badee\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Modern Creative Evaluation Form\"}},{\"text\":\"The \\\"Modern Creative\\\" Evaluation Form has been generated:\\n\\n- Modern Creative Evaluation Form: A visually immersive interface using glassmorphism, soft mesh gradients, and vibrant accent colors to create an engaging and high-end performance review experience.\\n\\nWould you like to design a creative \\\"Review Completed\\\" celebration screen or perhaps an interactive \\\"Goals Dashboard\\\" in this same style?\"},{\"suggestion\":\"Design the Review Completed celebration screen\"},{\"suggestion\":\"Create an interactive Goals Dashboard\"},{\"suggestion\":\"Add an AI-assisted \\\"Feedback Suggestion\\\" panel\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "3886",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2E2YTdjY2VjNjU4MzQzOWViNmU2YTVmYTU2YTQ1OWRhEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/c59a4bacb40e4f9bb28ae683115ca11d"
+                },
+                "id": "e85b1ba6c271404e92caa9aa6e4c0004",
+                "name": "projects/5760083008672865858/screens/e85b1ba6c271404e92caa9aa6e4c0004",
+                "prompt": "Title: Modern Creative Evaluation Form\nContext: Modern Creative HR SaaS Evaluation Form.\nDescription of the screen: A creative and high-end SaaS evaluation form. The background uses a soft, animated mesh gradient in pastel tones. The form itself is contained within a large glassmorphism panel (bg-white/40 backdrop-blur-xl) with deeply rounded corners (rounded-3xl) and a subtle glowing border. Sections are divided into interactive cards that use vibrant secondary colors (violet, pink, and cyan) for progress indicators and highlights. Features include: 1. A playful, animated progress tracker. 2. Rating scales with glass-styled buttons and soft glows. 3. Feedback text areas with colorful focus states. 4. A 'Success' summary section with high-end typography and subtle floating elements. All interactions feature smooth spring animations and transitions. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidWTCJ5qRNVRoG74fEOTIqsDrthdO08W4neIf48bJKL36IcY9UO0sufEqRQCD8e8KUJrrfjJclNeFh3DM8zrNO1KP8TBiPxdTiMz_KwuvyFtA1mX3lQKZekhHed7Qji_C4_HGHEXTwQiTxaBSkf37_QlXtUEVarn1h937VNo6ucWf-_IUotzSrT32diJdtaAph8ObcXE6n1x8D3B9eFJUjP0YLQB3-vjeSeQ-qOVlJ29EQnnO91oGNBBBEs",
+                  "name": "projects/5760083008672865858/files/a2acd8583c0c42b5adc5055d9d0d5c50"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#2badee",
+                  "font": "SPLINE_SANS",
+                  "roundness": "ROUND_TWELVE",
+                  "saturation": 3
+                },
+                "title": "Modern Creative Evaluation Form",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#2badee",
+              "font": "SPLINE_SANS",
+              "roundness": "ROUND_TWELVE",
+              "saturation": 3
+            },
+            "title": "Modern Creative Evaluation Form"
+          }
+        },
+        {
+          "text": "The \"Modern Creative\" Evaluation Form has been generated:\n\n- Modern Creative Evaluation Form: A visually immersive interface using glassmorphism, soft mesh gradients, and vibrant accent colors to create an engaging and high-end performance review experience.\n\nWould you like to design a creative \"Review Completed\" celebration screen or perhaps an interactive \"Goals Dashboard\" in this same style?"
+        },
+        {
+          "suggestion": "Design the Review Completed celebration screen"
+        },
+        {
+          "suggestion": "Create an interactive Goals Dashboard"
+        },
+        {
+          "suggestion": "Add an AI-assisted \"Feedback Suggestion\" panel"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "8325858596622210945"
+    }
+  }
+}

@@ -33,6 +33,7 @@ export interface EvaluationAnswerDetail {
     score: number;
     grade?: string | undefined;
     comment?: string | undefined;
+    kpi?: { target: number; actual: number; ratio: number; autoScore: number };
 }
 
 interface EvaluationResultProps {
@@ -138,7 +139,7 @@ const EvaluationResult: React.FC<EvaluationResultProps> = memo(({ resultData, on
             />
             <div ref={resultRef}>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div className="lg:col-span-2 space-y-8">
+                    <div className="lg:col-span-2 space-y-4">
                         <SummaryCard finalScore={finalScore} finalGrade={finalGrade} summary={summary} />
                         <div className="bg-white p-6 rounded-xl shadow-sm">
                             <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center">

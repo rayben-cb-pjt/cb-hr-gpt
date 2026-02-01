@@ -2,6 +2,7 @@
 
 **역할 이름:** 프로메테우스 (Prometheus)
 **파일 경로:** `.agent/roles/prometheus.md`
+**모델:** GPT-5.2 Codex
 
 ## 개요
 

@@ -1,6 +1,6 @@
 import React, { lazy, memo, Suspense } from 'react';
 import { CapabilityRadarData, DepartmentPerformance, ScoreDistribution } from '../../types/dashboard';
-import { Card, ErrorBoundary, Skeleton } from '../common';
+import { ErrorBoundary, Skeleton } from '../common';
 
 // Lazy load chart components for code splitting
 const ScoreDistributionChart = lazy(() =>
@@ -32,13 +32,13 @@ const ChartLoadingFallback = ({ variant }: { variant: 'circular' | 'rectangular'
 
 export const ChartSection: React.FC<ChartSectionProps> = memo(
     ({ isTeamLeader, distributionData, deptPerformanceData, radarData, isLoading = false }) => (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-            <Card className="p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
                 <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-foreground">
+                    <h2 className="text-xl font-bold text-slate-800">
                         {isTeamLeader ? '팀원 등급 분포' : '평가 등급 분포'}
                     </h2>
-                    <button disabled className="text-sm text-muted-foreground cursor-not-allowed opacity-50">
+                    <button disabled className="text-sm text-slate-400 cursor-not-allowed">
                         더보기
                     </button>
                 </div>
@@ -51,13 +51,13 @@ export const ChartSection: React.FC<ChartSectionProps> = memo(
                         </Suspense>
                     )}
                 </ErrorBoundary>
-            </Card>
-            <Card className="p-6">
+            </div>
+            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
                 <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-foreground">
+                    <h2 className="text-xl font-bold text-slate-800">
                         {isTeamLeader ? '팀원별 성과 현황' : '팀별 성과 현황'}
                     </h2>
-                    <button disabled className="text-sm text-muted-foreground cursor-not-allowed opacity-50">
+                    <button disabled className="text-sm text-slate-400 cursor-not-allowed">
                         상세 비교
                     </button>
                 </div>
@@ -70,13 +70,13 @@ export const ChartSection: React.FC<ChartSectionProps> = memo(
                         </Suspense>
                     )}
                 </ErrorBoundary>
-            </Card>
-            <Card className="p-6">
+            </div>
+            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
                 <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-foreground">
-                        {isTeamLeader ? '팀 역량 진단' : '본부 역량 진단'}
+                    <h2 className="text-xl font-bold text-slate-800">
+                        {isTeamLeader ? '팀 역량 평가' : '본부 역량 평가'}
                     </h2>
-                    <button disabled className="text-sm text-muted-foreground cursor-not-allowed opacity-50">
+                    <button disabled className="text-sm text-slate-400 cursor-not-allowed">
                         분석 리포트
                     </button>
                 </div>
@@ -93,7 +93,7 @@ export const ChartSection: React.FC<ChartSectionProps> = memo(
                         </Suspense>
                     )}
                 </ErrorBoundary>
-            </Card>
+            </div>
         </div>
     )
 );

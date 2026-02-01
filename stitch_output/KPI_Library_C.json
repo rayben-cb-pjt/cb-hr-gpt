@@ -1,0 +1,75 @@
+{
+  "id": 1014,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"16360018162861949165\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/fa944d141fb5427c933f948f2f2a0c3c\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidUSiFFpXc4kK9DDFu62DRg07U7OJ43sGVGFhSa1VjHIsMzVdMxtzrY5_cqEj75ow9fHEV3NQxuk4_mEqGrWOtQRIcjQObooBuXBAeXbm450iI3lDI4sRYNv7TNrR6BoXGEMMi0ZHkQKH_BCROGUDEdmt9sVr2f5DxLsD8BQTcztxGSy9iOejDe_tznu1KYYzA9p2iT00rNuFeuXZSgqwgR-0r40vWhX21Q6v9TuZgRXDBcIn6hIbX8CmRo\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/31d9b506732047049d6eb24b808c56b1\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzIxYjQ4OWYxOTQ5NjQ4ZTVhMjI3OTNhYjgzZDA2MzBmEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"fa7e2418108b4c9fb05bb46a46e35111\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Data Dense KPI Management Interface\",\"prompt\":\"Title: Data Dense KPI Management Interface\\nContext: Analytical, data-dense HR SaaS KPI Library for power users.\\nDescription of the screen: A high-density KPI Library interface designed for deep-dive metric management. Features a compact, dark slate (slate-900) left sidebar for navigation across metric groups. The main workspace on a light gray background (#f1f5f9) is dominated by a detailed, multi-column compact table. Each row includes KPI code, name, weighted importance, current value vs. target (color-coded status pills), and a micro-sparkline. A top filter bar contains dense dropdowns for 'Reporting Period', 'Business Unit', and 'Metric Type'. A right-hand sidebar panel provides a 'Quick Stats' overview of library health (active vs. obsolete KPIs). Fonts are small (text-xs/sm), and the layout uses tight padding (p-2/p-4) to maximize information density on one screen. Hovering on a row highlights it and shows quick edit/delete icons. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/fa7e2418108b4c9fb05bb46a46e35111\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#135bec\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#135bec\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Data Dense KPI Management Interface\"}},{\"text\":\"The \\\"Data Dense\\\" KPI Library has been generated:\\n\\n- Data Dense KPI Management Interface: A high-information-density management screen featuring a detailed multi-column table, compact filtering systems, and at-a-glance library health analytics for power users.\\n\\nWould you like to design a \\\"KPI Formula Builder\\\" for creating custom metrics or a \\\"Historical Performance Table\\\" that maintains this dense analytical style?\"},{\"suggestion\":\"Design the KPI Formula Builder\"},{\"suggestion\":\"Create a Historical Performance Table view\"},{\"suggestion\":\"Add a \\\"Bulk Update\\\" feature for library management\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzIxYjQ4OWYxOTQ5NjQ4ZTVhMjI3OTNhYjgzZDA2MzBmEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/31d9b506732047049d6eb24b808c56b1"
+                },
+                "id": "fa7e2418108b4c9fb05bb46a46e35111",
+                "name": "projects/5760083008672865858/screens/fa7e2418108b4c9fb05bb46a46e35111",
+                "prompt": "Title: Data Dense KPI Management Interface\nContext: Analytical, data-dense HR SaaS KPI Library for power users.\nDescription of the screen: A high-density KPI Library interface designed for deep-dive metric management. Features a compact, dark slate (slate-900) left sidebar for navigation across metric groups. The main workspace on a light gray background (#f1f5f9) is dominated by a detailed, multi-column compact table. Each row includes KPI code, name, weighted importance, current value vs. target (color-coded status pills), and a micro-sparkline. A top filter bar contains dense dropdowns for 'Reporting Period', 'Business Unit', and 'Metric Type'. A right-hand sidebar panel provides a 'Quick Stats' overview of library health (active vs. obsolete KPIs). Fonts are small (text-xs/sm), and the layout uses tight padding (p-2/p-4) to maximize information density on one screen. Hovering on a row highlights it and shows quick edit/delete icons. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidUSiFFpXc4kK9DDFu62DRg07U7OJ43sGVGFhSa1VjHIsMzVdMxtzrY5_cqEj75ow9fHEV3NQxuk4_mEqGrWOtQRIcjQObooBuXBAeXbm450iI3lDI4sRYNv7TNrR6BoXGEMMi0ZHkQKH_BCROGUDEdmt9sVr2f5DxLsD8BQTcztxGSy9iOejDe_tznu1KYYzA9p2iT00rNuFeuXZSgqwgR-0r40vWhX21Q6v9TuZgRXDBcIn6hIbX8CmRo",
+                  "name": "projects/5760083008672865858/files/fa944d141fb5427c933f948f2f2a0c3c"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#135bec",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Data Dense KPI Management Interface",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#135bec",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Data Dense KPI Management Interface"
+          }
+        },
+        {
+          "text": "The \"Data Dense\" KPI Library has been generated:\n\n- Data Dense KPI Management Interface: A high-information-density management screen featuring a detailed multi-column table, compact filtering systems, and at-a-glance library health analytics for power users.\n\nWould you like to design a \"KPI Formula Builder\" for creating custom metrics or a \"Historical Performance Table\" that maintains this dense analytical style?"
+        },
+        {
+          "suggestion": "Design the KPI Formula Builder"
+        },
+        {
+          "suggestion": "Create a Historical Performance Table view"
+        },
+        {
+          "suggestion": "Add a \"Bulk Update\" feature for library management"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "16360018162861949165"
+    }
+  }
+}

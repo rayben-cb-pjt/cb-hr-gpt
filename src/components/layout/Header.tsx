@@ -10,9 +10,10 @@ import { Button, IconButton } from '../common';
 interface HeaderProps {
     onMenuClick: () => void;
     onErrorLogClick: () => void;
+    isVisible?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = memo(({ onMenuClick, onErrorLogClick }) => {
+export const Header: React.FC<HeaderProps> = memo(({ onMenuClick, onErrorLogClick, isVisible = true }) => {
     const { errors } = useError();
     const { role, setRole } = useRole();
     const { theme, toggleTheme } = useTheme();
@@ -44,7 +45,11 @@ export const Header: React.FC<HeaderProps> = memo(({ onMenuClick, onErrorLogClic
     };
 
     return (
-        <header className="bg-card/80 backdrop-blur-sm border-b border-border h-20 flex items-center justify-between px-8 sticky top-0 z-40">
+        <header
+            className={`absolute top-4 left-0 right-0 mx-4 lg:mx-8 bg-card/80 backdrop-blur-md border border-border shadow-sm h-16 rounded-2xl flex items-center justify-between px-6 z-40 transition-transform duration-300 ease-in-out hover:shadow-md ${
+                isVisible ? 'translate-y-0 opacity-100' : '-translate-y-[150%] opacity-0 pointer-events-none'
+            }`}
+        >
             <div className="flex items-center space-x-4">
                 {/* Mobile Menu Button */}
                 <IconButton onClick={onMenuClick} variant="ghost" aria-label="메뉴 열기" className="lg:hidden">

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Creative HR Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "accent-pink": "#f472b6",
+                        "accent-lime": "#a3e635",
+                        "accent-cyan": "#22d3ee",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .mesh-gradient {
+            background-color: #f6f6f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(36, 99, 235, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(244, 114, 182, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(163, 230, 53, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(34, 211, 238, 0.1) 0px, transparent 50%);
+        }
+        .dark .mesh-gradient {
+            background-color: #111621;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(36, 99, 235, 0.2) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(244, 114, 182, 0.15) 0px, transparent 50%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-panel {
+            background: rgba(17, 22, 33, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="font-display mesh-gradient min-h-screen text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-72 flex flex-col glass-panel m-6 rounded-3xl overflow-hidden shrink-0 border-none shadow-2xl">
+<div class="p-8 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h1 class="text-xl font-black tracking-tight leading-none">CreativeHR</h1>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-widest mt-1">SaaS Pro</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-2">
+<div class="flex items-center gap-4 px-4 py-3 bg-primary text-white rounded-2xl shadow-lg shadow-primary/20 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-semibold text-sm">Dashboard</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all cursor-pointer group">
+<div class="p-1.5 bg-accent-pink/20 rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-accent-pink !text-[20px]">person_add</span>
+</div>
+<span class="font-medium text-sm text-slate-600 dark:text-slate-300">Recruitment</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all cursor-pointer group">
+<div class="p-1.5 bg-accent-lime/20 rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-accent-lime !text-[20px]">group</span>
+</div>
+<span class="font-medium text-sm text-slate-600 dark:text-slate-300">Employees</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all cursor-pointer group">
+<div class="p-1.5 bg-accent-cyan/20 rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-accent-cyan !text-[20px]">payments</span>
+</div>
+<span class="font-medium text-sm text-slate-600 dark:text-slate-300">Payroll</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all cursor-pointer group">
+<div class="p-1.5 bg-primary/20 rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary !text-[20px]">analytics</span>
+</div>
+<span class="font-medium text-sm text-slate-600 dark:text-slate-300">Reports</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 hover:bg-white/50 dark:hover:bg-white/10 rounded-2xl transition-all cursor-pointer group">
+<div class="p-1.5 bg-slate-400/20 rounded-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-slate-500 !text-[20px]">settings</span>
+</div>
+<span class="font-medium text-sm text-slate-600 dark:text-slate-300">Settings</span>
+</div>
+</nav>
+<div class="p-6">
+<button class="w-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold py-4 rounded-2xl flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl">
+<span class="material-symbols-outlined !text-[20px]">add</span>
+<span>New Hire</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8">
+<!-- Top Nav -->
+<header class="flex items-center justify-between">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">search</span>
+</div>
+<input class="w-full glass-panel border-none rounded-2xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 text-sm font-medium transition-all" placeholder="Search anything (Alt + K)" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="glass-panel p-2.5 rounded-xl hover:bg-white/60 dark:hover:bg-white/20 transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-accent-pink rounded-full border-2 border-white dark:border-slate-800"></span>
+</button>
+<button class="glass-panel p-2.5 rounded-xl hover:bg-white/60 dark:hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<div class="flex items-center gap-3 ml-4 bg-white/40 dark:bg-white/10 p-1.5 pr-4 rounded-full border border-white/20">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-white shadow-sm" data-alt="Portrait of an HR executive" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-LgZrltCC1bZhuMfPUXwWknu6D3pqDoq7hPPd4a60LV7KfLYZoOB7iI51yDPIM1gPor5YHVz6QvUXHOA3YWvKXybG4oYwrvAYJ67UIUKg71Oh4KiXPpqafDB3JYBJ9Vqb6hqu961DyIvnfTs3blknVsmBeO1_GxVZAqKYVfge3q6tcnIWAv9uge_MHHWYHn0W7aL32jXWRluxPJsLuSHzZ-T2Oy6ryPHn2a1VIQlRDaBvnjqfnXK3phZIK7xtf-lHFZL2fc2l2e8')"></div>
+<div class="absolute bottom-0 right-0 size-3 bg-accent-lime rounded-full border-2 border-white ring-2 ring-accent-lime/40 animate-pulse"></div>
+</div>
+<div class="hidden lg:block text-left">
+<p class="text-xs font-bold leading-none">Alex Rivera</p>
+<p class="text-[10px] text-slate-500 font-medium mt-1">Admin Level 4</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Heading -->
+<div>
+<h2 class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">Welcome back, Alex</h2>
+<p class="text-slate-500 font-medium mt-2">Here's what's happening with your team today.</p>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass-panel rounded-3xl p-6 shadow-xl shadow-primary/5 hover:translate-y-[-4px] transition-transform cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full -mr-8 -mt-8 group-hover:scale-110 transition-transform"></div>
+<p class="text-slate-500 font-bold text-xs uppercase tracking-widest">Total Employees</p>
+<div class="flex items-end justify-between mt-4">
+<h3 class="text-3xl font-black">1,248</h3>
+<span class="text-accent-lime font-bold text-sm bg-accent-lime/10 px-2 py-1 rounded-lg">+12%</span>
+</div>
+</div>
+<div class="glass-panel rounded-3xl p-6 shadow-xl shadow-accent-pink/10 hover:translate-y-[-4px] transition-transform cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-accent-pink/10 rounded-full -mr-8 -mt-8 group-hover:scale-110 transition-transform"></div>
+<p class="text-slate-500 font-bold text-xs uppercase tracking-widest">Retention Rate</p>
+<div class="flex items-end justify-between mt-4">
+<h3 class="text-3xl font-black">94.2%</h3>
+<span class="text-accent-lime font-bold text-sm bg-accent-lime/10 px-2 py-1 rounded-lg">+2.4%</span>
+</div>
+</div>
+<div class="glass-panel rounded-3xl p-6 shadow-xl shadow-accent-cyan/10 hover:translate-y-[-4px] transition-transform cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-accent-cyan/10 rounded-full -mr-8 -mt-8 group-hover:scale-110 transition-transform"></div>
+<p class="text-slate-500 font-bold text-xs uppercase tracking-widest">Open Positions</p>
+<div class="flex items-end justify-between mt-4">
+<h3 class="text-3xl font-black">12</h3>
+<span class="text-accent-pink font-bold text-sm bg-accent-pink/10 px-2 py-1 rounded-lg">-5%</span>
+</div>
+</div>
+<div class="glass-panel rounded-3xl p-6 shadow-xl shadow-accent-lime/10 hover:translate-y-[-4px] transition-transform cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-accent-lime/10 rounded-full -mr-8 -mt-8 group-hover:scale-110 transition-transform"></div>
+<p class="text-slate-500 font-bold text-xs uppercase tracking-widest">Wellness Score</p>
+<div class="flex items-end justify-between mt-4">
+<h3 class="text-3xl font-black">8.8<span class="text-lg font-bold text-slate-400">/10</span></h3>
+<span class="text-accent-lime font-bold text-sm bg-accent-lime/10 px-2 py-1 rounded-lg">+0.5%</span>
+</div>
+</div>
+</div>
+<!-- Middle Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Growth Map -->
+<div class="lg:col-span-2 glass-panel rounded-3xl p-8 relative min-h-[400px]">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-black tracking-tight">Growth Map</h2>
+<p class="text-slate-500 text-sm font-medium">Headcount evolution by region</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-white/60 dark:bg-white/10 rounded-xl text-xs font-bold hover:bg-white transition-all">Yearly</button>
+<button class="px-4 py-2 bg-primary text-white rounded-xl text-xs font-bold">Monthly</button>
+</div>
+</div>
+<div class="relative h-64 w-full flex items-end justify-between px-4">
+<!-- Simulated Chart -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent rounded-2xl bottom-12 mb-2"></div>
+<div class="flex flex-col items-center gap-2 group w-full px-2">
+<div class="w-full flex justify-around items-end h-48 relative">
+<!-- Area visualization simulation -->
+<div class="w-full h-full absolute flex items-end overflow-hidden opacity-20 pointer-events-none">
+<div class="w-full h-1/2 bg-primary rounded-t-full translate-y-12 blur-2xl"></div>
+</div>
+<div class="h-[40%] w-3 bg-primary/20 rounded-full relative group cursor-pointer transition-all hover:h-[45%]">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full mb-2 bg-slate-900 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">420</div>
+</div>
+<div class="h-[55%] w-3 bg-primary/40 rounded-full relative group cursor-pointer transition-all hover:h-[60%]"></div>
+<div class="h-[48%] w-3 bg-primary/20 rounded-full relative group cursor-pointer transition-all hover:h-[53%]"></div>
+<div class="h-[75%] w-3 bg-primary rounded-full relative group cursor-pointer transition-all hover:h-[80%] shadow-lg shadow-primary/20"></div>
+<div class="h-[60%] w-3 bg-primary/40 rounded-full relative group cursor-pointer transition-all hover:h-[65%]"></div>
+<div class="h-[85%] w-3 bg-accent-pink rounded-full relative group cursor-pointer transition-all hover:h-[90%] shadow-lg shadow-accent-pink/20"></div>
+<div class="h-[70%] w-3 bg-primary/40 rounded-full relative group cursor-pointer transition-all hover:h-[75%]"></div>
+<div class="h-[95%] w-3 bg-primary rounded-full relative group cursor-pointer transition-all hover:h-[100%] shadow-lg shadow-primary/20"></div>
+</div>
+<div class="flex w-full justify-around text-[10px] font-bold text-slate-400 mt-4 uppercase">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Upcoming Events -->
+<div class="glass-panel rounded-3xl p-8">
+<h2 class="text-2xl font-black tracking-tight mb-6">Upcoming</h2>
+<div class="space-y-6">
+<div class="flex gap-4 group cursor-pointer">
+<div class="size-12 bg-accent-lime/20 rounded-2xl flex flex-col items-center justify-center text-accent-lime shrink-0 group-hover:scale-110 transition-transform">
+<span class="text-xs font-black leading-none">24</span>
+<span class="text-[8px] font-bold uppercase mt-1">OCT</span>
+</div>
+<div>
+<p class="text-sm font-bold">Team Building Retreat</p>
+<p class="text-xs text-slate-500 font-medium">10:00 AM • Conference Hall A</p>
+</div>
+</div>
+<div class="flex gap-4 group cursor-pointer">
+<div class="size-12 bg-accent-pink/20 rounded-2xl flex flex-col items-center justify-center text-accent-pink shrink-0 group-hover:scale-110 transition-transform">
+<span class="text-xs font-black leading-none">28</span>
+<span class="text-[8px] font-bold uppercase mt-1">OCT</span>
+</div>
+<div>
+<p class="text-sm font-bold">Quarterly Performance Review</p>
+<p class="text-xs text-slate-500 font-medium">02:30 PM • Zoom</p>
+</div>
+</div>
+<div class="flex gap-4 group cursor-pointer">
+<div class="size-12 bg-accent-cyan/20 rounded-2xl flex flex-col items-center justify-center text-accent-cyan shrink-0 group-hover:scale-110 transition-transform">
+<span class="text-xs font-black leading-none">02</span>
+<span class="text-[8px] font-bold uppercase mt-1">NOV</span>
+</div>
+<div>
+<p class="text-sm font-bold">New Hires Onboarding</p>
+<p class="text-xs text-slate-500 font-medium">09:00 AM • HR Office</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl text-xs font-bold text-slate-500 hover:bg-white/40 transition-all">
+                        View Calendar
+                    </button>
+</div>
+</div>
+<!-- Bottom Section: Recent Activity -->
+<div class="glass-panel rounded-3xl p-8">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-black tracking-tight">Recent Team Activity</h2>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        See All Activity <span class="material-symbols-outlined !text-[18px]">chevron_right</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white/40 dark:bg-white/5 rounded-2xl hover:scale-[1.01] transition-all cursor-pointer border border-white/20">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-cover bg-center" data-alt="Portrait of Marcus J." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7_v3zCklbMzP5qbNidjwuKerP4EaV7yZX9hlkjlR28FIaN1ExM-rec0Mb2vE2CYPn2Qmv7PokiZ2ROLW-N-U3pmnWKUvqf2UXTT-ej5pchIoacJ7Uy079GyRWgwO0VjZsdbfizLncybXPh5htccOu6cfVJu4N4vkpwgbGsTAK911_StSbyBaFTDmMYtEqEKKlezoFuhLLO9ir32IfCk-_DRJxE0NFgTu7HBS8iBG4OwjiSH5nNicH3q1qyCSKXufIpVHljAobG-8')"></div>
+<div>
+<p class="text-sm font-bold">Marcus Johnson <span class="font-normal text-slate-500 ml-2">joined the Engineering team</span></p>
+<p class="text-xs text-slate-400 font-medium">2 hours ago</p>
+</div>
+</div>
+<div class="flex -space-x-3 overflow-hidden">
+<div class="size-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold">MJ</div>
+<div class="size-8 rounded-full border-2 border-white bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined !text-[16px] text-primary">waving_hand</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/40 dark:bg-white/5 rounded-2xl hover:scale-[1.01] transition-all cursor-pointer border border-white/20">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-cover bg-center" data-alt="Portrait of Sarah L." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjwKDLbcTWlmf9QRsu-qXu2qwzhd1_mrGypPri2tUpR9Re03hlyu2_f0adS-up-SUrLTfnZy1kdNAJtiQuKW2zfm0FNCxuZGH0rZU08t4Yl2HvDS4R1YUCrXC-0sUxnnY_AnWXzqVkyIQIRjs51Q1yxS2v5bg7GX8DL87_uBYkIVmNUDpII1u1gq8u0MYSUoXtMwlZQCR6zHbrYKmeSi2xkk-tuNgTV2tQhfEXbtaNJB3trkX-o72vROOVR8C3FrXDMvMPShWHZYg')"></div>
+<div>
+<p class="text-sm font-bold">Sarah Ling <span class="font-normal text-slate-500 ml-2">reached 5 years anniversary!</span></p>
+<p class="text-xs text-slate-400 font-medium">5 hours ago</p>
+</div>
+</div>
+<div class="px-4 py-1.5 bg-accent-pink/20 text-accent-pink text-[10px] font-black uppercase tracking-tighter rounded-full">
+                            Milestone 🏆
+                        </div>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/40 dark:bg-white/5 rounded-2xl hover:scale-[1.01] transition-all cursor-pointer border border-white/20">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-cover bg-center" data-alt="Portrait of David K." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPZwZGwPhaqLQWqbFVM5oDzmzSK7L_8sDPgH8oqtYTim-w8yS30uuCUgN3UfSmDtskioovwRtmIsX2DY0NHULFOFgn8K3iUmhRylXOCg7wQ2UeKTum_4WU-_vzZ7Pez5YK7cPMzH8tBFu5XM_UtNvHjdwPQCVlMvltrk8mTRIP9pOAzuw7Hf_nW0a9FwYWgX8b9nldHWtiMigUV9fdHUe2XweMCgx8OfGUxM5rxSGdem_hN6wrLnlRa9bK6Vb8JLNsxRP9tzr3u8U')"></div>
+<div>
+<p class="text-sm font-bold">David Kross <span class="font-normal text-slate-500 ml-2">completed Wellness Workshop</span></p>
+<p class="text-xs text-slate-400 font-medium">Yesterday</p>
+</div>
+</div>
+<div class="px-4 py-1.5 bg-accent-lime/20 text-accent-lime text-[10px] font-black uppercase tracking-tighter rounded-full">
+                            Training ✅
+                        </div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Dense KPI Management Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f1f5f9",
+                        "background-dark": "#101622",
+                        "slate-900": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .table-row-hover:hover .row-actions {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-hidden h-screen flex">
+<!-- Left Navigation Sidebar -->
+<aside class="w-16 lg:w-56 bg-slate-900 flex flex-col h-full shrink-0 transition-all duration-300">
+<div class="p-4 flex items-center gap-3">
+<div class="flex size-8 shrink-0 items-center justify-center rounded bg-primary text-white">
+<span class="material-symbols-outlined text-xl">analytics</span>
+</div>
+<div class="hidden lg:flex flex-col overflow-hidden">
+<h1 class="text-white text-sm font-bold truncate">KPI Manager</h1>
+<p class="text-slate-400 text-[10px] uppercase tracking-wider font-semibold">HR Analytics</p>
+</div>
+</div>
+<nav class="flex-1 px-2 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-white group" href="#">
+<span class="material-symbols-outlined text-primary group-hover:text-white">dashboard</span>
+<span class="hidden lg:block text-xs font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">group</span>
+<span class="hidden lg:block text-xs font-medium">Retention</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">person_add</span>
+<span class="hidden lg:block text-xs font-medium">Recruitment</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">payments</span>
+<span class="hidden lg:block text-xs font-medium">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">military_tech</span>
+<span class="hidden lg:block text-xs font-medium">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">auto_stories</span>
+<span class="hidden lg:block text-xs font-medium">Learning</span>
+</a>
+<div class="pt-4 pb-2">
+<hr class="border-slate-800 mx-2"/>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">database</span>
+<span class="hidden lg:block text-xs font-medium">Sources</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">share</span>
+<span class="hidden lg:block text-xs font-medium">Integrations</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span class="hidden lg:block text-xs font-medium">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Workspace -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top Navigation / Header -->
+<header class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 flex items-center justify-between px-6 shrink-0 z-10">
+<div class="flex items-center gap-6">
+<h2 class="text-sm font-bold text-slate-900 dark:text-white">KPI Library</h2>
+<div class="relative max-w-xs">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-64 bg-slate-100 dark:bg-slate-800 border-none rounded-md pl-9 pr-4 py-1.5 text-xs focus:ring-1 focus:ring-primary dark:text-slate-100" placeholder="Search 240+ KPIs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-primary text-white text-xs font-bold rounded hover:bg-blue-700 transition-colors">
+<span class="material-symbols-outlined text-base">add</span>
+<span>NEW KPI</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+<button class="p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded relative">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-1.5 right-1.5 size-1.5 bg-red-500 rounded-full border border-white"></span>
+</button>
+<div class="flex items-center gap-2 ml-2">
+<div class="size-7 rounded-full bg-slate-200 bg-cover bg-center" data-alt="User avatar for profile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDz56nW-pSQAYif7FPohmYNg2HBGTFgfmq-9F6V66leDTpzgS476zEe4jpAio-QS2tpCCASoZ0rBorKu_jjzMZqs-_V0OgoZXL-CYffMwebCE8SlHFhzTFjoWbgQZP9zuxs05QF9r_WsbeW7wEIMqhElM1s-p2ZCMBOSW3DD017-0iu91RZGqTYxn86FugL3Erq3BL1VQmMipD8UPH9uTzwAMelkhKuQD4nxfA0wPabEtQF8MzDQUmDqV7kPq-nqTZSv20L-p_tZ6g')"></div>
+</div>
+</div>
+</header>
+<!-- Dense Filter Bar -->
+<section class="p-3 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/30 flex items-center gap-2 overflow-x-auto custom-scrollbar shrink-0">
+<button class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 hover:bg-slate-50">
+<span class="text-slate-500 text-[10px] font-bold uppercase tracking-tighter">Period</span>
+<p class="text-slate-900 dark:text-slate-100 text-[11px] font-semibold">Q3 2024</p>
+<span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+</button>
+<button class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 hover:bg-slate-50">
+<span class="text-slate-500 text-[10px] font-bold uppercase tracking-tighter">Unit</span>
+<p class="text-slate-900 dark:text-slate-100 text-[11px] font-semibold">Engineering &amp; Ops</p>
+<span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+</button>
+<button class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 hover:bg-slate-50">
+<span class="text-slate-500 text-[10px] font-bold uppercase tracking-tighter">Type</span>
+<p class="text-slate-900 dark:text-slate-100 text-[11px] font-semibold">All Metrics</p>
+<span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+</button>
+<button class="flex h-7 shrink-0 items-center justify-center gap-x-1.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 hover:bg-slate-50">
+<span class="text-slate-500 text-[10px] font-bold uppercase tracking-tighter">Owner</span>
+<p class="text-slate-900 dark:text-slate-100 text-[11px] font-semibold">Unassigned</p>
+<span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+</button>
+<div class="ml-auto flex items-center gap-2">
+<span class="text-slate-400 text-[10px] font-medium italic">Showing 145 of 240 KPIs</span>
+<button class="p-1 text-slate-500 hover:text-primary"><span class="material-symbols-outlined text-lg">filter_list</span></button>
+<button class="p-1 text-slate-500 hover:text-primary"><span class="material-symbols-outlined text-lg">download</span></button>
+</div>
+</section>
+<div class="flex-1 flex min-h-0">
+<!-- Table Section -->
+<div class="flex-1 overflow-auto custom-scrollbar p-4">
+<div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse table-fixed">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="w-10 p-2 text-center"><input class="rounded text-primary focus:ring-primary size-3" type="checkbox"/></th>
+<th class="w-20 p-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Code</th>
+<th class="w-auto p-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider">KPI Name</th>
+<th class="w-24 p-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Weight</th>
+<th class="w-32 p-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right">Actual / Target</th>
+<th class="w-24 p-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Status</th>
+<th class="w-24 p-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Trend (12m)</th>
+<th class="w-16 p-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider"></th>
+</tr>
+</thead>
+<tbody class="text-xs">
+<!-- Row 1 -->
+<tr class="table-row-hover border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-2 text-center"><input class="rounded text-primary focus:ring-primary size-3" type="checkbox"/></td>
+<td class="p-2 font-mono text-slate-400">HR-402</td>
+<td class="p-2 font-medium text-slate-900 dark:text-slate-200 truncate">Employee Net Promoter Score (eNPS)</td>
+<td class="p-2 text-slate-600 dark:text-slate-400">
+<div class="flex items-center gap-1">
+<div class="h-1.5 w-1.5 rounded-full bg-red-500"></div>
+<span>High (0.8)</span>
+</div>
+</td>
+<td class="p-2 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">72.4</span>
+<span class="text-slate-400 mx-1">/</span>
+<span class="text-slate-500">80.0</span>
+</td>
+<td class="p-2">
+<div class="mx-auto flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 text-[10px] font-bold uppercase whitespace-nowrap">At Risk</span>
+</div>
+</td>
+<td class="p-2">
+<div class="h-6 w-full bg-primary/10 rounded flex items-end px-1 gap-px" data-alt="Micro sparkline showing 12-month performance trend">
+<div class="bg-primary h-2 w-1"></div>
+<div class="bg-primary h-3 w-1"></div>
+<div class="bg-primary h-4 w-1"></div>
+<div class="bg-primary h-3 w-1"></div>
+<div class="bg-primary h-5 w-1"></div>
+<div class="bg-primary h-6 w-1"></div>
+<div class="bg-primary h-4 w-1"></div>
+<div class="bg-primary h-3 w-1"></div>
+<div class="bg-primary h-2 w-1"></div>
+<div class="bg-primary h-4 w-1"></div>
+<div class="bg-primary h-5 w-1"></div>
+<div class="bg-primary h-3 w-1"></div>
+</div>
+</td>
+<td class="p-2">
+<div class="row-actions opacity-0 flex items-center justify-end gap-1 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row-hover border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-2 text-center"><input class="rounded text-primary focus:ring-primary size-3" type="checkbox"/></td>
+<td class="p-2 font-mono text-slate-400">HR-101</td>
+<td class="p-2 font-medium text-slate-900 dark:text-slate-200 truncate">Quarterly Voluntary Turnover Rate</td>
+<td class="p-2 text-slate-600 dark:text-slate-400">
+<div class="flex items-center gap-1">
+<div class="h-1.5 w-1.5 rounded-full bg-red-600"></div>
+<span>Critical (1.0)</span>
+</div>
+</td>
+<td class="p-2 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">4.2%</span>
+<span class="text-slate-400 mx-1">/</span>
+<span class="text-slate-500">5.0%</span>
+</td>
+<td class="p-2">
+<div class="mx-auto flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[10px] font-bold uppercase whitespace-nowrap">On Track</span>
+</div>
+</td>
+<td class="p-2">
+<div class="h-6 w-full bg-green-500/10 rounded flex items-end px-1 gap-px" data-alt="Micro sparkline trend chart">
+<div class="bg-green-500 h-5 w-1"></div>
+<div class="bg-green-500 h-6 w-1"></div>
+<div class="bg-green-500 h-5 w-1"></div>
+<div class="bg-green-500 h-4 w-1"></div>
+<div class="bg-green-500 h-3 w-1"></div>
+<div class="bg-green-500 h-4 w-1"></div>
+<div class="bg-green-500 h-2 w-1"></div>
+<div class="bg-green-500 h-1 w-1"></div>
+<div class="bg-green-500 h-2 w-1"></div>
+<div class="bg-green-500 h-3 w-1"></div>
+<div class="bg-green-500 h-4 w-1"></div>
+<div class="bg-green-500 h-5 w-1"></div>
+</div>
+</td>
+<td class="p-2">
+<div class="row-actions opacity-0 flex items-center justify-end gap-1 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-2 text-center"><input class="rounded text-primary focus:ring-primary size-3" type="checkbox"/></td>
+<td class="p-2 font-mono text-slate-400">HR-205</td>
+<td class="p-2 font-medium text-slate-900 dark:text-slate-200 truncate">Average Time to Hire (Days)</td>
+<td class="p-2 text-slate-600 dark:text-slate-400">
+<div class="flex items-center gap-1">
+<div class="h-1.5 w-1.5 rounded-full bg-slate-400"></div>
+<span>Medium (0.5)</span>
+</div>
+</td>
+<td class="p-2 text-right">
+<span class="font-bold text-red-600">28d</span>
+<span class="text-slate-400 mx-1">/</span>
+<span class="text-slate-500">20d</span>
+</td>
+<td class="p-2">
+<div class="mx-auto flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 text-[10px] font-bold uppercase whitespace-nowrap">Critical</span>
+</div>
+</td>
+<td class="p-2">
+<div class="h-6 w-full bg-red-500/10 rounded flex items-end px-1 gap-px" data-alt="Micro sparkline trend chart">
+<div class="bg-red-500 h-1 w-1"></div>
+<div class="bg-red-500 h-2 w-1"></div>
+<div class="bg-red-500 h-1 w-1"></div>
+<div class="bg-red-500 h-2 w-1"></div>
+<div class="bg-red-500 h-3 w-1"></div>
+<div class="bg-red-500 h-4 w-1"></div>
+<div class="bg-red-500 h-5 w-1"></div>
+<div class="bg-red-500 h-6 w-1"></div>
+<div class="bg-red-500 h-6 w-1"></div>
+<div class="bg-red-500 h-5 w-1"></div>
+<div class="bg-red-500 h-6 w-1"></div>
+<div class="bg-red-500 h-5 w-1"></div>
+</div>
+</td>
+<td class="p-2">
+<div class="row-actions opacity-0 flex items-center justify-end gap-1 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Multiple Row Repeat Placeholder (Visual Density) -->
+<!-- Row 4 -->
+<tr class="table-row-hover border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-2 text-center"><input class="rounded text-primary focus:ring-primary size-3" type="checkbox"/></td>
+<td class="p-2 font-mono text-slate-400">HR-309</td>
+<td class="p-2 font-medium text-slate-900 dark:text-slate-200 truncate">Compliance Training Completion Rate</td>
+<td class="p-2 text-slate-600 dark:text-slate-400">
+<div class="flex items-center gap-1">
+<div class="h-1.5 w-1.5 rounded-full bg-slate-400"></div>
+<span>Low (0.2)</span>
+</div>
+</td>
+<td class="p-2 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">88.5%</span>
+<span class="text-slate-400 mx-1">/</span>
+<span class="text-slate-500">90.0%</span>
+</td>
+<td class="p-2">
+<div class="mx-auto flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[10px] font-bold uppercase whitespace-nowrap">On Track</span>
+</div>
+</td>
+<td class="p-2">
+<div class="h-6 w-full bg-slate-100 rounded flex items-end px-1 gap-px" data-alt="Micro sparkline trend chart">
+<div class="bg-slate-400 h-4 w-1"></div><div class="bg-slate-400 h-4 w-1"></div><div class="bg-slate-400 h-5 w-1"></div><div class="bg-slate-400 h-5 w-1"></div><div class="bg-slate-400 h-4 w-1"></div><div class="bg-slate-400 h-5 w-1"></div><div class="bg-slate-400 h-6 w-1"></div><div class="bg-slate-400 h-5 w-1"></div><div class="bg-slate-400 h-4 w-1"></div><div class="bg-slate-400 h-5 w-1"></div><div class="bg-slate-400 h-6 w-1"></div><div class="bg-slate-400 h-6 w-1"></div>
+</div>
+</td>
+<td class="p-2">
+<div class="row-actions opacity-0 flex items-center justify-end gap-1 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="table-row-hover border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-2 text-center"><input class="rounded text-primary focus:ring-primary size-3" type="checkbox"/></td>
+<td class="p-2 font-mono text-slate-400">HR-512</td>
+<td class="p-2 font-medium text-slate-900 dark:text-slate-200 truncate">Revenue Per Full-Time Employee</td>
+<td class="p-2 text-slate-600 dark:text-slate-400">
+<div class="flex items-center gap-1">
+<div class="h-1.5 w-1.5 rounded-full bg-red-500"></div>
+<span>High (0.9)</span>
+</div>
+</td>
+<td class="p-2 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">$142k</span>
+<span class="text-slate-400 mx-1">/</span>
+<span class="text-slate-500">$125k</span>
+</td>
+<td class="p-2">
+<div class="mx-auto flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[10px] font-bold uppercase whitespace-nowrap">On Track</span>
+</div>
+</td>
+<td class="p-2">
+<div class="h-6 w-full bg-primary/10 rounded flex items-end px-1 gap-px" data-alt="Micro sparkline trend chart">
+<div class="bg-primary h-2 w-1"></div><div class="bg-primary h-3 w-1"></div><div class="bg-primary h-4 w-1"></div><div class="bg-primary h-4 w-1"></div><div class="bg-primary h-3 w-1"></div><div class="bg-primary h-4 w-1"></div><div class="bg-primary h-5 w-1"></div><div class="bg-primary h-6 w-1"></div><div class="bg-primary h-5 w-1"></div><div class="bg-primary h-4 w-1"></div><div class="bg-primary h-3 w-1"></div><div class="bg-primary h-2 w-1"></div>
+</div>
+</td>
+<td class="p-2">
+<div class="row-actions opacity-0 flex items-center justify-end gap-1 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Repeat for more data density -->
+<tr class="table-row-hover border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="p-2 text-center"><input class="rounded text-primary focus:ring-primary size-3" type="checkbox"/></td>
+<td class="p-2 font-mono text-slate-400">HR-611</td>
+<td class="p-2 font-medium text-slate-900 dark:text-slate-200 truncate">Internal Promotion Rate (YTD)</td>
+<td class="p-2 text-slate-600 dark:text-slate-400">
+<div class="flex items-center gap-1">
+<div class="h-1.5 w-1.5 rounded-full bg-slate-400"></div>
+<span>Med (0.4)</span>
+</div>
+</td>
+<td class="p-2 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">12%</span>
+<span class="text-slate-400 mx-1">/</span>
+<span class="text-slate-500">15%</span>
+</td>
+<td class="p-2">
+<div class="mx-auto flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 text-[10px] font-bold uppercase whitespace-nowrap">At Risk</span>
+</div>
+</td>
+<td class="p-2">
+<div class="h-6 w-full bg-slate-100 rounded flex items-end px-1 gap-px" data-alt="Micro sparkline trend chart">
+<div class="bg-slate-400 h-1 w-1"></div><div class="bg-slate-400 h-2 w-1"></div><div class="bg-slate-400 h-3 w-1"></div><div class="bg-slate-400 h-4 w-1"></div><div class="bg-slate-400 h-4 w-1"></div><div class="bg-slate-400 h-3 w-1"></div><div class="bg-slate-400 h-4 w-1"></div><div class="bg-slate-400 h-2 w-1"></div><div class="bg-slate-400 h-1 w-1"></div><div class="bg-slate-400 h-2 w-1"></div><div class="bg-slate-400 h-3 w-1"></div><div class="bg-slate-400 h-3 w-1"></div>
+</div>
+</td>
+<td class="p-2">
+<div class="row-actions opacity-0 flex items-center justify-end gap-1 transition-opacity">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Sidebar Panel: Quick Stats -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-4 shrink-0 overflow-y-auto custom-scrollbar">
+<h3 class="text-xs font-bold text-slate-900 dark:text-white mb-4 uppercase tracking-wider">Library Overview</h3>
+<div class="space-y-4">
+<!-- Stat 1 -->
+<div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-slate-500 uppercase">Active KPIs</p>
+<span class="text-green-600 text-[10px] font-bold">+2.4%</span>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">145</p>
+<div class="mt-2 h-1 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[80%]"></div>
+</div>
+<p class="text-[9px] text-slate-400 mt-1">Target utilization 95%</p>
+</div>
+<!-- Stat 2 -->
+<div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-slate-500 uppercase">Obsolete / Inactive</p>
+<span class="text-red-600 text-[10px] font-bold">-1%</span>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">12</p>
+<p class="text-[9px] text-slate-400 mt-1">Marked for review in Q4</p>
+</div>
+<!-- Stat 3 -->
+<div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30">
+<div class="flex justify-between items-start mb-1">
+<p class="text-[10px] font-bold text-slate-500 uppercase">Library Health</p>
+<span class="text-green-600 text-[10px] font-bold">+0.5%</span>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">94%</p>
+<p class="text-[9px] text-slate-400 mt-1">Based on data freshness</p>
+</div>
+<!-- Distribution Chart Placeholder -->
+<div class="mt-6">
+<h4 class="text-[10px] font-bold text-slate-500 uppercase mb-3 tracking-widest">Metric Distribution</h4>
+<div class="space-y-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-medium">
+<span>Retention</span>
+<span>42%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-primary rounded-full w-[42%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-medium">
+<span>Recruitment</span>
+<span>28%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-primary/70 rounded-full w-[28%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-medium">
+<span>Payroll &amp; Comp</span>
+<span>15%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full">
+<div class="h-full bg-primary/50 rounded-full w-[15%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Notifications / Activity Feed -->
+<div class="mt-6">
+<h4 class="text-[10px] font-bold text-slate-500 uppercase mb-3 tracking-widest">Recent Activity</h4>
+<div class="space-y-3">
+<div class="flex gap-2">
+<div class="size-5 rounded bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[12px] text-amber-600">warning</span>
+</div>
+<div class="text-[10px]">
+<p class="font-bold text-slate-900 dark:text-slate-100">Threshold Alert</p>
+<p class="text-slate-400">HR-205 breached lower limit</p>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="size-5 rounded bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[12px] text-blue-600">sync</span>
+</div>
+<div class="text-[10px]">
+<p class="font-bold text-slate-900 dark:text-slate-100">Data Synced</p>
+<p class="text-slate-400">Payroll API updated successfully</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer Status Bar -->
+<footer class="fixed bottom-0 left-0 right-0 h-6 bg-slate-900 border-t border-slate-800 px-3 flex items-center justify-between z-50">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<div class="size-1.5 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-[9px] text-slate-400 font-medium uppercase tracking-widest">System Operational</span>
+</div>
+<div class="h-3 w-px bg-slate-700"></div>
+<span class="text-[9px] text-slate-400 font-medium">Auto-sync: Every 5 mins</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[9px] text-slate-400">Ver 2.4.0-stable</span>
+<button class="text-[9px] text-slate-400 hover:text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">help</span> Support
+            </button>
+</div>
+</footer>
+</body></html>

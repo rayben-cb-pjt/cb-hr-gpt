@@ -1,0 +1,75 @@
+{
+  "id": 1007,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"14469660866880960373\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/967c4236a54b4b5390c5eefbad16858b\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidUdRndDgrGmYmM8i8D8TZ75DG6neAFotaj4qRmWGgFOB67rRBqX9vOIK0cgvwTqTyHlKBU5C6UXHR8sTCIkCtzToS0vgG9GD0YEyEaypc8PZaMx6wvgiwADMq_EhnbBn-Cbj9o0c_rTiMzlu990fvtoT7IfP8LO0MGMXmRsfshMeZ2ojB08-efpPV12CYa57JuhxvtuhiYOwox2XteP8JlksWWNku4oQTqQACFh_WFv8cw_ihL5Mh4X05A\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/cbd4d63c81434ca198e124f7a7bc7d36\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2E5MzM5ZDFlZGEyMjQwNWVhOTY3ZjE1NjQwMTgxODFhEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"a91be77a824e4054a7f582d9eb3f003d\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Minimalist Focus Org Chart\",\"prompt\":\"Title: Minimalist Focus Org Chart\\nContext: Minimalist HR SaaS Organization Chart for distraction-free navigation.\\nDescription of the screen: An ultra-minimalist Organization Chart screen. The design features an all-white background with extensive whitespace and high-quality Inter typography. The sidebar is a clean list of text-only navigation items with a single soft blue accent for the active state. The organization chart uses a simplified hierarchy where nodes are borderless, utilizing vertical and horizontal rhythm for structure. Each person is represented by a small name and title in slate-800/slate-500, with a thin, light-gray line connecting them. No heavy shadows or boxes; instead, it uses a monochromatic palette with one clear brand blue (#2563eb) used for the 'selected' node or primary action button. The top bar is a simple breadcrumb and a search input with no background, just a bottom border. Fully responsive and distraction-free. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/a91be77a824e4054a7f582d9eb3f003d\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Minimalist Focus Org Chart\"}},{\"text\":\"The \\\"Minimalist Focus\\\" Organization Chart has been generated:\\n\\n- Minimalist Focus Org Chart: An elegant, distraction-free interface utilizing extreme whitespace, borderless nodes, and refined typography to create a clean and intuitive organizational overview.\\n\\nWould you like to see a minimalist \\\"Employee Profile\\\" view or perhaps a \\\"Directory List\\\" that follows this same understated aesthetic?\"},{\"suggestion\":\"Design the Minimalist Employee Profile\"},{\"suggestion\":\"Create a Minimalist Directory List view\"},{\"suggestion\":\"Add a \\\"Focus Toggle\\\" to hide secondary UI elements\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2E5MzM5ZDFlZGEyMjQwNWVhOTY3ZjE1NjQwMTgxODFhEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/cbd4d63c81434ca198e124f7a7bc7d36"
+                },
+                "id": "a91be77a824e4054a7f582d9eb3f003d",
+                "name": "projects/5760083008672865858/screens/a91be77a824e4054a7f582d9eb3f003d",
+                "prompt": "Title: Minimalist Focus Org Chart\nContext: Minimalist HR SaaS Organization Chart for distraction-free navigation.\nDescription of the screen: An ultra-minimalist Organization Chart screen. The design features an all-white background with extensive whitespace and high-quality Inter typography. The sidebar is a clean list of text-only navigation items with a single soft blue accent for the active state. The organization chart uses a simplified hierarchy where nodes are borderless, utilizing vertical and horizontal rhythm for structure. Each person is represented by a small name and title in slate-800/slate-500, with a thin, light-gray line connecting them. No heavy shadows or boxes; instead, it uses a monochromatic palette with one clear brand blue (#2563eb) used for the 'selected' node or primary action button. The top bar is a simple breadcrumb and a search input with no background, just a bottom border. Fully responsive and distraction-free. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidUdRndDgrGmYmM8i8D8TZ75DG6neAFotaj4qRmWGgFOB67rRBqX9vOIK0cgvwTqTyHlKBU5C6UXHR8sTCIkCtzToS0vgG9GD0YEyEaypc8PZaMx6wvgiwADMq_EhnbBn-Cbj9o0c_rTiMzlu990fvtoT7IfP8LO0MGMXmRsfshMeZ2ojB08-efpPV12CYa57JuhxvtuhiYOwox2XteP8JlksWWNku4oQTqQACFh_WFv8cw_ihL5Mh4X05A",
+                  "name": "projects/5760083008672865858/files/967c4236a54b4b5390c5eefbad16858b"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#2463eb",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Minimalist Focus Org Chart",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#2463eb",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Minimalist Focus Org Chart"
+          }
+        },
+        {
+          "text": "The \"Minimalist Focus\" Organization Chart has been generated:\n\n- Minimalist Focus Org Chart: An elegant, distraction-free interface utilizing extreme whitespace, borderless nodes, and refined typography to create a clean and intuitive organizational overview.\n\nWould you like to see a minimalist \"Employee Profile\" view or perhaps a \"Directory List\" that follows this same understated aesthetic?"
+        },
+        {
+          "suggestion": "Design the Minimalist Employee Profile"
+        },
+        {
+          "suggestion": "Create a Minimalist Directory List view"
+        },
+        {
+          "suggestion": "Add a \"Focus Toggle\" to hide secondary UI elements"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "14469660866880960373"
+    }
+  }
+}

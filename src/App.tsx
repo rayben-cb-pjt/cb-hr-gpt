@@ -12,6 +12,7 @@ import OrganizationManagement from '@/pages/OrganizationManagement';
 import SettingsPage from '@/pages/SettingsPage';
 import { QueryProvider } from '@/providers/QueryProvider';
 import { Toaster } from '@/utils/toast';
+import { Agentation } from 'agentation';
 import { useCallback, useEffect, useState } from 'react';
 
 const App = () => {
@@ -89,11 +90,21 @@ const AppContent = () => {
     }
 
     if (!currentUser && !isE2EBypass) {
-        return <Login />;
+        return (
+            <>
+                <Login />
+                {import.meta.env.DEV && <Agentation />}
+            </>
+        );
     }
 
     if (!isE2EBypass && accessStatus !== 'approved') {
-        return <AccessPending />;
+        return (
+            <>
+                <AccessPending />
+                {import.meta.env.DEV && <Agentation />}
+            </>
+        );
     }
 
     return (
@@ -108,6 +119,7 @@ const AppContent = () => {
                 <ErrorBoundary>{renderPage()}</ErrorBoundary>
             </Layout>
             <ErrorLogModal isOpen={isErrorLogOpen} onClose={() => setIsErrorLogOpen(false)} />
+            {import.meta.env.DEV && <Agentation />}
         </>
     );
 };

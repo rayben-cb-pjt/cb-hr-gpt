@@ -7,6 +7,7 @@ import {
     EvaluationTypeSelect,
     PeriodSelector,
     RaterAndScaleSection,
+    RecurringSelector,
     ReportingCategorySelect,
     ScoringRuleSelect,
     TimingSelector,
@@ -65,6 +66,16 @@ export const CampaignBasicInfo: React.FC<CampaignBasicInfoProps> = memo(
                     <ReportingCategorySelect
                         value={formData.reportingCategory}
                         onChange={(value) => updateField('reportingCategory', value)}
+                    />
+                    <RecurringSelector
+                        isRecurring={formData.isRecurring}
+                        recurringType={formData.recurringType}
+                        recurringStartDay={formData.recurringStartDay}
+                        recurringDurationDays={formData.recurringDurationDays}
+                        onIsRecurringChange={(val) => updateField('isRecurring', val)}
+                        onTypeChange={(val) => updateField('recurringType', val)}
+                        onStartDayChange={(val) => updateField('recurringStartDay', val)}
+                        onDurationChange={(val) => updateField('recurringDurationDays', val)}
                     />
                     <RaterAndScaleSection
                         raterProfile={formData.raterProfile}

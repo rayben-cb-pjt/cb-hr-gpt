@@ -1,4 +1,4 @@
-import { Bell, Info, ShieldCheck, Sun, User, UserCheck } from '@phosphor-icons/react';
+import { Bell, Gear, Info, ShieldCheck, Sun, User, UserCheck } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useRole } from '../contexts/RoleContext';
 import { AccessApprovalSettings } from './settings/AccessApprovalSettings';
@@ -37,9 +37,23 @@ const SettingsPage = () => {
 
     return (
         <>
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">설정</h1>
-                <p className="text-lg text-slate-600 dark:text-slate-400 mt-1">계정 정보 및 환경 설정을 관리합니다.</p>
+            <div className="relative overflow-hidden flex flex-col sm:flex-row items-center justify-between mb-4 gap-4 bg-white/50 backdrop-blur-xl border border-white/60 p-6 rounded-3xl shadow-sm hover:shadow-md transition-all duration-300 group">
+                <div className="flex-1 relative z-10">
+                    <div className="flex items-center gap-3">
+                        <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                            설정
+                        </h1>
+                    </div>
+                    <p className="text-slate-500 dark:text-slate-400 font-medium mt-2 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                        계정 정보 및 환경 설정을 관리합니다.
+                    </p>
+                </div>
+
+                {/* Hero Icon Watermark */}
+                <div className="absolute right-10 top-1/2 -translate-y-1/2 opacity-5 pointer-events-none -rotate-12 hidden lg:block">
+                    <Gear className="w-64 h-64 text-primary" weight="duotone" />
+                </div>
             </div>
             <div className="flex flex-col lg:flex-row gap-8 items-start">
                 <div className="w-full lg:w-1/4">

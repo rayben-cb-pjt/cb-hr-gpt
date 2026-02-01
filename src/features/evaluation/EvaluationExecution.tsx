@@ -3,6 +3,7 @@ import { CaretRight, Check } from '@phosphor-icons/react';
 import React, { memo, useCallback, useEffect, useState } from 'react';
 import { ProgressBar } from '../../components/feedback/Progress';
 import { Evaluation, EvaluationItem as EvaluationItemType, EvaluationTemplate } from '../../constants';
+import { calculateKpiScore } from './utils/kpiScoring';
 
 export interface EvaluationExecutionResult {
     evaluationId: string | number;
@@ -23,6 +24,7 @@ interface ItemScoreState {
     score: number;
     grade?: string | undefined;
     comment: string;
+    kpi?: { target: number; actual: number; ratio: number; autoScore: number };
 }
 
 interface EvaluationHeaderProps {
@@ -38,7 +40,7 @@ const EvaluationHeader = memo(({ evaluation, totalScore, answers, template }: Ev
     const progressPercent = totalItems > 0 ? Math.min(100, (completedCount / totalItems) * 100) : 0;
     const scaleLabel = evaluation.ratingScale || '100점';
     return (
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60">
+        <div className="bg-white/50 backdrop-blur-xl border border-white/60 p-6 rounded-3xl shadow-sm hover:shadow-md transition-all duration-300 group">
             <div className="flex justify-between items-start mb-6">
                 <div>
                     <div className="flex items-center gap-2 mb-3">
@@ -161,6 +163,71 @@ const ScoringSlider = memo(({ answer, itemId, onScoreChange }: ScoringSliderProp
 ));
 ScoringSlider.displayName = 'ScoringSlider';
 
+interface KpiInputsProps {
+    item: EvaluationItemType;
+    answer: ItemScoreState;
+    onKpiChange: (itemId: number, target: number, actual: number) => void;
+}
+
+const KpiInputs = memo(({ item, answer, onKpiChange }: KpiInputsProps) => {
+    const targetLabel = item.details?.kpiTargetLabel || '목표';
+    const actualLabel = item.details?.kpiActualLabel || '실적';
+    const [localTarget, setLocalTarget] = useState<string>(answer.kpi?.target?.toString() || '');
+    const [localActual, setLocalActual] = useState<string>(answer.kpi?.actual?.toString() || '');
+
+    const handleBlur = () => {
+        const t = parseFloat(localTarget) || 0;
+        const a = parseFloat(localActual) || 0;
+        if (t !== answer.kpi?.target || a !== answer.kpi?.actual) {
+            onKpiChange(item.id, t, a);
+        }
+    };
+
+    return (
+        <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
+            <div className="flex gap-4">
+                <div className="flex-1">
+                    <label className="block text-xs font-bold text-slate-500 uppercase mb-1">{targetLabel}</label>
+                    <input
+                        type="number"
+                        value={localTarget}
+                        onChange={(e) => setLocalTarget(e.target.value)}
+                        onBlur={handleBlur}
+                        className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-medium"
+                        placeholder="0"
+                    />
+                </div>
+                <div className="flex-1">
+                    <label className="block text-xs font-bold text-slate-500 uppercase mb-1">{actualLabel}</label>
+                    <input
+                        type="number"
+                        value={localActual}
+                        onChange={(e) => setLocalActual(e.target.value)}
+                        onBlur={handleBlur}
+                        className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-medium"
+                        placeholder="0"
+                    />
+                </div>
+            </div>
+
+            {answer.kpi && answer.kpi.target > 0 && (
+                <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+                    <div className="text-sm font-medium text-slate-600">
+                        달성률: <span className="text-slate-900 font-bold">{answer.kpi.ratio.toFixed(1)}%</span>
+                    </div>
+                    <div className="text-sm font-medium text-slate-600">
+                        자동등급: <span className="text-primary font-bold">{answer.grade}</span> ({answer.score}점)
+                    </div>
+                </div>
+            )}
+            {answer.kpi && answer.kpi.target <= 0 && localTarget !== '' && localTarget !== '0' && (
+                <div className="text-xs text-amber-600 font-medium">⚠️ 목표가 0보다 커야 자동 계산됩니다.</div>
+            )}
+        </div>
+    );
+});
+KpiInputs.displayName = 'KpiInputs';
+
 interface EvaluationItemProps {
     item: EvaluationItemType;
     index: number;
@@ -168,10 +235,11 @@ interface EvaluationItemProps {
     template: EvaluationTemplate;
     onScoreChange: (itemId: number, score: number, grade?: string) => void;
     onCommentChange: (itemId: number, comment: string) => void;
+    onKpiChange: (itemId: number, target: number, actual: number) => void;
 }
 
 const EvaluationItem = memo(
-    ({ item, index, answer, template, onScoreChange, onCommentChange }: EvaluationItemProps) => {
+    ({ item, index, answer, template, onScoreChange, onCommentChange, onKpiChange }: EvaluationItemProps) => {
         const commentInputId = `comment-${item.id}`;
         const isCompleted = answer.score > 0;
 
@@ -219,7 +287,33 @@ const EvaluationItem = memo(
                             평가 점수
                             {isCompleted && <Check className="w-4 h-4 text-primary" weight="bold" />}
                         </p>
-                        {item.scoring?.length > 0 ? (
+                        {item.details?.kpiMode === 'targetActual' ? (
+                            <>
+                                <KpiInputs item={item} answer={answer} onKpiChange={onKpiChange} />
+                                {((answer.kpi?.target !== undefined && answer.kpi.target <= 0) ||
+                                    answer.kpi?.target === undefined) && (
+                                    <div className="mt-4 animate-in fade-in slide-in-from-top-2 border-t border-slate-100 pt-4">
+                                        <div className="flex items-center gap-2 mb-2">
+                                            <span className="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100">
+                                                수기 입력 모드
+                                            </span>
+                                            <span className="text-xs text-slate-400">
+                                                목표가 설정되지 않아 수기로 점수를 입력합니다.
+                                            </span>
+                                        </div>
+                                        {item.scoring?.length > 0 ? (
+                                            <ScoringOptions item={item} answer={answer} onScoreChange={onScoreChange} />
+                                        ) : (
+                                            <ScoringSlider
+                                                answer={answer}
+                                                itemId={item.id}
+                                                onScoreChange={onScoreChange}
+                                            />
+                                        )}
+                                    </div>
+                                )}
+                            </>
+                        ) : item.scoring?.length > 0 ? (
                             <ScoringOptions item={item} answer={answer} onScoreChange={onScoreChange} />
                         ) : (
                             <ScoringSlider answer={answer} itemId={item.id} onScoreChange={onScoreChange} />
@@ -312,6 +406,33 @@ const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({ evaluation, t
             setAnswers((prev) => ({ ...prev, [itemId]: { ...prev[itemId], comment } })),
         []
     );
+
+    const handleKpiChange = useCallback(
+        (itemId: number, target: number, actual: number) => {
+            const item = template.items?.find((i) => i.id === itemId);
+            if (!item) return;
+
+            const scoringMap = Array.isArray(item.scoring) ? item.scoring : undefined;
+            const kpiResult = calculateKpiScore(target, actual, scoringMap, item.scoringType);
+
+            setAnswers((prev) => ({
+                ...prev,
+                [itemId]: {
+                    ...prev[itemId],
+                    score: kpiResult.score,
+                    grade: kpiResult.grade,
+                    kpi: {
+                        target,
+                        actual,
+                        ratio: kpiResult.ratio,
+                        autoScore: kpiResult.autoScore,
+                    },
+                },
+            }));
+        },
+        [template.items]
+    );
+
     const handleSaveEvaluation = useCallback(
         () =>
             onSave({
@@ -324,7 +445,7 @@ const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({ evaluation, t
     );
 
     return (
-        <div className="max-w-4xl mx-auto space-y-8 pb-20">
+        <div className="max-w-4xl mx-auto space-y-4 pb-20">
             <EvaluationHeader evaluation={evaluation} totalScore={totalScore} answers={answers} template={template} />
 
             <div className="flex items-center gap-4 my-8">
@@ -345,6 +466,7 @@ const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({ evaluation, t
                         template={template}
                         onScoreChange={handleScoreChange}
                         onCommentChange={handleCommentChange}
+                        onKpiChange={handleKpiChange}
                     />
                 ))}
             </div>

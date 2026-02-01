@@ -1,0 +1,75 @@
+{
+  "id": 1006,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"2344748164197469280\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/3714f1cf8a754d7397401a63b2a96a52\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidU7WguXuxXaCnPri5ghn42uWLwTwPVyz2DaPJZhhpjT0NXJKXu0b4tPzZWIL9_QtWqw7PmuTTV8TejvQndtwZ-C2tFz0OAD_lNjwm_mvIEOEd4LhndZXXrjgVmC_VWZruK-MTm1qaTZlBqVvhwiINQkxkax_JvZsFDlCdATFgqX49khsGcIAzjzTvEDoxMUQaTe8QDGRIMnn-_NThgcNYJNUwdiZmSDLrDV8J1eVHTtWh-NQTCAnyLf39E\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/982bb740b07e422abf2f83791e5affae\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzY1N2EyOTdlNGFmMDQxNmY5ZjBkMDcwM2NkMzhkOGU2EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"1ba53c83909f45208accd9f3b127ae89\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Data Dense Org Analytics Chart\",\"prompt\":\"Title: Data Dense Org Analytics Chart\\nContext: Analytical, data-dense HR SaaS Organization Chart for power users.\\nDescription of the screen: A high-density Organization Chart interface for power users. Features a compact, dark slate (slate-900) left sidebar for navigation and filtering. The main canvas has a light gray (#f8f9fa) background. Nodes are compact, rectangular cards (rounded-md) with a 1px border (slate-200), designed to fit as many people on screen as possible. Each node includes a small 24px avatar, name in bold 12px text, and key metrics like 'Performance Score' and 'Tenure' shown in tiny tabular font. Lines are thin, sharp slate-300 connectors. A right-hand sidebar provides 'Node Details' analytics: showing team KPIs, headcount breakdown by department, and recent status changes. The top bar contains a dense filter set (Department, Level, Location) and a global search. Spacing is tight (gap-2) to maximize information visibility. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/1ba53c83909f45208accd9f3b127ae89\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#136dec\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#136dec\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Data Dense Org Analytics Chart\"}},{\"text\":\"The \\\"Data Dense\\\" Organization Chart has been generated:\\n\\n- Data Dense Org Analytics Chart: A high-information-density interface featuring compact employee nodes with integrated metrics, a dark navigation sidebar, and a dedicated analytics panel for organizational power users.\\n\\nWould you like to see a \\\"Table View\\\" version of this organization structure or perhaps a \\\"Departmental Heatmap\\\" for identifying high-performing teams?\"},{\"suggestion\":\"Design a Table View of the organization structure\"},{\"suggestion\":\"Create a Departmental Performance Heatmap\"},{\"suggestion\":\"Add a \\\"Bulk Export\\\" feature for organizational data\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzY1N2EyOTdlNGFmMDQxNmY5ZjBkMDcwM2NkMzhkOGU2EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/982bb740b07e422abf2f83791e5affae"
+                },
+                "id": "1ba53c83909f45208accd9f3b127ae89",
+                "name": "projects/5760083008672865858/screens/1ba53c83909f45208accd9f3b127ae89",
+                "prompt": "Title: Data Dense Org Analytics Chart\nContext: Analytical, data-dense HR SaaS Organization Chart for power users.\nDescription of the screen: A high-density Organization Chart interface for power users. Features a compact, dark slate (slate-900) left sidebar for navigation and filtering. The main canvas has a light gray (#f8f9fa) background. Nodes are compact, rectangular cards (rounded-md) with a 1px border (slate-200), designed to fit as many people on screen as possible. Each node includes a small 24px avatar, name in bold 12px text, and key metrics like 'Performance Score' and 'Tenure' shown in tiny tabular font. Lines are thin, sharp slate-300 connectors. A right-hand sidebar provides 'Node Details' analytics: showing team KPIs, headcount breakdown by department, and recent status changes. The top bar contains a dense filter set (Department, Level, Location) and a global search. Spacing is tight (gap-2) to maximize information visibility. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidU7WguXuxXaCnPri5ghn42uWLwTwPVyz2DaPJZhhpjT0NXJKXu0b4tPzZWIL9_QtWqw7PmuTTV8TejvQndtwZ-C2tFz0OAD_lNjwm_mvIEOEd4LhndZXXrjgVmC_VWZruK-MTm1qaTZlBqVvhwiINQkxkax_JvZsFDlCdATFgqX49khsGcIAzjzTvEDoxMUQaTe8QDGRIMnn-_NThgcNYJNUwdiZmSDLrDV8J1eVHTtWh-NQTCAnyLf39E",
+                  "name": "projects/5760083008672865858/files/3714f1cf8a754d7397401a63b2a96a52"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#136dec",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Data Dense Org Analytics Chart",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#136dec",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Data Dense Org Analytics Chart"
+          }
+        },
+        {
+          "text": "The \"Data Dense\" Organization Chart has been generated:\n\n- Data Dense Org Analytics Chart: A high-information-density interface featuring compact employee nodes with integrated metrics, a dark navigation sidebar, and a dedicated analytics panel for organizational power users.\n\nWould you like to see a \"Table View\" version of this organization structure or perhaps a \"Departmental Heatmap\" for identifying high-performing teams?"
+        },
+        {
+          "suggestion": "Design a Table View of the organization structure"
+        },
+        {
+          "suggestion": "Create a Departmental Performance Heatmap"
+        },
+        {
+          "suggestion": "Add a \"Bulk Export\" feature for organizational data"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "2344748164197469280"
+    }
+  }
+}

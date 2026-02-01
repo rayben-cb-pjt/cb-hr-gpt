@@ -1,0 +1,75 @@
+{
+  "id": 1011,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"1739151198461656189\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/f9d6e8f7b49e4b4cbda29ace96cd790a\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidUHqiVyznMPxTDGxGjROf_0FZzfeyb1Ts62ubaVbLh45VBeRMMbPIjCz0KyuYRpEYqt_cxAIp-qRtGETHgpnxNxg0Jbl5eiUxPeK01UTTMrIvaPGSAZhaPw70bo7hOwZZKUexw1oCzxki7zNnR60a89qbf6uXBYOJKwCQqUQfwGUgLLdJwrRgATJo_UMbLsJnysm_UyHAuDfJjf-py20Mei_FDO57PqyOVTbIrUYSqKzFpHfLanmAc6EEE\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/0b43d7d09c3d48158908dad921ad57e9\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzQxMjhhMWJjNDQ5MjQzOTFiM2I1MDJhNWE0Yzk2MTM3EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"4ae650ccb1e542d9b9922914b8426407\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"3658\",\"title\":\"Minimalist Focus Evaluation Form\",\"prompt\":\"Title: Minimalist Focus Evaluation Form\\nContext: Minimalist HR SaaS Evaluation Form for distraction-free performance reviews.\\nDescription of the screen: An ultra-minimalist Evaluation Form focused on focus and clarity. The interface is primarily white with vast whitespace and elegant, high-contrast typography using Inter. The form is distilled into a single-column layout to prevent distraction. Each question is presented as a clean prompt with a simple, borderless text area or a monochromatic scale (1-5) that highlights the selection with a single brand blue (#2563eb) circle. There are no heavy boxes or shadows; sections are separated only by generous vertical spacing. The sidebar is a thin, text-based progress indicator. The top navigation is a simple back button and a 'Save' text-button. All input fields have subtle bottom borders that glow softly when focused. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/4ae650ccb1e542d9b9922914b8426407\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_FULL\",\"customColor\":\"#1b67f3\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_FULL\",\"customColor\":\"#1b67f3\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Minimalist Focus Evaluation Form\"}},{\"text\":\"The \\\"Minimalist Focus\\\" Evaluation Form has been generated:\\n\\n- Minimalist Focus Evaluation Form: An elegant and distraction-free interface featuring a single-column layout, refined typography, and a clean monochromatic design to ensure a focused performance review process.\\n\\nWould you like to design a minimalist \\\"Submission Confirmation\\\" page or perhaps a \\\"Review Summary\\\" view that maintains this clean aesthetic?\"},{\"suggestion\":\"Design the Minimalist Submission Confirmation\"},{\"suggestion\":\"Create a Minimalist Review Summary view\"},{\"suggestion\":\"Add a \\\"Focus Mode\\\" toggle to hide the sidebar progress indicator\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "3658",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzQxMjhhMWJjNDQ5MjQzOTFiM2I1MDJhNWE0Yzk2MTM3EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/0b43d7d09c3d48158908dad921ad57e9"
+                },
+                "id": "4ae650ccb1e542d9b9922914b8426407",
+                "name": "projects/5760083008672865858/screens/4ae650ccb1e542d9b9922914b8426407",
+                "prompt": "Title: Minimalist Focus Evaluation Form\nContext: Minimalist HR SaaS Evaluation Form for distraction-free performance reviews.\nDescription of the screen: An ultra-minimalist Evaluation Form focused on focus and clarity. The interface is primarily white with vast whitespace and elegant, high-contrast typography using Inter. The form is distilled into a single-column layout to prevent distraction. Each question is presented as a clean prompt with a simple, borderless text area or a monochromatic scale (1-5) that highlights the selection with a single brand blue (#2563eb) circle. There are no heavy boxes or shadows; sections are separated only by generous vertical spacing. The sidebar is a thin, text-based progress indicator. The top navigation is a simple back button and a 'Save' text-button. All input fields have subtle bottom borders that glow softly when focused. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidUHqiVyznMPxTDGxGjROf_0FZzfeyb1Ts62ubaVbLh45VBeRMMbPIjCz0KyuYRpEYqt_cxAIp-qRtGETHgpnxNxg0Jbl5eiUxPeK01UTTMrIvaPGSAZhaPw70bo7hOwZZKUexw1oCzxki7zNnR60a89qbf6uXBYOJKwCQqUQfwGUgLLdJwrRgATJo_UMbLsJnysm_UyHAuDfJjf-py20Mei_FDO57PqyOVTbIrUYSqKzFpHfLanmAc6EEE",
+                  "name": "projects/5760083008672865858/files/f9d6e8f7b49e4b4cbda29ace96cd790a"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#1b67f3",
+                  "font": "INTER",
+                  "roundness": "ROUND_FULL",
+                  "saturation": 3
+                },
+                "title": "Minimalist Focus Evaluation Form",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#1b67f3",
+              "font": "INTER",
+              "roundness": "ROUND_FULL",
+              "saturation": 3
+            },
+            "title": "Minimalist Focus Evaluation Form"
+          }
+        },
+        {
+          "text": "The \"Minimalist Focus\" Evaluation Form has been generated:\n\n- Minimalist Focus Evaluation Form: An elegant and distraction-free interface featuring a single-column layout, refined typography, and a clean monochromatic design to ensure a focused performance review process.\n\nWould you like to design a minimalist \"Submission Confirmation\" page or perhaps a \"Review Summary\" view that maintains this clean aesthetic?"
+        },
+        {
+          "suggestion": "Design the Minimalist Submission Confirmation"
+        },
+        {
+          "suggestion": "Create a Minimalist Review Summary view"
+        },
+        {
+          "suggestion": "Add a \"Focus Mode\" toggle to hide the sidebar progress indicator"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "1739151198461656189"
+    }
+  }
+}

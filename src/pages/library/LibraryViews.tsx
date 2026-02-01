@@ -162,6 +162,10 @@ const LibraryViews: React.FC<LibraryLogic> = memo((props) => {
                 teams={teams}
                 members={members}
                 createCampaignFromWizard={createCampaignFromWizard}
+                showConversationalModal={props.showConversationalModal}
+                setShowConversationalModal={props.setShowConversationalModal}
+                handleConversationalSave={props.handleConversationalSave}
+                categoryOptions={categoryOptions}
             />
         </div>
     );

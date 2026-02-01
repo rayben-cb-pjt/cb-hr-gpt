@@ -15,7 +15,7 @@ export const OrgEmptyState = memo(({ searchTerm, onAddTeam }: OrgEmptyStateProps
         <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">
             {searchTerm ? '검색 결과가 없습니다' : '아직 등록된 팀이 없습니다'}
         </h3>
-        <p className="text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-8 leading-relaxed">
+        <p className="text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-4 leading-relaxed">
             {searchTerm
                 ? '검색어와 일치하는 팀이나 구성원을 찾을 수 없습니다.\n다른 검색어로 다시 시도해 보시거나 필터를 변경해 보세요.'
                 : '새로운 팀을 추가하여 조직도를 구성해 보세요. 팀을 만들고 구성원을 배정하여 조직 관리를 시작할 수 있습니다.'}

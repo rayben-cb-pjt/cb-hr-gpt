@@ -21,7 +21,7 @@ export const UserEvaluationView = memo(
         onRunEvaluation,
         onViewResult,
     }: UserEvaluationViewProps) => (
-        <div className="space-y-8">
+        <div className="space-y-4">
             <UserEvaluationCards evaluations={userMyEvaluations} onRunEvaluation={onRunEvaluation} />
             <section>
                 <div className="flex items-center justify-between mb-4">

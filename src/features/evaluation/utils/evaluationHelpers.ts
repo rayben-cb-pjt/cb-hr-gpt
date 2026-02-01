@@ -252,6 +252,7 @@ export const buildAnswerDetails = (
                 score: answer?.score ?? 0,
                 grade: answer?.grade || undefined,
                 comment: answer?.comment ?? '',
+                kpi: answer?.kpi,
             };
         });
     }

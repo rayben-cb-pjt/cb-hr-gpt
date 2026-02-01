@@ -50,7 +50,7 @@ export const LibraryEmptyState = memo(
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-muted-foreground mb-8 max-w-sm">
+                <p className="text-sm text-muted-foreground mb-4 max-w-sm">
                     {hasFilters
                         ? '다른 검색어나 필터를 시도해보세요.'
                         : '첫 번째 템플릿을 만들어 팀의 평가 프로세스를 시작하세요.'}

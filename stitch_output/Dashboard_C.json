@@ -1,0 +1,75 @@
+{
+  "id": 1002,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"5327669141061839950\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/5fa40b882bd94c82afd2c7421d6ce7d9\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidXJTgfl-ZxJSn7XocuGCCfLQsTWUgrYF766dLxyLt0upiwIW3EYIrOoaGhSk0q6rO0sUEBeOE-KVDUcMAf5ozBhXjPVS6z9SprwrtKdhGfGD2YwK0yOA8f6T3TI8X666WrDZKByLX_KJJSjLFtiCVsocAg0xn_H9EiEFklxWBgcbjyWBOMP1BLNyQBiFFG8N2m4XGRxJ57eIyWN4LHCgzKevL0REdGp8Oiu9kMTXNgInHFHyZBzj8-fh4w\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/bba26bab98304177b7d8927a436c5335\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzRiMDA4YzEwNmFlNTQ1YWU4ZmQyZWM4OGRlNDlmZmM3EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"e47dd5c17f79437b95039196106ad211\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Analytical Power User Dashboard\",\"prompt\":\"Title: Analytical Power User Dashboard\\nContext: Data-dense HR SaaS dashboard for power users.\\nDescription of the screen: A high-density, analytical HR dashboard. Features a compact dark sidebar (slate-900) for navigation. The main workspace is on a light gray background (#f1f5f9) and is packed with data: 1. A row of 4 compact metric cards (Headcount, Turnover, Open Roles, Avg. Tenure) with small sparkline charts. 2. A large 'Departmental Performance' heatmap or multi-series bar chart. 3. A dense data table of 'Active Employee Reviews' with multiple columns, status badges, and small avatars. 4. A 'Critical Alerts' sidebar panel. The UI uses small font sizes (text-xs/sm), tight spacing (gap-2), and borders (border-slate-200) to maximize information visibility without clutter. Hover states on table rows and chart segments are highly responsive. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/e47dd5c17f79437b95039196106ad211\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Analytical Power User Dashboard\"}},{\"text\":\"The \\\"Data Dense\\\" analytical dashboard has been generated:\\n\\n- Analytical Power User Dashboard: A compact, high-information-density interface designed for power users, featuring a dark sidebar, multiple metric sparklines, and detailed data tables for comprehensive HR analytics.\\n\\nWould you like to see a \\\"Deep-Dive Analytics\\\" page with more charts, or a \\\"Bulk Employee Management\\\" table in this dense style?\"},{\"suggestion\":\"Design a Deep-Dive Analytics page\"},{\"suggestion\":\"Design a Bulk Employee Management table\"},{\"suggestion\":\"Add a \\\"Filter/Search\\\" sidebar for the dense data table\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzRiMDA4YzEwNmFlNTQ1YWU4ZmQyZWM4OGRlNDlmZmM3EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/bba26bab98304177b7d8927a436c5335"
+                },
+                "id": "e47dd5c17f79437b95039196106ad211",
+                "name": "projects/5760083008672865858/screens/e47dd5c17f79437b95039196106ad211",
+                "prompt": "Title: Analytical Power User Dashboard\nContext: Data-dense HR SaaS dashboard for power users.\nDescription of the screen: A high-density, analytical HR dashboard. Features a compact dark sidebar (slate-900) for navigation. The main workspace is on a light gray background (#f1f5f9) and is packed with data: 1. A row of 4 compact metric cards (Headcount, Turnover, Open Roles, Avg. Tenure) with small sparkline charts. 2. A large 'Departmental Performance' heatmap or multi-series bar chart. 3. A dense data table of 'Active Employee Reviews' with multiple columns, status badges, and small avatars. 4. A 'Critical Alerts' sidebar panel. The UI uses small font sizes (text-xs/sm), tight spacing (gap-2), and borders (border-slate-200) to maximize information visibility without clutter. Hover states on table rows and chart segments are highly responsive. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidXJTgfl-ZxJSn7XocuGCCfLQsTWUgrYF766dLxyLt0upiwIW3EYIrOoaGhSk0q6rO0sUEBeOE-KVDUcMAf5ozBhXjPVS6z9SprwrtKdhGfGD2YwK0yOA8f6T3TI8X666WrDZKByLX_KJJSjLFtiCVsocAg0xn_H9EiEFklxWBgcbjyWBOMP1BLNyQBiFFG8N2m4XGRxJ57eIyWN4LHCgzKevL0REdGp8Oiu9kMTXNgInHFHyZBzj8-fh4w",
+                  "name": "projects/5760083008672865858/files/5fa40b882bd94c82afd2c7421d6ce7d9"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#2463eb",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Analytical Power User Dashboard",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#2463eb",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Analytical Power User Dashboard"
+          }
+        },
+        {
+          "text": "The \"Data Dense\" analytical dashboard has been generated:\n\n- Analytical Power User Dashboard: A compact, high-information-density interface designed for power users, featuring a dark sidebar, multiple metric sparklines, and detailed data tables for comprehensive HR analytics.\n\nWould you like to see a \"Deep-Dive Analytics\" page with more charts, or a \"Bulk Employee Management\" table in this dense style?"
+        },
+        {
+          "suggestion": "Design a Deep-Dive Analytics page"
+        },
+        {
+          "suggestion": "Design a Bulk Employee Management table"
+        },
+        {
+          "suggestion": "Add a \"Filter/Search\" sidebar for the dense data table"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "5327669141061839950"
+    }
+  }
+}

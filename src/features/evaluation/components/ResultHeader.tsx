@@ -12,29 +12,35 @@ interface ResultHeaderProps {
 
 export const ResultHeader = memo<ResultHeaderProps>(
     ({ evaluationName, subject, period, onExport, isExporting, onBack }) => (
-        <div className="mb-8">
+        <div className="mb-4">
             <button
                 onClick={onBack}
-                className="flex items-center text-sm font-medium text-slate-600 hover:text-primary transition-colors mb-4"
+                className="flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors mb-4 group "
             >
-                <ArrowLeft className="w-4 h-4 mr-2" weight="regular" />
+                <div className="bg-white p-2 rounded-full shadow-sm border border-slate-100 mr-2 group-hover:border-slate-300 transition-colors">
+                    <ArrowLeft className="w-4 h-4" weight="bold" />
+                </div>
                 평가 목록으로 돌아가기
             </button>
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between bg-white/50 backdrop-blur-xl border border-white/60 p-6 rounded-3xl shadow-sm hover:shadow-md transition-all duration-300 group">
                 <div>
-                    <h1 className="text-3xl font-bold text-slate-900">{evaluationName} 결과</h1>
-                    <p className="text-lg text-slate-600 mt-1">
-                        {subject.name} ({subject.role})
+                    <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-slate-900 flex items-center gap-2">
+                        {evaluationName}
+                        <span className="text-lg font-bold text-slate-400">/</span>
+                        <span className="text-lg font-bold text-primary">결과 리포트</span>
+                    </h1>
+                    <p className="text-slate-500 font-medium mt-2 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                        {subject.name} ({subject.role}) - {period}
                     </p>
                 </div>
                 <div className="flex items-center gap-4 mt-4 md:mt-0">
-                    <span className="text-md text-slate-500 font-medium">평가 기간: {period}</span>
                     <button
                         onClick={onExport}
                         disabled={isExporting}
-                        className="flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed font-bold text-sm"
                     >
-                        <DownloadSimple className="w-5 h-5" weight="regular" />
+                        <DownloadSimple className="w-5 h-5" weight="bold" />
                         {isExporting ? 'PDF 생성 중...' : 'PDF 내보내기'}
                     </button>
                 </div>

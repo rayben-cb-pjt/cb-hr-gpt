@@ -1,0 +1,75 @@
+{
+  "id": 1003,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"14048943694411369066\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/d63264e6173f4bf08efa313e17e61136\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidWijUfZOIlg8bxAf0IldWNXXghDxWPbHQo7dPMVNJkFfcXDe5LkVJi1A9kq7nXTsx4ODlaAEQwPbsJPtwUKYnWE3tlmyZ-YpeYV9Y1BkaHw3y40ZgiUO3uO6gmKPxaDDx8I6xXD4chR-L0Xl4b10dEtcV8pf4GPrRlzanK-NEHJJdp6HIx-U6FCE2nP-0Mpg3GAKSvulaHjfixMbADBV-TM9EPRHl7LYz5tD_ID2yNXa4J3siE78Cl17o8\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/a8cee49c88364670a5addc12e5533caa\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2UzOTgxMGViZGRjNTQ4YTFiMGFiNzZiMDlhYjAzNDc4EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"d5aed97fda3d46b984d934af8b7467d5\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Data Dense Login Interface\",\"prompt\":\"Title: Data Dense Login Interface\\nContext: Analytical, data-dense HR SaaS Login Page for power users.\\nDescription of the screen: A high-density login page designed for a power-user SaaS. The layout features a split-screen design: the left side (dark slate-900) displays a 'System Status' dashboard with mini-charts for uptime, server latency, and current active user count. The right side contains the login form on a light gray (#f8f9fa) background. The form is compact (text-sm) with tight padding (p-4). Includes fields for Company ID, Username, and Password. A 'Recent Security Alerts' feed is visible below the login button to provide immediate context for administrators. Primary button is a dark slate with a subtle hover effect. The typography is Inter, using tabular numbers for the status metrics. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/d5aed97fda3d46b984d934af8b7467d5\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#1d56c9\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#1d56c9\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Data Dense Login Interface\"}},{\"text\":\"The \\\"Data Dense\\\" Login Page has been generated:\\n\\n- Data Dense Login Interface: A high-information-density login screen featuring a split-screen layout with an integrated system status dashboard and a compact, efficient login form for power users.\\n\\nWould you like to design the \\\"Security Logs\\\" page for administrators or perhaps a \\\"Multiple Account Switcher\\\" interface in this dense analytical style?\"},{\"suggestion\":\"Design the Security Logs page\"},{\"suggestion\":\"Create a Multiple Account Switcher interface\"},{\"suggestion\":\"Add a \\\"Quick System Check\\\" modal to the login page\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2UzOTgxMGViZGRjNTQ4YTFiMGFiNzZiMDlhYjAzNDc4EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/a8cee49c88364670a5addc12e5533caa"
+                },
+                "id": "d5aed97fda3d46b984d934af8b7467d5",
+                "name": "projects/5760083008672865858/screens/d5aed97fda3d46b984d934af8b7467d5",
+                "prompt": "Title: Data Dense Login Interface\nContext: Analytical, data-dense HR SaaS Login Page for power users.\nDescription of the screen: A high-density login page designed for a power-user SaaS. The layout features a split-screen design: the left side (dark slate-900) displays a 'System Status' dashboard with mini-charts for uptime, server latency, and current active user count. The right side contains the login form on a light gray (#f8f9fa) background. The form is compact (text-sm) with tight padding (p-4). Includes fields for Company ID, Username, and Password. A 'Recent Security Alerts' feed is visible below the login button to provide immediate context for administrators. Primary button is a dark slate with a subtle hover effect. The typography is Inter, using tabular numbers for the status metrics. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidWijUfZOIlg8bxAf0IldWNXXghDxWPbHQo7dPMVNJkFfcXDe5LkVJi1A9kq7nXTsx4ODlaAEQwPbsJPtwUKYnWE3tlmyZ-YpeYV9Y1BkaHw3y40ZgiUO3uO6gmKPxaDDx8I6xXD4chR-L0Xl4b10dEtcV8pf4GPrRlzanK-NEHJJdp6HIx-U6FCE2nP-0Mpg3GAKSvulaHjfixMbADBV-TM9EPRHl7LYz5tD_ID2yNXa4J3siE78Cl17o8",
+                  "name": "projects/5760083008672865858/files/d63264e6173f4bf08efa313e17e61136"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#1d56c9",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Data Dense Login Interface",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#1d56c9",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Data Dense Login Interface"
+          }
+        },
+        {
+          "text": "The \"Data Dense\" Login Page has been generated:\n\n- Data Dense Login Interface: A high-information-density login screen featuring a split-screen layout with an integrated system status dashboard and a compact, efficient login form for power users.\n\nWould you like to design the \"Security Logs\" page for administrators or perhaps a \"Multiple Account Switcher\" interface in this dense analytical style?"
+        },
+        {
+          "suggestion": "Design the Security Logs page"
+        },
+        {
+          "suggestion": "Create a Multiple Account Switcher interface"
+        },
+        {
+          "suggestion": "Add a \"Quick System Check\" modal to the login page"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "14048943694411369066"
+    }
+  }
+}

@@ -11,6 +11,7 @@ export interface EvaluationCampaign {
     reportingCategory?: string | undefined;
     evaluationType?: EvaluationType | undefined;
     cycleKey?: string | undefined;
+    recurringKey?: string | undefined;
     periodStart?: string | undefined;
     periodEnd?: string | undefined;
     dueDate?: string | undefined;

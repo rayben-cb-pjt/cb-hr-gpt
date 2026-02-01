@@ -1,0 +1,75 @@
+{
+  "id": 1010,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"11597287122206647442\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/35bf1c6a92724a26b8cbebad8b964bb5\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidWUMgykUWeNqRGfKkUZY2NFABOv457kSlobOlBAxl-rTWqCpriHR8x6sGfkl9-mRxPkdbVH-u0uqN2gB5InNuKNdNGsTVr5Naq9WPST0Nct8il37VXLfi-_zW3STMDiig9BNq64dx6rO9gIN-uZSjpDWcH9V5VVPQ1DjCN9oTTOodzXUsnAxpRsoFCvN15D3evlVAZBc-1AZfA03IzwDnTIaOrV_7EJeMGs1cgsSpZ9NNCgNjxDTpHgs5o\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/bbbd6c59a045417ea42fd833f014678c\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzJiMjEzOWI0OTcxZDRkZWZiNTEwNDFhZjBhM2U1OTIwEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"85242f85a8304cf0880f47bc4a45bfa6\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Data Dense Evaluation Interface\",\"prompt\":\"Title: Data Dense Evaluation Interface\\nContext: Analytical, data-dense HR SaaS Evaluation Form for power users.\\nDescription of the screen: A high-density performance evaluation form designed for efficient data entry and analysis. Features a compact, dark slate (slate-900) sidebar for quick section navigation. The main workspace uses a light gray background (#f8f9fa) and organizes the form into tight, border-separated blocks. Key features: 1. A compact employee performance header with year-over-year KPI sparklines. 2. A dense multi-column grid for competency ratings using small, color-coded status pills. 3. Compact text areas for qualitative feedback with character counts. 4. A side panel displaying 'Reference Metrics' like average team scores and previous evaluation data to assist the reviewer. Spacing is minimal (gap-2), fonts are small but legible (Inter 12px/14px), and the layout utilizes the full screen width to minimize scrolling. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/85242f85a8304cf0880f47bc4a45bfa6\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2badee\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#2badee\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Data Dense Evaluation Interface\"}},{\"text\":\"The \\\"Data Dense\\\" Evaluation Form has been generated:\\n\\n- Data Dense Evaluation Interface: A high-efficiency performance review screen designed for power users, featuring compact rating grids, integrated KPI sparklines, and a reference metrics panel for data-driven evaluations.\\n\\nWould you like to see a \\\"Manager's Overview\\\" dashboard that aggregates these dense evaluation results, or perhaps a \\\"Bulk Evaluation\\\" table view?\"},{\"suggestion\":\"Design the Manager's Evaluation Overview dashboard\"},{\"suggestion\":\"Create a Bulk Evaluation table view\"},{\"suggestion\":\"Add a \\\"Quick Export to CSV\\\" action to the form header\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzJiMjEzOWI0OTcxZDRkZWZiNTEwNDFhZjBhM2U1OTIwEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/bbbd6c59a045417ea42fd833f014678c"
+                },
+                "id": "85242f85a8304cf0880f47bc4a45bfa6",
+                "name": "projects/5760083008672865858/screens/85242f85a8304cf0880f47bc4a45bfa6",
+                "prompt": "Title: Data Dense Evaluation Interface\nContext: Analytical, data-dense HR SaaS Evaluation Form for power users.\nDescription of the screen: A high-density performance evaluation form designed for efficient data entry and analysis. Features a compact, dark slate (slate-900) sidebar for quick section navigation. The main workspace uses a light gray background (#f8f9fa) and organizes the form into tight, border-separated blocks. Key features: 1. A compact employee performance header with year-over-year KPI sparklines. 2. A dense multi-column grid for competency ratings using small, color-coded status pills. 3. Compact text areas for qualitative feedback with character counts. 4. A side panel displaying 'Reference Metrics' like average team scores and previous evaluation data to assist the reviewer. Spacing is minimal (gap-2), fonts are small but legible (Inter 12px/14px), and the layout utilizes the full screen width to minimize scrolling. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidWUMgykUWeNqRGfKkUZY2NFABOv457kSlobOlBAxl-rTWqCpriHR8x6sGfkl9-mRxPkdbVH-u0uqN2gB5InNuKNdNGsTVr5Naq9WPST0Nct8il37VXLfi-_zW3STMDiig9BNq64dx6rO9gIN-uZSjpDWcH9V5VVPQ1DjCN9oTTOodzXUsnAxpRsoFCvN15D3evlVAZBc-1AZfA03IzwDnTIaOrV_7EJeMGs1cgsSpZ9NNCgNjxDTpHgs5o",
+                  "name": "projects/5760083008672865858/files/35bf1c6a92724a26b8cbebad8b964bb5"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#2badee",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Data Dense Evaluation Interface",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#2badee",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Data Dense Evaluation Interface"
+          }
+        },
+        {
+          "text": "The \"Data Dense\" Evaluation Form has been generated:\n\n- Data Dense Evaluation Interface: A high-efficiency performance review screen designed for power users, featuring compact rating grids, integrated KPI sparklines, and a reference metrics panel for data-driven evaluations.\n\nWould you like to see a \"Manager's Overview\" dashboard that aggregates these dense evaluation results, or perhaps a \"Bulk Evaluation\" table view?"
+        },
+        {
+          "suggestion": "Design the Manager's Evaluation Overview dashboard"
+        },
+        {
+          "suggestion": "Create a Bulk Evaluation table view"
+        },
+        {
+          "suggestion": "Add a \"Quick Export to CSV\" action to the form header"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "11597287122206647442"
+    }
+  }
+}

@@ -67,8 +67,10 @@ const TotalScoreCard = memo(({ totalScore, year, segments }: TotalScoreCardProps
     const totalProgress =
         totalWeight > 0
             ? Math.round(
-                  segments.reduce((sum, segment) => sum + segment.weight * Math.min(100, Math.max(0, segment.progress)), 0) /
-                      totalWeight
+                  segments.reduce(
+                      (sum, segment) => sum + segment.weight * Math.min(100, Math.max(0, segment.progress)),
+                      0
+                  ) / totalWeight
               )
             : 0;
     const normalizedSegments = segments.map((segment) => ({
@@ -94,7 +96,11 @@ const TotalScoreCard = memo(({ totalScore, year, segments }: TotalScoreCardProps
             <div className="mt-3">
                 <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">
                     {normalizedSegments.map((segment) => (
-                        <div key={segment.label} className="relative h-full" style={{ width: `${segment.weightRatio}%` }}>
+                        <div
+                            key={segment.label}
+                            className="relative h-full"
+                            style={{ width: `${segment.weightRatio}%` }}
+                        >
                             <div className={`absolute inset-0 ${segment.baseClass}`} />
                             <div
                                 className={`absolute inset-y-0 left-0 ${segment.fillClass}`}
@@ -121,7 +127,8 @@ const findEvaluation = (evaluations: Evaluation[], period: string, year?: number
         return !Number.isNaN(parsed.getTime()) && parsed.getFullYear() === year;
     });
 
-const getPeerEvaluations = (evaluations: Evaluation[]) => evaluations.filter((evaluation) => evaluation.type === '다면평가');
+const getPeerEvaluations = (evaluations: Evaluation[]) =>
+    evaluations.filter((evaluation) => evaluation.type === '다면평가');
 
 const getAverageScore = (evaluations: Evaluation[]) => {
     if (evaluations.length === 0) return 0;
@@ -170,7 +177,7 @@ const resolveHalfYearScore = (
 ) => {
     const direct = findEvaluation(evaluations, periodLabel, year);
     if (direct) {
-        const score = direct.status === '완료' ? direct.score ?? 0 : 0;
+        const score = direct.status === '완료' ? (direct.score ?? 0) : 0;
         return {
             score,
             progress: getProgressValue(direct, score),
@@ -281,11 +288,18 @@ export const AnnualScoreSummary = memo(
                     fillClass: 'bg-accent',
                 },
             ],
-            [firstHalfProgress, peerProgress, secondHalfProgress, weights.firstHalf, weights.peerReview, weights.secondHalf]
+            [
+                firstHalfProgress,
+                peerProgress,
+                secondHalfProgress,
+                weights.firstHalf,
+                weights.peerReview,
+                weights.secondHalf,
+            ]
         );
 
         return (
-            <div className="bg-card p-5 rounded-2xl shadow-sm border border-border mb-8">
+            <div className="bg-card p-5 rounded-2xl shadow-sm border border-border mb-4">
                 <div className="flex justify-between items-center mb-6">
                     <h2 className="text-xl font-bold text-slate-900">연간 종합 평가 요약</h2>
                     {showSettingsButton && onOpenSettings && (

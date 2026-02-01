@@ -1,0 +1,75 @@
+{
+  "id": 1001,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"10445083613500248874\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/0e269245f05b4722bdcf2b59789f9343\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidW44GZQDaCTsUsPLOsXIbFi3EnmUpOyvRwywyVXAaCc1vwGU_s7wHgxokMkKWdVv-LcqRcLIpiSe-WUmLQcFqDuxNa0nQmf-kH3EnMKdG9OJU0Hm0pDirdqJjX4GFABeF4INGwm8GA9eavGmr3uqAo6BRBz13VUuk0mIX7aaEji7IIKh9TnuFCT058QcVerkvJlO70U5ItsCynNXy784OJIlvQXDzES-6SRfjT7ICq3VL8EDK7iAFICNnU\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/7b72e927c6ac469c8b28f1df002120bd\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzk3ODcyMTUwZWQxNjQ0OGRhYzM1ZDU5MzM4MDI3NGE4EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"a9ce1dfb441d487caabb2a677d6b7ae2\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Modern Creative HR Dashboard\",\"prompt\":\"Title: Modern Creative HR Dashboard\\nContext: Modern Creative HR SaaS Dashboard.\\nDescription of the screen: A high-end modern SaaS dashboard with a creative aesthetic. The design features soft mesh gradients in the background and extensive glassmorphism (bg-white/40 backdrop-blur-xl) for panels and the left sidebar. Navigation icons have vibrant, multi-colored backgrounds. Key features include: 1. Deeply rounded corners (rounded-3xl) for all cards. 2. Summary stats with glowing shadows and vibrant secondary colors (pink, lime, and cyan). 3. An interactive 'Growth Map' visualization with soft gradients. 4. A 'Recent Team Activity' feed with glass-styled profile cards and subtle hover transitions. The header includes a minimalist search bar and a profile avatar with a glowing status ring. Typography is bold and modern. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/a9ce1dfb441d487caabb2a677d6b7ae2\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_TWELVE\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_TWELVE\",\"customColor\":\"#2463eb\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Modern Creative HR Dashboard\"}},{\"text\":\"The high-fidelity design for the \\\"Modern Creative\\\" HR dashboard has been generated:\\n\\n- Modern Creative HR Dashboard: A high-end SaaS interface featuring soft mesh gradients, glassmorphism panels, and vibrant accents, designed for a cutting-edge and interactive user experience.\\n\\nWould you like to see the \\\"Employee Directory\\\" in this creative style, or should we add an \\\"AI Performance Chatbot\\\" interface to the dashboard?\"},{\"suggestion\":\"Design the Creative Employee Directory\"},{\"suggestion\":\"Add an AI Performance Chatbot interface\"},{\"suggestion\":\"Switch to a \\\"Minimalist Professional\\\" variant\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzk3ODcyMTUwZWQxNjQ0OGRhYzM1ZDU5MzM4MDI3NGE4EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/7b72e927c6ac469c8b28f1df002120bd"
+                },
+                "id": "a9ce1dfb441d487caabb2a677d6b7ae2",
+                "name": "projects/5760083008672865858/screens/a9ce1dfb441d487caabb2a677d6b7ae2",
+                "prompt": "Title: Modern Creative HR Dashboard\nContext: Modern Creative HR SaaS Dashboard.\nDescription of the screen: A high-end modern SaaS dashboard with a creative aesthetic. The design features soft mesh gradients in the background and extensive glassmorphism (bg-white/40 backdrop-blur-xl) for panels and the left sidebar. Navigation icons have vibrant, multi-colored backgrounds. Key features include: 1. Deeply rounded corners (rounded-3xl) for all cards. 2. Summary stats with glowing shadows and vibrant secondary colors (pink, lime, and cyan). 3. An interactive 'Growth Map' visualization with soft gradients. 4. A 'Recent Team Activity' feed with glass-styled profile cards and subtle hover transitions. The header includes a minimalist search bar and a profile avatar with a glowing status ring. Typography is bold and modern. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidW44GZQDaCTsUsPLOsXIbFi3EnmUpOyvRwywyVXAaCc1vwGU_s7wHgxokMkKWdVv-LcqRcLIpiSe-WUmLQcFqDuxNa0nQmf-kH3EnMKdG9OJU0Hm0pDirdqJjX4GFABeF4INGwm8GA9eavGmr3uqAo6BRBz13VUuk0mIX7aaEji7IIKh9TnuFCT058QcVerkvJlO70U5ItsCynNXy784OJIlvQXDzES-6SRfjT7ICq3VL8EDK7iAFICNnU",
+                  "name": "projects/5760083008672865858/files/0e269245f05b4722bdcf2b59789f9343"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#2463eb",
+                  "font": "INTER",
+                  "roundness": "ROUND_TWELVE",
+                  "saturation": 3
+                },
+                "title": "Modern Creative HR Dashboard",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#2463eb",
+              "font": "INTER",
+              "roundness": "ROUND_TWELVE",
+              "saturation": 3
+            },
+            "title": "Modern Creative HR Dashboard"
+          }
+        },
+        {
+          "text": "The high-fidelity design for the \"Modern Creative\" HR dashboard has been generated:\n\n- Modern Creative HR Dashboard: A high-end SaaS interface featuring soft mesh gradients, glassmorphism panels, and vibrant accents, designed for a cutting-edge and interactive user experience.\n\nWould you like to see the \"Employee Directory\" in this creative style, or should we add an \"AI Performance Chatbot\" interface to the dashboard?"
+        },
+        {
+          "suggestion": "Design the Creative Employee Directory"
+        },
+        {
+          "suggestion": "Add an AI Performance Chatbot interface"
+        },
+        {
+          "suggestion": "Switch to a \"Minimalist Professional\" variant"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "10445083613500248874"
+    }
+  }
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minimalist Focus Evaluation Form</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1b67f3",
+                        "background-light": "#ffffff",
+                        "background-dark": "#0a0c12",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .custom-focus-border:focus-within {
+            border-bottom-color: #1b67f3;
+            box-shadow: 0 1px 0 0 #1b67f3;
+        }
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121c] dark:text-gray-100 transition-colors duration-300">
+<div class="flex flex-col min-h-screen">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+<div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span>Dashboard</span>
+</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-xs uppercase tracking-widest text-gray-400 font-semibold">Q1 Performance Review</span>
+<button class="text-primary text-sm font-bold hover:opacity-80 transition-opacity">
+                        Save Changes
+                    </button>
+</div>
+</div>
+</header>
+<main class="flex flex-1 max-w-[1200px] mx-auto w-full">
+<!-- Side Navigation (Progress) -->
+<aside class="w-64 hidden lg:flex flex-col py-12 sticky top-16 h-[calc(100vh-64px)] overflow-y-auto no-scrollbar border-r border-gray-50 dark:border-gray-900">
+<div class="flex flex-col gap-8 px-6">
+<div>
+<h3 class="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold mb-4">Navigation</h3>
+<nav class="flex flex-col gap-6">
+<div class="flex items-center gap-3 group cursor-pointer">
+<span class="w-1.5 h-1.5 rounded-full bg-primary ring-4 ring-primary/10"></span>
+<span class="text-sm font-semibold text-gray-900 dark:text-white">Core Competencies</span>
+</div>
+<div class="flex items-center gap-3 group cursor-pointer">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-gray-800 group-hover:bg-primary transition-colors"></span>
+<span class="text-sm font-medium text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Soft Skills</span>
+</div>
+<div class="flex items-center gap-3 group cursor-pointer">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-gray-800 group-hover:bg-primary transition-colors"></span>
+<span class="text-sm font-medium text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Narrative Feedback</span>
+</div>
+<div class="flex items-center gap-3 group cursor-pointer">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-200 dark:bg-gray-800 group-hover:bg-primary transition-colors"></span>
+<span class="text-sm font-medium text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Final Summary</span>
+</div>
+</nav>
+</div>
+<div class="mt-auto pb-8">
+<div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl">
+<div class="flex justify-between items-end mb-2">
+<span class="text-[10px] uppercase font-bold text-gray-400">Completion</span>
+<span class="text-sm font-bold text-primary">60%</span>
+</div>
+<div class="w-full bg-gray-200 dark:bg-gray-800 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[60%]"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Form Content -->
+<section class="flex-1 flex flex-col items-center py-12 px-6 lg:px-24">
+<div class="max-w-[640px] w-full">
+<!-- Section Header -->
+<div class="mb-16">
+<h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">Core Competencies</h1>
+<p class="text-lg text-gray-500 font-light leading-relaxed">Focus on the technical foundations and measurable output of the employee during this quarter.</p>
+</div>
+<!-- Question 1 -->
+<div class="group mb-24 transition-opacity duration-500 hover:opacity-100 focus-within:opacity-100 opacity-90">
+<label class="block text-xl font-medium text-gray-900 dark:text-gray-100 mb-6 leading-snug">
+                            How would you rate the employee's technical proficiency and ability to meet deadlines?
+                        </label>
+<div class="flex gap-4 py-4">
+<div class="flex h-12 flex-1 items-center justify-between rounded-full bg-gray-50 dark:bg-gray-900/50 p-1.5 border border-gray-100 dark:border-gray-800">
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q1" type="radio" value="1"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">1</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q1" type="radio" value="2"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">2</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q1" type="radio" value="3"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">3</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input checked="" class="peer sr-only" name="q1" type="radio" value="4"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">4</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q1" type="radio" value="5"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">5</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+</div>
+</div>
+<div class="flex justify-between px-2 text-[10px] uppercase tracking-widest text-gray-400 font-bold">
+<span>Needs Improvement</span>
+<span>Outstanding</span>
+</div>
+</div>
+<!-- Question 2 -->
+<div class="group mb-24 transition-opacity duration-500 hover:opacity-100 focus-within:opacity-100 opacity-90">
+<label class="block text-xl font-medium text-gray-900 dark:text-gray-100 mb-6 leading-snug">
+                            Provide specific examples of technical challenges handled effectively.
+                        </label>
+<div class="custom-focus-border border-b border-gray-200 dark:border-gray-800 pb-2 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg text-gray-600 dark:text-gray-300 placeholder-gray-300 dark:placeholder-gray-700 resize-none min-h-[120px]" placeholder="Start typing here..."></textarea>
+</div>
+</div>
+<!-- Section Header 2 -->
+<div class="mb-16 mt-32">
+<h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">Soft Skills</h1>
+<p class="text-lg text-gray-500 font-light leading-relaxed">Evaluate interpersonal dynamics, communication clarity, and cultural contribution.</p>
+</div>
+<!-- Question 3 -->
+<div class="group mb-24 transition-opacity duration-500 hover:opacity-100 focus-within:opacity-100 opacity-90">
+<label class="block text-xl font-medium text-gray-900 dark:text-gray-100 mb-6 leading-snug">
+                            Rate the employee's contribution to team collaboration.
+                        </label>
+<div class="flex gap-4 py-4">
+<div class="flex h-12 flex-1 items-center justify-between rounded-full bg-gray-50 dark:bg-gray-900/50 p-1.5 border border-gray-100 dark:border-gray-800">
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q2" type="radio" value="1"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">1</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q2" type="radio" value="2"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">2</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q2" type="radio" value="3"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">3</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q2" type="radio" value="4"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">4</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+<label class="relative flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full transition-all group/label">
+<input class="peer sr-only" name="q2" type="radio" value="5"/>
+<span class="relative z-10 text-sm font-bold text-gray-400 peer-checked:text-white transition-colors">5</span>
+<div class="absolute inset-0 bg-primary opacity-0 peer-checked:opacity-100 transition-opacity rounded-full"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Question 4 -->
+<div class="group mb-24 transition-opacity duration-500 hover:opacity-100 focus-within:opacity-100 opacity-90">
+<label class="block text-xl font-medium text-gray-900 dark:text-gray-100 mb-6 leading-snug">
+                            How does the employee manage conflict within the team?
+                        </label>
+<div class="custom-focus-border border-b border-gray-200 dark:border-gray-800 pb-2 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg text-gray-600 dark:text-gray-300 placeholder-gray-300 dark:placeholder-gray-700 resize-none min-h-[120px]" placeholder="Describe their approach to resolution..."></textarea>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="py-12 border-t border-gray-100 dark:border-gray-900 flex flex-col items-center gap-6">
+<button class="bg-primary text-white px-10 py-4 rounded-full font-bold text-sm tracking-wide shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                            Complete &amp; Submit Review
+                        </button>
+<p class="text-xs text-gray-400">All data is encrypted and saved automatically as you type.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Creative Login | HR Nexus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#7f0df2",
+                "background-light": "#f7f5f8",
+                "background-dark": "#191022",
+              },
+              fontFamily: {
+                "display": ["Space Grotesk"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .mesh-gradient-bg {
+            background-color: #f7f5f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(127, 13, 242, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(127, 13, 242, 0.15) 0px, transparent 50%);
+        }
+        .dark .mesh-gradient-bg {
+            background-color: #191022;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(127, 13, 242, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.2) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.2) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(127, 13, 242, 0.3) 0px, transparent 50%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-panel {
+            background: rgba(25, 16, 34, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .input-glass {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(127, 13, 242, 0.1);
+        }
+        .dark .input-glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="font-display mesh-gradient-bg min-h-screen flex flex-col items-center justify-center p-6 text-[#140d1c] dark:text-white transition-colors duration-300">
+<header class="fixed top-0 left-0 right-0 px-8 py-6 flex items-center justify-between w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-[#a855f7] to-[#ec4899] flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-2xl">hub</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">HR Nexus</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden md:block text-sm font-medium opacity-70">New here?</span>
+<button class="bg-primary/10 hover:bg-primary/20 text-primary dark:text-primary px-6 py-2 rounded-full font-bold text-sm transition-all border border-primary/20">
+                Sign Up
+            </button>
+</div>
+</header>
+<main class="w-full max-w-md mt-16">
+<div class="glass-panel rounded-xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -left-24 w-48 h-48 bg-cyan-400/10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<div class="text-center mb-10">
+<h1 class="text-3xl font-bold tracking-tight mb-2">Welcome Back</h1>
+<p class="text-sm opacity-70">Enter your credentials to access your workspace.</p>
+</div>
+<form class="space-y-6">
+<div>
+<label class="block text-sm font-semibold mb-2 ml-1">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary opacity-60 text-xl">mail</span>
+<input class="input-glass w-full h-14 pl-12 pr-4 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2 ml-1">
+<label class="text-sm font-semibold">Password</label>
+<a class="text-xs font-medium text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary opacity-60 text-xl">lock</span>
+<input class="input-glass w-full h-14 pl-12 pr-12 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2 px-1">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary" id="remember" type="checkbox"/>
+<label class="text-sm opacity-80 cursor-pointer" for="remember">Keep me signed in</label>
+</div>
+<button class="w-full h-14 bg-gradient-to-r from-primary to-[#a855f7] hover:shadow-lg hover:shadow-primary/40 text-white rounded-xl font-bold text-lg transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 group">
+                        Sign In
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<div class="mt-8">
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t border-gray-300/30 dark:border-white/10"></div>
+<span class="flex-shrink mx-4 text-xs font-medium uppercase tracking-widest opacity-50">Or continue with</span>
+<div class="flex-grow border-t border-gray-300/30 dark:border-white/10"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-4">
+<button class="flex items-center justify-center gap-3 h-12 rounded-xl input-glass hover:bg-white/60 dark:hover:bg-white/10 transition-all font-medium text-sm">
+<img class="w-5 h-5" color\"_logo.svg"="" data-alt="Google colorful brand logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6D04F5FFZWg72aj7CE_W8v5lsjiBIPm9_2lv6AOHvFAXCi034KVWTK7kCW3WKgnpIxQFxdejFlGa6HItAhGGD445mwdDVRe5-Fg44c4K5trKsvtpl_xwL-Reyymj2ILxPG9G5HAMonHHtalHqKiR5-ZPppCPIpHsc1dq0EnfjQx75itYjsZm8Zr7ffc950ZkuEz1GKB4nREPn4YRO-LTcBf5BN5MaiS4MtDf7jGEVCXgTVq_L7Kk1HSm6SNs9lLI49m5aeOyBCHw"/>
+                            Google
+                        </button>
+<button class="flex items-center justify-center gap-3 h-12 rounded-xl input-glass hover:bg-white/60 dark:hover:bg-white/10 transition-all font-medium text-sm">
+<img class="w-5 h-5" data-alt="Microsoft corporate brand logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADderZmXdwlKxVfoyheEJXvJxoNT9nFCenIHzyrns9y0TcHi90FKGtujeb-Q6XvpLu_Y3v0sj_3k3AmHhwKzIUgRnybJGi8MSHhq0d6I8heOSHynS-vkBsM12zQK0nEKPAzAcvBD6nmqDDhgVL0IOtzo9svZLfso14UbWjrqWnP-6xsn3JBJ71o5U2CnlZfP4DgE2RDk3-tx2Nbeyw8Rr42FSdhu1OnaTdK5w99V2fuKOoQ_DU-_Rs4rtLUN1RmGDmc0Djr9t4h2k"/>
+                            Microsoft
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<p class="text-center mt-8 text-sm opacity-60">
+            © 2024 HR Nexus. All rights reserved. Secure Cloud Environment.
+        </p>
+</main>
+<footer class="fixed bottom-6 left-1/2 -translate-x-1/2 flex gap-6 text-xs font-medium opacity-50 uppercase tracking-widest">
+<a class="hover:text-primary hover:opacity-100 transition-all" href="#">Privacy</a>
+<a class="hover:text-primary hover:opacity-100 transition-all" href="#">Terms</a>
+<a class="hover:text-primary hover:opacity-100 transition-all" href="#">Status</a>
+</footer>
+</body></html>

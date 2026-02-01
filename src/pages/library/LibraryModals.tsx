@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { ConfirmationModal } from '../../components/feedback/ConfirmationModal';
 import { CampaignWizardModal } from '../../features/evaluation/CampaignWizardModal';
+import { ConversationalTemplateCreator } from '../../features/template/ConversationalTemplateCreator';
 import { TemplatePreviewModal } from './TemplatePreviewModal';
 import { TemplateStartModal } from './TemplateStartModal';
 
@@ -22,6 +23,10 @@ interface LibraryModalsProps {
     teams?: any[];
     members?: any[];
     createCampaignFromWizard: (draft: any, teams: any[], members: any[]) => Promise<any>;
+    showConversationalModal: boolean;
+    setShowConversationalModal: (show: boolean) => void;
+    handleConversationalSave: (template: any) => void;
+    categoryOptions: string[];
 }
 
 export const LibraryModals = memo(
@@ -43,6 +48,10 @@ export const LibraryModals = memo(
         teams = [],
         members = [],
         createCampaignFromWizard,
+        showConversationalModal,
+        setShowConversationalModal,
+        handleConversationalSave,
+        categoryOptions,
     }: LibraryModalsProps) => (
         <>
             {previewTemplate && (
@@ -99,6 +108,14 @@ export const LibraryModals = memo(
                             // Error handling is likely done within createCampaignFromWizard's hooks (showError)
                         }
                     }}
+                />
+            )}
+            {showConversationalModal && (
+                <ConversationalTemplateCreator
+                    isOpen={showConversationalModal}
+                    onClose={() => setShowConversationalModal(false)}
+                    onSave={handleConversationalSave}
+                    categoryOptions={categoryOptions}
                 />
             )}
         </>

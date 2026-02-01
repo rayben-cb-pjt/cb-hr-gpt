@@ -44,7 +44,7 @@ export const MonitoringSummarySection: React.FC<MonitoringSummarySectionProps> =
     onOpenAdjustment,
     onOpenDetail,
 }) => (
-    <div className="mb-8">
+    <div className="mb-4">
         <h3 className="text-lg font-bold text-slate-800 mb-4">대상자별 집계 점수</h3>
         <MonitoringSummaryFilters
             statusFilter={statusFilter}

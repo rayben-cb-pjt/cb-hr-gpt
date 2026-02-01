@@ -2,6 +2,7 @@
 
 **역할 이름:** 시지프스 (Sisyphus)
 **파일 경로:** `.agent/roles/sisyphus.md`
+**모델:** GPT-5.2 Codex
 
 ## 개요
 

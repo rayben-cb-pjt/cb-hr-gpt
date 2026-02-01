@@ -1,0 +1,75 @@
+{
+  "id": 1004,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"15365058236913828882\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/3b532fbee122403ca7e27615040de26d\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidXyb9FO7lZ-c9ySVwrnPiit4-lFAL_hafBXdWUEHDA6t7lk8xpLPOhhuWLIISjdWdXm1tCMK8NEcusbRa-IYZUW8mKGbZoo9ZkhIYW8WdMTdMKdgPS5HRqFFVSP8lhQdmRrNrQ84s2hcZdqkY-HwfbCvmRM9oW00FnbDt7Im8fZbsVD4oq7gsovz2J1TAHYMXH9exKFTSzN_SjkFT1Z4m_cuhRYSMApRniwJYBY6f5h2exGXqf_ZnJg0w\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/ebe6d202c7ce4bbca646c9c8a4886bfa\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzA3ZjU3ODQ5MTRhNTRhZDY4MmE5ZThiZWM3NDM2YTc2EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"e798073fb80f414ebb4e8791c249745b\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Corporate Org Chart Interface\",\"prompt\":\"Title: Corporate Org Chart Interface\\nContext: Standard Corporate HR SaaS Organization Chart.\\nDescription of the screen: A high-fidelity, professional Organization Chart for a corporate HR platform. The interface features a classic white background with corporate blue (#1d4ed8) accents and sharp, clean borders (border-slate-200). The layout follows a hierarchical tree structure with nodes representing employees. Each node is a white card with a subtle 1px border, featuring a professional avatar, name in bold navy text, and job title in slate-500. Interactive elements include a sidebar for department filtering, a search bar at the top, and zoom/pan controls. Hovering over a node highlights it with a blue border and reveals a 'View Profile' button. The overall design emphasizes clarity, hierarchy, and professional trust using Inter typography. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/e798073fb80f414ebb4e8791c249745b\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_FOUR\",\"customColor\":\"#1f59d6\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_FOUR\",\"customColor\":\"#1f59d6\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Corporate Org Chart Interface\"}},{\"text\":\"The \\\"Standard Corporate\\\" Organization Chart has been generated:\\n\\n- Corporate Org Chart Interface: A professional and structured organization chart featuring clear hierarchy, sharp borders, and corporate blue accents, optimized for clarity and ease of navigation.\\n\\nWould you like to see a \\\"Departmental View\\\" variant of this chart or perhaps a slide-over panel for \\\"Employee Details\\\" when a node is clicked?\"},{\"suggestion\":\"Design the Employee Details slide-over panel\"},{\"suggestion\":\"Design a Departmental View variant\"},{\"suggestion\":\"Add a \\\"Print/Export\\\" feature to the chart header\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzA3ZjU3ODQ5MTRhNTRhZDY4MmE5ZThiZWM3NDM2YTc2EgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/ebe6d202c7ce4bbca646c9c8a4886bfa"
+                },
+                "id": "e798073fb80f414ebb4e8791c249745b",
+                "name": "projects/5760083008672865858/screens/e798073fb80f414ebb4e8791c249745b",
+                "prompt": "Title: Corporate Org Chart Interface\nContext: Standard Corporate HR SaaS Organization Chart.\nDescription of the screen: A high-fidelity, professional Organization Chart for a corporate HR platform. The interface features a classic white background with corporate blue (#1d4ed8) accents and sharp, clean borders (border-slate-200). The layout follows a hierarchical tree structure with nodes representing employees. Each node is a white card with a subtle 1px border, featuring a professional avatar, name in bold navy text, and job title in slate-500. Interactive elements include a sidebar for department filtering, a search bar at the top, and zoom/pan controls. Hovering over a node highlights it with a blue border and reveals a 'View Profile' button. The overall design emphasizes clarity, hierarchy, and professional trust using Inter typography. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidXyb9FO7lZ-c9ySVwrnPiit4-lFAL_hafBXdWUEHDA6t7lk8xpLPOhhuWLIISjdWdXm1tCMK8NEcusbRa-IYZUW8mKGbZoo9ZkhIYW8WdMTdMKdgPS5HRqFFVSP8lhQdmRrNrQ84s2hcZdqkY-HwfbCvmRM9oW00FnbDt7Im8fZbsVD4oq7gsovz2J1TAHYMXH9exKFTSzN_SjkFT1Z4m_cuhRYSMApRniwJYBY6f5h2exGXqf_ZnJg0w",
+                  "name": "projects/5760083008672865858/files/3b532fbee122403ca7e27615040de26d"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#1f59d6",
+                  "font": "INTER",
+                  "roundness": "ROUND_FOUR",
+                  "saturation": 3
+                },
+                "title": "Corporate Org Chart Interface",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#1f59d6",
+              "font": "INTER",
+              "roundness": "ROUND_FOUR",
+              "saturation": 3
+            },
+            "title": "Corporate Org Chart Interface"
+          }
+        },
+        {
+          "text": "The \"Standard Corporate\" Organization Chart has been generated:\n\n- Corporate Org Chart Interface: A professional and structured organization chart featuring clear hierarchy, sharp borders, and corporate blue accents, optimized for clarity and ease of navigation.\n\nWould you like to see a \"Departmental View\" variant of this chart or perhaps a slide-over panel for \"Employee Details\" when a node is clicked?"
+        },
+        {
+          "suggestion": "Design the Employee Details slide-over panel"
+        },
+        {
+          "suggestion": "Design a Departmental View variant"
+        },
+        {
+          "suggestion": "Add a \"Print/Export\" feature to the chart header"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "15365058236913828882"
+    }
+  }
+}

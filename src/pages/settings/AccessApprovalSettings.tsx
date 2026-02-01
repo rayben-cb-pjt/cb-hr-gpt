@@ -206,7 +206,7 @@ export const AccessApprovalSettings: React.FC = () => {
         <div className="space-y-4">
             <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">승인 요청 관리</h3>
-                <p className="text-sm text-slate-500 mt-1">팀 승인 대기 사용자를 처리합니다.</p>
+                <p className="text-sm text-slate-500 mt-1">팀 승인 대기 구성원을 처리합니다.</p>
             </div>
 
             {error && (

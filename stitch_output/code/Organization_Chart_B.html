@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Creative Org Chart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#9213ec",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#1a1022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .mesh-gradient {
+            background-color: #f7f6f8;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(146, 19, 236, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 19, 150, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(19, 150, 236, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(146, 19, 236, 0.1) 0px, transparent 50%);
+        }
+        .dark .mesh-gradient {
+            background-color: #1a1022;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(146, 19, 236, 0.2) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 19, 150, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(19, 150, 236, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(146, 19, 236, 0.1) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-card {
+            background: rgba(26, 16, 34, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 2rem;
+            padding: 1px;
+            background: linear-gradient(135deg, #9213ec, #ec1396);
+        }
+        .node-connector {
+            stroke: #9213ec;
+            stroke-opacity: 0.3;
+            filter: drop-shadow(0 0 4px rgba(146, 19, 236, 0.4));
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-hidden">
+<div class="flex h-screen w-full mesh-gradient">
+<!-- Sidebar Navigation -->
+<aside class="w-64 h-full flex flex-col glass-card border-r border-white/20 dark:border-white/10 z-30">
+<div class="p-6 flex flex-col h-full justify-between">
+<div class="space-y-8">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">bubble_chart</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-none">Creative HR</h1>
+<p class="text-xs text-primary font-medium">Enterprise Suite</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/40 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-slate-500">grid_view</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/40 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-slate-500">group</span>
+<span class="text-sm font-medium">Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-lg shadow-primary/25" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-sm font-medium">Org Chart</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/40 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-slate-500">monitoring</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/40 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-slate-500">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-2xl bg-primary/10 dark:bg-primary/20 border border-primary/20">
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Plan Details</p>
+<p class="text-sm font-medium mb-3">Enterprise Pro</p>
+<div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+<p class="text-[10px] mt-2 text-slate-500 italic">750/1000 seats used</p>
+</div>
+<button class="w-full py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_add</span>
+<span>Invite Member</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 relative overflow-hidden flex flex-col">
+<!-- Top Bar -->
+<header class="h-20 flex items-center justify-between px-8 z-20">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="w-full h-12 pl-12 pr-4 glass-card rounded-2xl border-none focus:ring-2 focus:ring-primary/40 text-sm transition-all outline-none" placeholder="Search by name, role, or department..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-11 glass-card rounded-xl flex items-center justify-center hover:bg-white/60 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 glass-card pl-2 pr-4 py-1.5 rounded-2xl">
+<div class="size-8 rounded-full bg-cover bg-center border border-white/50" data-alt="Admin user profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRj1vIfVf0UPT8yjP0DGggb2jGZcmAqEAGbrOrMc-MEGG9XaRE2k4eiunIvrY1jfyHLBqImqUt1QDY-w8XesPwsPrd4FbDyWXooBjnZSrEAzd2C8-MNCm-8E8mUeKCjVqj9a-TZM2ptpt-MJfSKa-4irPbwlM1ntW_tJ5zSeSFb7qBxJ0xY7pfIeCPG-D4Isqgy8eIC5gRxY0X3NSvNYFxUKaXMM7sR9M_whxkm1_EUplMo2XHbGmSmP6w7ML6mQ77MGVxhpYNVYY');"></div>
+<div class="hidden md:block">
+<p class="text-xs font-bold leading-none">Marcus Vance</p>
+<p class="text-[10px] text-slate-500 font-medium">HR Director</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Org Chart Canvas (Visual Representation) -->
+<div class="flex-1 relative cursor-grab active:cursor-grabbing overflow-auto p-20">
+<!-- Connectors Layer -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" style="min-width: 1500px; min-height: 1000px;">
+<!-- Root to Heads -->
+<path class="node-connector" d="M 750 200 L 750 250 C 750 250, 450 250, 450 300" fill="none" stroke-width="2"></path>
+<path class="node-connector" d="M 750 200 L 750 250 C 750 250, 1050 250, 1050 300" fill="none" stroke-width="2"></path>
+<!-- Head Design to Leads -->
+<path class="node-connector" d="M 450 420 L 450 460 C 450 460, 300 460, 300 500" fill="none" stroke-width="2"></path>
+<path class="node-connector" d="M 450 420 L 450 460 C 450 460, 600 460, 600 500" fill="none" stroke-width="2"></path>
+</svg>
+<div class="relative w-[1500px] h-[1000px] mx-auto">
+<!-- Level 0: CEO -->
+<div class="absolute left-1/2 -translate-x-1/2 top-0 group transition-transform hover:scale-105 duration-300">
+<div class="gradient-border shadow-xl shadow-primary/10">
+<div class="glass-card rounded-[1.9rem] p-6 w-72 flex flex-col items-center text-center">
+<div class="size-20 rounded-full border-4 border-white mb-4 shadow-lg bg-cover bg-center" data-alt="CEO Sarah Chen portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCBNPm67CGcmyNuuI0-yJBFLpWE2HThE7xgQNobhwO9AMw5h1QlNTCDUxBBapgCpwz3XgST_R07m6MpGnnUdWPRB7VAxJsFmIEcvbDbtv1Z1oBl443k4CAW4_R_xsaHD0qTxeA8Dk9CfLUp7f3LMuQijiN83nDQOJV5YZDpudtNpntv80IoD__MJT_3WXi0haJ8bXLTtjRyOdG_vxAp84zCEA2ee37SOjdCTDLSdjvDUo_f9goknhferguAVhjKSOD71DbXSTzb8I');"></div>
+<div class="mb-4">
+<h2 class="text-xl font-bold tracking-tight">Sarah Chen</h2>
+<p class="text-primary font-semibold text-sm">Chief Executive Officer</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/10 rounded-full text-[10px] font-bold text-primary uppercase">Executive</span>
+<span class="px-3 py-1 bg-green-500/10 rounded-full text-[10px] font-bold text-green-600 uppercase">Online</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Level 1: Heads -->
+<!-- Head of Product -->
+<div class="absolute top-[300px] left-[300px] group transition-transform hover:scale-105 duration-300">
+<div class="gradient-border shadow-xl shadow-pink-500/10" style="background: linear-gradient(135deg, #ec1396, #f43f5e);">
+<div class="glass-card rounded-[1.9rem] p-5 w-64 flex flex-col items-center text-center">
+<div class="size-16 rounded-full border-2 border-white mb-3 shadow-md bg-cover bg-center" data-alt="Head of Design Alex Rivera" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCs8eNFdR-19KNKNklBJaek8I4l1TgXDqqz_s9s02EdSnaMtNs6K8K1QWkCRE8OVFStYIK4brswSESzZ08peM_FFUgGx_I4h3vq336AqWpSqjT_mVeK1Y_IiV4ttarEqDK9PdMP8jJBS36cGmaVoLLclxpG4t6uFQhqBnvRpYS43ExfvQKThE_HEzEwmc9vLuiHQmof0pzIUQs2GfIqLwkc6-oM8snFM9elXXYxZ_8uOpJNk8erJxOJ-ruxtITzI5JTUZpcohlY5g');"></div>
+<div class="mb-3">
+<h3 class="text-lg font-bold">Alex Rivera</h3>
+<p class="text-pink-500 font-semibold text-xs">Creative Director</p>
+</div>
+<button class="w-full py-2 bg-white/50 hover:bg-white/80 dark:bg-white/5 dark:hover:bg-white/10 rounded-xl text-[10px] font-bold transition-all">VIEW TEAM</button>
+</div>
+</div>
+</div>
+<!-- Head of Engineering -->
+<div class="absolute top-[300px] right-[300px] group transition-transform hover:scale-105 duration-300">
+<div class="gradient-border shadow-xl shadow-blue-500/10" style="background: linear-gradient(135deg, #3b82f6, #0ea5e9);">
+<div class="glass-card rounded-[1.9rem] p-5 w-64 flex flex-col items-center text-center">
+<div class="size-16 rounded-full border-2 border-white mb-3 shadow-md bg-cover bg-center" data-alt="CTO David Kim" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1jsjo9dbit0tpmSTRxLZgLeNPBZRh9Abd7jxfwa1L0rjve2KZ3bWCzXENrKoa232Sb2y7tKcSurtqFOiGjTaK5-V20OkCXn5t8YxjKqwBY7OlXIwXdZSc2RtRvgBwS02KpQ2IXo39UFsVP-SQSiGkwn1qCzXg4Lb_enAtFynIWkPbJjJFCL9jfGKis1hzxsXMnZDue3P8CoQK_OqVrDPdY5umKOCDW-d-Z4yfYgEonJgF5Lquqe5t4t07toH8AL80gPTbnL6QJ7w');"></div>
+<div class="mb-3">
+<h3 class="text-lg font-bold">David Kim</h3>
+<p class="text-blue-500 font-semibold text-xs">Chief Technology Officer</p>
+</div>
+<button class="w-full py-2 bg-white/50 hover:bg-white/80 dark:bg-white/5 dark:hover:bg-white/10 rounded-xl text-[10px] font-bold transition-all">VIEW TEAM</button>
+</div>
+</div>
+</div>
+<!-- Level 2: Leads -->
+<div class="absolute top-[500px] left-[170px] group transition-transform hover:scale-105 duration-300">
+<div class="glass-card rounded-3xl p-4 w-56 border border-white/40 shadow-lg flex items-center gap-3">
+<div class="size-12 rounded-2xl bg-cover bg-center shrink-0" data-alt="UI Designer Jordan Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAl8ZdKGjO1CJUOH5dVAVelNcocvs6LykOAOQulOaP32lqO0tmj11y6N_lQ_tdCIodQE-DQv_aO0R8F8BDFobxmpSqS1mhTIB8oj0mj-PfCHIAD90lixDUZqG5FiRTJXbh6PxwYq2m0Q3D-yBHLW715RivmZ66Egl7yEaI1ySTsCozfLRxBWfBBwB2lvPz3HiYOPPoEBzI9OlWDcxvHIkXiYXlMW6A8xzSz0QBP-o3XU2fqdmtmOnpQ_cL80-iB-F3jBc5Z6s0U0bQ');"></div>
+<div class="overflow-hidden">
+<h4 class="text-sm font-bold truncate leading-tight">Jordan Smith</h4>
+<p class="text-[10px] text-pink-500 font-medium">Lead UI Designer</p>
+</div>
+</div>
+</div>
+<div class="absolute top-[500px] left-[470px] group transition-transform hover:scale-105 duration-300">
+<div class="glass-card rounded-3xl p-4 w-56 border border-white/40 shadow-lg flex items-center gap-3">
+<div class="size-12 rounded-2xl bg-cover bg-center shrink-0" data-alt="UX Researcher Elena Gomez" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZO0L-SaqGm0hCmBhXscOy16ajO5gPQWSZu8UY9gNhpxlQWC8DK-OjJcik9j1SS_bo3-TALbn-z4QWeVUlr0wyhoqcAIEGh0hPsXB16BD27g5ECso9-HI9qVvwF7kPPlQ_vA2AZNZ6DWFMLoUgxy_PN2H6bEoIOpM6a22LlCickAAoTZKOZ0i1cEb3BBj3_ZITeUSk3VzMae_ppsHR2k6Xx4LtBJyOLBkP0DpCfx_sCLcx3jWpj_pczU64P4Ir2ww8hbqmUgpoG5c');"></div>
+<div class="overflow-hidden">
+<h4 class="text-sm font-bold truncate leading-tight">Elena Gomez</h4>
+<p class="text-[10px] text-pink-500 font-medium">Senior UX Researcher</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- UI Overlay Controls -->
+<div class="absolute bottom-8 right-8 flex flex-col gap-2 z-30">
+<div class="flex flex-col glass-card p-1 rounded-2xl shadow-xl overflow-hidden">
+<button class="size-12 flex items-center justify-center hover:bg-white/40 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="h-px w-8 mx-auto bg-slate-200 dark:bg-slate-700"></div>
+<button class="size-12 flex items-center justify-center hover:bg-white/40 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="size-12 glass-card rounded-2xl shadow-xl flex items-center justify-center hover:bg-white/40 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">center_focus_strong</span>
+</button>
+</div>
+<div class="absolute bottom-8 left-8 z-30 flex gap-3">
+<div class="glass-card px-4 py-2 rounded-xl flex items-center gap-2 text-[11px] font-bold">
+<div class="size-2 bg-green-500 rounded-full animate-pulse"></div>
+<span>SYNCED REAL-TIME</span>
+</div>
+<div class="glass-card px-4 py-2 rounded-xl flex items-center gap-2 text-[11px] font-bold">
+<span class="text-slate-400">LAST EDIT:</span>
+<span>2 MINS AGO</span>
+</div>
+</div>
+</main>
+</div>
+</body></html>

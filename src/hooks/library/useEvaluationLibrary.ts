@@ -20,6 +20,7 @@ export const useEvaluationLibrary = () => {
     const [previewTemplate, setPreviewTemplate] = useState<EvaluationTemplate | null>(null);
     const [campaignWizardTemplateId, setCampaignWizardTemplateId] = useState<string | number | null>(null);
     const [showStartModal, setShowStartModal] = useState(false);
+    const [showConversationalModal, setShowConversationalModal] = useState(false);
     const [listViewMode, setListViewMode] = useState<ViewMode>('grid');
 
     // 3. Filters & Import/Export Hooks
@@ -29,9 +30,23 @@ export const useEvaluationLibrary = () => {
 
     // 4. Derived Actions
     const handleCreateNew = useCallback(() => {
-        setShowStartModal(true);
+        // setShowStartModal(true); // Deprecated: Old wizard
+        setShowConversationalModal(true);
         manager.setEditingTemplate(null);
     }, [manager]);
+
+    const handleConversationalSave = useCallback(
+        async (newTemplate: Omit<EvaluationTemplate, 'id' | 'lastUpdated' | 'author'>) => {
+            try {
+                await manager.addTemplate(newTemplate);
+                setShowConversationalModal(false);
+            } catch (error) {
+                console.error('Failed to save template:', error);
+                // Optionally add error handling UI here
+            }
+        },
+        [manager]
+    );
 
     const handleSelectBlank = useCallback(() => {
         setShowStartModal(false);
@@ -182,6 +197,9 @@ export const useEvaluationLibrary = () => {
         setCampaignWizardTemplateId,
         showStartModal,
         setShowStartModal,
+        showConversationalModal,
+        setShowConversationalModal,
+        handleConversationalSave,
         listViewMode,
         setListViewMode,
         handleCreateNew,

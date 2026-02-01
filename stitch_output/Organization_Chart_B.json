@@ -1,0 +1,75 @@
+{
+  "id": 1005,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"820964384071673392\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/1d7110e3749a42619d481b7bfa43965a\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidWZFN-Ie8tZKvSwFSW9NoK1awEv34UcOBv5zUmJV6Nc3n6vmKEKkY567NyPCwV6mqxK3fWzoWBfGJRuVy235v55kMcsTmavHBwbOorkRgcV4pN-OM_2fpKvJXBg6gV0h683LHGkvYeV4-zpW7jy4sAR6-ZfNRHEvDGzJD2umnFZkrxy5wyfPoNc3oIB8mxQknPpazoLNY7xNnVC6z2fZrdAOxNauYrwLGwoLcn1gRpZ0VAvP2wjiJNR\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/2a107b6a225a4ab7b63438d814f3568b\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2IzNDc4NmM2NjRiNzQ2ZTdhODg1ZGYyMmY3NWI3ODFlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"f5cde38ff5434c0489c003761e14cb9b\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Modern Creative Org Chart\",\"prompt\":\"Title: Modern Creative Org Chart\\nContext: Modern Creative HR SaaS Organization Chart.\\nDescription of the screen: A creative, high-end SaaS organization chart. The background features a soft mesh gradient in pastel tones. The org chart nodes are glassmorphism cards (bg-white/40 backdrop-blur-md) with deeply rounded corners (rounded-3xl) and vibrant gradient borders. Each card displays a high-quality avatar, name in bold Inter typography, and a job title with a vibrant secondary color (e.g., violet-500 or pink-500). Connecting lines between nodes are soft, glowing paths with a slight gradient. The interface includes an interactive sidebar with colorful icons and a glass-styled search bar. Hover states include a gentle scale-up effect and a more pronounced glow. The layout is fully responsive with fluid pan and zoom capabilities. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/f5cde38ff5434c0489c003761e14cb9b\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_TWELVE\",\"customColor\":\"#9213ec\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_TWELVE\",\"customColor\":\"#9213ec\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Modern Creative Org Chart\"}},{\"text\":\"The \\\"Modern Creative\\\" Organization Chart has been generated:\\n\\n- Modern Creative Org Chart: A visually striking and interactive organization chart utilizing glassmorphism nodes, soft mesh gradients, and vibrant accent colors for a high-end, contemporary SaaS feel.\\n\\nWould you like to design a \\\"Profile Card\\\" that pops up when a node is selected, or should we create a \\\"Team Collaboration\\\" view in this same creative style?\"},{\"suggestion\":\"Design a creative Employee Profile pop-up\"},{\"suggestion\":\"Design a \\\"Team Collaboration\\\" view\"},{\"suggestion\":\"Add an interactive \\\"Zoom & Pan\\\" controller widget\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2IzNDc4NmM2NjRiNzQ2ZTdhODg1ZGYyMmY3NWI3ODFlEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/2a107b6a225a4ab7b63438d814f3568b"
+                },
+                "id": "f5cde38ff5434c0489c003761e14cb9b",
+                "name": "projects/5760083008672865858/screens/f5cde38ff5434c0489c003761e14cb9b",
+                "prompt": "Title: Modern Creative Org Chart\nContext: Modern Creative HR SaaS Organization Chart.\nDescription of the screen: A creative, high-end SaaS organization chart. The background features a soft mesh gradient in pastel tones. The org chart nodes are glassmorphism cards (bg-white/40 backdrop-blur-md) with deeply rounded corners (rounded-3xl) and vibrant gradient borders. Each card displays a high-quality avatar, name in bold Inter typography, and a job title with a vibrant secondary color (e.g., violet-500 or pink-500). Connecting lines between nodes are soft, glowing paths with a slight gradient. The interface includes an interactive sidebar with colorful icons and a glass-styled search bar. Hover states include a gentle scale-up effect and a more pronounced glow. The layout is fully responsive with fluid pan and zoom capabilities. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidWZFN-Ie8tZKvSwFSW9NoK1awEv34UcOBv5zUmJV6Nc3n6vmKEKkY567NyPCwV6mqxK3fWzoWBfGJRuVy235v55kMcsTmavHBwbOorkRgcV4pN-OM_2fpKvJXBg6gV0h683LHGkvYeV4-zpW7jy4sAR6-ZfNRHEvDGzJD2umnFZkrxy5wyfPoNc3oIB8mxQknPpazoLNY7xNnVC6z2fZrdAOxNauYrwLGwoLcn1gRpZ0VAvP2wjiJNR",
+                  "name": "projects/5760083008672865858/files/1d7110e3749a42619d481b7bfa43965a"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#9213ec",
+                  "font": "INTER",
+                  "roundness": "ROUND_TWELVE",
+                  "saturation": 3
+                },
+                "title": "Modern Creative Org Chart",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#9213ec",
+              "font": "INTER",
+              "roundness": "ROUND_TWELVE",
+              "saturation": 3
+            },
+            "title": "Modern Creative Org Chart"
+          }
+        },
+        {
+          "text": "The \"Modern Creative\" Organization Chart has been generated:\n\n- Modern Creative Org Chart: A visually striking and interactive organization chart utilizing glassmorphism nodes, soft mesh gradients, and vibrant accent colors for a high-end, contemporary SaaS feel.\n\nWould you like to design a \"Profile Card\" that pops up when a node is selected, or should we create a \"Team Collaboration\" view in this same creative style?"
+        },
+        {
+          "suggestion": "Design a creative Employee Profile pop-up"
+        },
+        {
+          "suggestion": "Design a \"Team Collaboration\" view"
+        },
+        {
+          "suggestion": "Add an interactive \"Zoom & Pan\" controller widget"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "820964384071673392"
+    }
+  }
+}

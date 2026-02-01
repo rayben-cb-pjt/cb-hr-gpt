@@ -36,24 +36,32 @@ const NavItem: React.FC<NavItemProps> = memo(({ icon: IconComponent, label, acti
         href="#"
         onClick={onClick}
         className={`
-            flex items-center min-h-[50px] px-4 py-3 text-[15px] font-medium rounded-2xl
-            transition-all duration-200 group
+            flex items-center px-4 py-3 text-[14px] font-medium rounded-2xl
+            transition-all duration-200 group relative overflow-hidden
             ${
                 active
-                    ? 'bg-secondary text-primary' // Toss style: Light grey bg + Vivid Blue Text
-                    : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground transition-colors'
+                    ? 'bg-primary text-white shadow-lg shadow-primary/25'
+                    : 'text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-slate-200'
             }
         `
             .trim()
             .replace(/\s+/g, ' ')}
         aria-current={active ? 'page' : undefined}
     >
-        <IconComponent
-            weight={active ? 'fill' : 'regular'}
-            className={`w-6 h-6 mr-3 transition-transform duration-200 ${!active ? 'group-hover:scale-110' : ''}`}
-        />
+        {active && <div className="absolute inset-0 bg-white/10"></div>}
+
+        <div
+            className={`
+             p-1.5 rounded-lg mr-3 transition-transform duration-200
+             ${active ? 'bg-white/20' : 'bg-transparent group-hover:scale-110'}
+        `}
+        >
+            <IconComponent
+                weight={active ? 'fill' : 'regular'}
+                className={`w-5 h-5 ${active ? 'text-white' : 'text-slate-500 dark:text-slate-400 group-hover:text-primary'}`}
+            />
+        </div>
         <span>{label}</span>
-        {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-white/80" />}
     </a>
 ));
 
@@ -87,25 +95,30 @@ export const Sidebar: React.FC<SidebarProps> = memo(({ isOpen, activePage, onNav
     return (
         <aside
             className={`
-                bg-card/80 backdrop-blur-sm border-r border-border
-                text-card-foreground flex flex-col
-                transition-all duration-300 ease-in-out
-                ${isOpen ? 'w-64' : 'w-0 overflow-hidden'}
+                glass-panel flex flex-col
+                transition-all duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)]
+                ${isOpen ? 'w-72 m-4 rounded-3xl translate-x-0 opacity-100' : 'w-0 -ml-4 opacity-0 overflow-hidden'}
             `
                 .trim()
                 .replace(/\s+/g, ' ')}
         >
-            {/* Logo */}
-            <div className="flex items-center justify-center h-20 border-b border-border">
-                <h1 className="text-xl font-extrabold text-primary whitespace-nowrap">Performance Portal</h1>
+            <div className="p-8 pb-4 flex items-center gap-3">
+                <div className="size-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/30 shrink-0">
+                    <SquaresFour weight="fill" className="w-6 h-6" />
+                </div>
+                <div className={`transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`}>
+                    <h1 className="text-lg font-black tracking-tight leading-none text-slate-900 dark:text-white">
+                        Performance
+                    </h1>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">Portal Pro</p>
+                </div>
             </div>
 
-            {/* Navigation */}
-            <nav className="flex-1 px-3 py-6 space-y-1" aria-label="메인 네비게이션">
+            <nav className="flex-1 px-4 py-4 space-y-2 overflow-y-auto custom-scrollbar" aria-label="메인 네비게이션">
                 {navItems.map((item) => (
                     <NavItem
                         key={item.key}
-                        icon={item.key === 'dashboard' ? SquaresFour : item.icon} // Ensure robust icon rendering
+                        icon={item.key === 'dashboard' ? SquaresFour : item.icon}
                         label={item.label}
                         active={activePage === item.key}
                         onClick={handleNavItemClick(item.key)}
@@ -113,38 +126,39 @@ export const Sidebar: React.FC<SidebarProps> = memo(({ isOpen, activePage, onNav
                 ))}
             </nav>
 
-            {/* User Profile */}
-            <div className="px-4 py-5 border-t border-border">
-                <div className="flex items-center justify-between p-2 rounded-xl hover:bg-accent/30 transition-colors group">
-                    <div className="flex items-center min-w-0">
-                        <img
-                            className="h-10 w-10 rounded-full object-cover ring-2 ring-primary/20"
-                            src={profileAvatar}
-                            alt="User avatar"
-                        />
-                        <div className="ml-3 whitespace-nowrap overflow-hidden">
-                            <p className="text-sm font-semibold text-foreground truncate">
-                                {authCurrentUser?.displayName || 'User'}
-                            </p>
-                            <p className="text-xs text-muted-foreground truncate">
-                                {role === 'SUPER_ADMIN'
-                                    ? '슈퍼 관리자'
-                                    : role === 'HQ_LEADER'
-                                      ? '클라우드사업본부장'
-                                      : role === 'TEAM_LEADER'
-                                        ? 'Sales팀장'
-                                        : '구성원'}
-                            </p>
+            <div className="p-4 mt-auto">
+                <div className="glass-panel p-1 rounded-2xl">
+                    <div className="flex items-center justify-between p-2 rounded-xl hover:bg-white/40 dark:hover:bg-white/5 transition-colors group">
+                        <div className="flex items-center min-w-0 gap-3">
+                            <img
+                                className="h-9 w-9 rounded-full object-cover ring-2 ring-white dark:ring-slate-700 shadow-sm"
+                                src={profileAvatar}
+                                alt="User avatar"
+                            />
+                            <div className="min-w-0">
+                                <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+                                    {authCurrentUser?.displayName || 'User'}
+                                </p>
+                                <p className="text-[10px] text-slate-500 font-medium truncate">
+                                    {role === 'SUPER_ADMIN'
+                                        ? 'Administrator'
+                                        : role === 'HQ_LEADER'
+                                          ? 'HQ Leader'
+                                          : role === 'TEAM_LEADER'
+                                            ? 'Team Leader'
+                                            : 'Member'}
+                                </p>
+                            </div>
                         </div>
-                    </div>
 
-                    <button
-                        onClick={() => logout()}
-                        className="p-2 rounded-lg text-muted-foreground hover:bg-red-50 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
-                        title="Sign out"
-                    >
-                        <SignOut size={20} weight="bold" />
-                    </button>
+                        <button
+                            onClick={() => logout()}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all opacity-0 group-hover:opacity-100"
+                            title="Sign out"
+                        >
+                            <SignOut size={18} weight="bold" />
+                        </button>
+                    </div>
                 </div>
             </div>
         </aside>

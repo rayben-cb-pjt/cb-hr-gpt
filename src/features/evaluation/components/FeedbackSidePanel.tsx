@@ -8,7 +8,7 @@ interface FeedbackSidePanelProps {
 }
 
 export const FeedbackSidePanel = memo<FeedbackSidePanelProps>(({ wordCloudData, feedbackList }) => (
-    <div className="space-y-8">
+    <div className="space-y-4">
         <div className="bg-white p-6 rounded-xl shadow-sm">
             <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center">
                 <Eye className="w-5 h-5 mr-2 text-primary" weight="regular" />

@@ -1,0 +1,75 @@
+{
+  "id": 1012,
+  "jsonrpc": "2.0",
+  "result": {
+    "content": [
+      {
+        "text": "{\"projectId\":\"5760083008672865858\",\"sessionId\":\"5392939665409037494\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/5760083008672865858/files/26ea7cfe36ba4d4aa32fec1b9fba4207\",\"downloadUrl\":\"https://lh3.googleusercontent.com/aida/AOfcidVHXWiF1L3JcdCSGmXR-xLfhvMSMOYxw6clSDYo4BoUCCkLfD-uWpZG3fde0gbCBfbZoxrCdpZHknrZYxrk9OQYPpurW-zAnzj2dhrkKeGPEJ3rBIzlVB5ygMe8JCkFnYbXgICp04PNWYY8yMruBQFlKU8tOLZ9B09gmCX-T6aSWjun9bnWVcG1d_17y8ZIgYbfsNKjSq6Q4oSev1nDV0nzaRJTM-VruByiMtcWkI4_g3EnCzFbhT8r\"},\"htmlCode\":{\"name\":\"projects/5760083008672865858/files/ced42f0470cd465db3b8aa55c13bb08b\",\"downloadUrl\":\"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2E4MWRkMjJmYWQ5YjRmYjI5ZDBmY2VjNjcyYmE5MDJjEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242\"},\"id\":\"2f920f02d240433babd396b22c170c67\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2048\",\"title\":\"Corporate KPI Library Interface\",\"prompt\":\"Title: Corporate KPI Library Interface\\nContext: Standard Corporate HR SaaS KPI Library.\\nDescription of the screen: A high-fidelity, professional KPI Library interface. The design uses a clean white background with corporate blue (#1d4ed8) accents and sharp slate-200 borders. The layout features a left sidebar for category filtering (Performance, Efficiency, Culture, Financial). The main content area contains a searchable table of KPIs. Each row displays the KPI name, description, unit of measurement, target value, and a small sparkline trend. A top header includes a 'New KPI' primary button (solid blue, rounded-md) and a search bar. The typography is Inter, emphasizing clarity and professionalism. Hovering over table rows reveals a 'Details' ghost button. variant 1 of 1.\\nPlatform: web\\nForm factor: desktop\",\"name\":\"projects/5760083008672865858/screens/2f920f02d240433babd396b22c170c67\",\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f1dd7\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"}}],\"theme\":{\"colorMode\":\"LIGHT\",\"font\":\"INTER\",\"roundness\":\"ROUND_EIGHT\",\"customColor\":\"#4f1dd7\",\"saturation\":3},\"deviceType\":\"DESKTOP\",\"title\":\"Corporate KPI Library Interface\"}},{\"text\":\"The \\\"Standard Corporate\\\" KPI Library has been generated:\\n\\n- Corporate KPI Library Interface: A professional and highly structured library for managing performance metrics, featuring categorized filtering, detailed data tables, and trend sparklines for clear organizational oversight.\\n\\nWould you like to see a \\\"KPI Detail\\\" page with in-depth analytics for a single metric, or should we design the \\\"Add New KPI\\\" form in this corporate style?\"},{\"suggestion\":\"Design the KPI Detail analytics page\"},{\"suggestion\":\"Design the Add New KPI form\"},{\"suggestion\":\"Create a \\\"KPI Comparison\\\" view for multiple metrics\"}]}",
+        "type": "text"
+      }
+    ],
+    "structuredContent": {
+      "outputComponents": [
+        {
+          "design": {
+            "deviceType": "DESKTOP",
+            "screens": [
+              {
+                "deviceType": "DESKTOP",
+                "generatedBy": "figaro_agent",
+                "height": "2048",
+                "htmlCode": {
+                  "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2E4MWRkMjJmYWQ5YjRmYjI5ZDBmY2VjNjcyYmE5MDJjEgsSBxCkh-WfjwMYAZIBIwoKcHJvamVjdF9pZBIVQhM1NzYwMDgzMDA4NjcyODY1ODU4&filename=&opi=96797242",
+                  "name": "projects/5760083008672865858/files/ced42f0470cd465db3b8aa55c13bb08b"
+                },
+                "id": "2f920f02d240433babd396b22c170c67",
+                "name": "projects/5760083008672865858/screens/2f920f02d240433babd396b22c170c67",
+                "prompt": "Title: Corporate KPI Library Interface\nContext: Standard Corporate HR SaaS KPI Library.\nDescription of the screen: A high-fidelity, professional KPI Library interface. The design uses a clean white background with corporate blue (#1d4ed8) accents and sharp slate-200 borders. The layout features a left sidebar for category filtering (Performance, Efficiency, Culture, Financial). The main content area contains a searchable table of KPIs. Each row displays the KPI name, description, unit of measurement, target value, and a small sparkline trend. A top header includes a 'New KPI' primary button (solid blue, rounded-md) and a search bar. The typography is Inter, emphasizing clarity and professionalism. Hovering over table rows reveals a 'Details' ghost button. variant 1 of 1.\nPlatform: web\nForm factor: desktop",
+                "screenMetadata": {
+                  "agentType": "PRO_AGENT",
+                  "status": "COMPLETE"
+                },
+                "screenType": "DESIGN",
+                "screenshot": {
+                  "downloadUrl": "https://lh3.googleusercontent.com/aida/AOfcidVHXWiF1L3JcdCSGmXR-xLfhvMSMOYxw6clSDYo4BoUCCkLfD-uWpZG3fde0gbCBfbZoxrCdpZHknrZYxrk9OQYPpurW-zAnzj2dhrkKeGPEJ3rBIzlVB5ygMe8JCkFnYbXgICp04PNWYY8yMruBQFlKU8tOLZ9B09gmCX-T6aSWjun9bnWVcG1d_17y8ZIgYbfsNKjSq6Q4oSev1nDV0nzaRJTM-VruByiMtcWkI4_g3EnCzFbhT8r",
+                  "name": "projects/5760083008672865858/files/26ea7cfe36ba4d4aa32fec1b9fba4207"
+                },
+                "theme": {
+                  "colorMode": "LIGHT",
+                  "customColor": "#4f1dd7",
+                  "font": "INTER",
+                  "roundness": "ROUND_EIGHT",
+                  "saturation": 3
+                },
+                "title": "Corporate KPI Library Interface",
+                "width": "2560"
+              }
+            ],
+            "theme": {
+              "colorMode": "LIGHT",
+              "customColor": "#4f1dd7",
+              "font": "INTER",
+              "roundness": "ROUND_EIGHT",
+              "saturation": 3
+            },
+            "title": "Corporate KPI Library Interface"
+          }
+        },
+        {
+          "text": "The \"Standard Corporate\" KPI Library has been generated:\n\n- Corporate KPI Library Interface: A professional and highly structured library for managing performance metrics, featuring categorized filtering, detailed data tables, and trend sparklines for clear organizational oversight.\n\nWould you like to see a \"KPI Detail\" page with in-depth analytics for a single metric, or should we design the \"Add New KPI\" form in this corporate style?"
+        },
+        {
+          "suggestion": "Design the KPI Detail analytics page"
+        },
+        {
+          "suggestion": "Design the Add New KPI form"
+        },
+        {
+          "suggestion": "Create a \"KPI Comparison\" view for multiple metrics"
+        }
+      ],
+      "projectId": "5760083008672865858",
+      "sessionId": "5392939665409037494"
+    }
+  }
+}

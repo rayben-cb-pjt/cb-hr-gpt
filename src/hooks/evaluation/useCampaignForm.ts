@@ -23,6 +23,10 @@ export interface CampaignFormData {
     endDate: string;
     templateId: string | number | null;
     subjects: string[];
+    isRecurring: boolean;
+    recurringType: 'monthly' | 'quarterly' | 'yearly';
+    recurringStartDay: number;
+    recurringDurationDays: number;
 }
 
 export interface UseCampaignFormOptions {
@@ -50,6 +54,10 @@ const initialFormData: CampaignFormData = {
     endDate: '',
     templateId: null,
     subjects: [],
+    isRecurring: false,
+    recurringType: 'monthly',
+    recurringStartDay: 1,
+    recurringDurationDays: 14,
 };
 
 const parseDateString = (value: string) => {
@@ -110,10 +118,7 @@ export const useCampaignForm = ({ onClose }: UseCampaignFormOptions = {}) => {
     const memberSelection = useMemberSelection();
 
     const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
-    const periodOptions = useMemo(
-        () => ['월별', '분기별', '반기별', '상반기', '하반기', '연말', '연간', '수시'],
-        []
-    );
+    const periodOptions = useMemo(() => ['월별', '분기별', '반기별', '상반기', '하반기', '연말', '연간', '수시'], []);
     const evaluationTypeOptions = useMemo(() => ['성과', '역량', '리더십', '직무', '프로젝트', '기타'], []);
     const raterProfileOptions = useMemo(
         () => [
