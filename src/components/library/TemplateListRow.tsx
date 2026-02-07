@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { EvaluationTemplate } from '../../constants';
 import { TemplateListRowActions } from './TemplateListRowActions';
 import { TemplateListRowContent } from './TemplateListRowContent';
@@ -18,6 +18,7 @@ interface TemplateListRowProps {
     isSelectionMode?: boolean;
     isSelected: boolean;
     onToggleSelect?: ((id: string | number) => void) | undefined;
+    isHighlighted?: boolean;
 }
 
 function useTemplateListRowLogic(
@@ -95,6 +96,7 @@ export const TemplateListRow = memo(
         isSelected,
         onToggleSelect,
         onDelete,
+        isHighlighted = false,
     }: TemplateListRowProps) => {
         const { isArchived, itemCount, handleClick, handleKeyDown } = useTemplateListRowLogic(
             template,
@@ -105,12 +107,25 @@ export const TemplateListRow = memo(
 
         const rowClassName = useMemo(
             () =>
-                `flex flex-col md:flex-row md:items-center px-4 py-3 hover:bg-slate-50 cursor-pointer transition-colors group ${isArchived ? 'opacity-60' : ''} ${isSelected ? 'bg-primary/5' : ''}`,
-            [isArchived, isSelected]
+                `flex flex-col md:flex-row md:items-center px-4 py-3 hover:bg-slate-50 cursor-pointer transition-colors group ${isArchived ? 'opacity-60' : ''} ${isSelected ? 'bg-primary/5' : ''} ${isHighlighted ? 'bg-yellow-50 ring-1 ring-yellow-300' : ''}`,
+            [isArchived, isSelected, isHighlighted]
         );
+        const rowRef = useRef<HTMLDivElement | null>(null);
+
+        useEffect(() => {
+            if (!isHighlighted || !rowRef.current) return;
+            rowRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, [isHighlighted]);
 
         return (
-            <div onClick={handleClick} className={rowClassName} role="button" tabIndex={0} onKeyDown={handleKeyDown}>
+            <div
+                ref={rowRef}
+                onClick={handleClick}
+                className={rowClassName}
+                role="button"
+                tabIndex={0}
+                onKeyDown={handleKeyDown}
+            >
                 {isSelectionMode && (
                     <TemplateListRowCheckbox
                         isArchived={isArchived}
@@ -150,6 +165,20 @@ export const TemplateListRow = memo(
                         onDelete={onDelete}
                     />
                 </div>
+                {isHighlighted && !isArchived && (
+                    <div className="mt-2 md:mt-0 md:ml-3">
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onLaunch(template.id);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold text-white hover:bg-primary/90"
+                        >
+                            바로 평가 시작
+                        </button>
+                    </div>
+                )}
             </div>
         );
     }

@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
+import { Button } from '@/components/common';
 import { AdminEvaluationView } from '@/components/evaluation/AdminEvaluationView';
 import { EvaluationPageHeader } from '@/components/evaluation/EvaluationPageHeader';
 import { NoResultView } from '@/components/evaluation/NoResultView';
 import { UserEvaluationView } from '@/components/evaluation/UserEvaluationView';
-import { Button } from '@/components/common';
 import { ConfirmationModal } from '@/components/feedback/ConfirmationModal';
 import { StatusCard } from '@/components/feedback/Status';
 import AnnualEvaluationSettingsModal from '@/features/evaluation/AnnualEvaluationSettingsModal';
@@ -13,6 +13,7 @@ import EvaluationExecution from '@/features/evaluation/EvaluationExecution';
 import EvaluationResult from '@/features/evaluation/EvaluationResult';
 import { useEvaluationLogic } from '@/hooks/evaluation/useEvaluationLogic';
 import { memo } from 'react';
+import { toast } from 'sonner';
 
 interface ResultContentProps {
     resultLoading: boolean;
@@ -76,6 +77,7 @@ const EvaluationManagement = memo(() => {
         confirmCancelExecution,
         evaluationData,
         executionViewData,
+        highlightedId,
     } = useEvaluationLogic();
 
     const {
@@ -102,15 +104,55 @@ const EvaluationManagement = memo(() => {
         setPeriodEndFilter,
         resetFilters,
         tabs,
-    } = evaluationData; const teamOptions = teams.map((team) => team.name);
+    } = evaluationData;
+    const teamOptions = teams.map((team) => team.name);
+    const handleStartEvaluationNow = () => {
+        const firstNewCampaignEvaluation = evaluationData.userMyEvaluations.find(
+            (evaluation) =>
+                String((evaluation as any).campaignId || '') === String(highlightedId || '') &&
+                evaluation.status !== '완료'
+        );
+        const fallbackEvaluation = evaluationData.userMyEvaluations.find((evaluation) => evaluation.status !== '완료');
+        const target = firstNewCampaignEvaluation || fallbackEvaluation;
+
+        setViewMode('user');
+
+        if (!target) {
+            toast.info('생성은 완료되었습니다. 사용자 화면에서 시작 가능한 평가가 없어요.');
+            return;
+        }
+
+        handleRunEvaluation(target.id);
+    };
     if (executionViewData?.targetEvaluation && executionViewData?.targetTemplate) {
-        return <EvaluationExecution evaluation={executionViewData.targetEvaluation} template={executionViewData.targetTemplate} onSave={handleSaveExecution} onCancel={handleCancelExecution} />;
+        return (
+            <EvaluationExecution
+                evaluation={executionViewData.targetEvaluation}
+                template={executionViewData.targetTemplate}
+                onSave={handleSaveExecution}
+                onCancel={handleCancelExecution}
+                targetOverrides={executionViewData.targetOverrides}
+            />
+        );
     }
     if (monitoringEvaluation) {
-        return <CampaignMonitoringPage evaluation={monitoringEvaluation} teams={teams} onBack={() => setMonitoringEvaluation(null)} />;
+        return (
+            <CampaignMonitoringPage
+                evaluation={monitoringEvaluation}
+                teams={teams}
+                onBack={() => setMonitoringEvaluation(null)}
+            />
+        );
     }
     if (selectedEvaluationId) {
-        return <ResultContent resultLoading={resultLoading} resultUnavailable={resultUnavailable} resultData={resultData} onBack={handleBackToList} />;
+        return (
+            <ResultContent
+                resultLoading={resultLoading}
+                resultUnavailable={resultUnavailable}
+                resultData={resultData}
+                onBack={handleBackToList}
+            />
+        );
     }
 
     return (
@@ -122,6 +164,20 @@ const EvaluationManagement = memo(() => {
                 setViewMode={setViewMode}
                 onCreateNew={() => setIsModalOpen(true)}
             />
+            {highlightedId && (
+                <div className="mb-4 rounded-xl border border-yellow-200 bg-yellow-50 px-4 py-3 flex items-center justify-between">
+                    <div className="text-sm text-yellow-900 font-medium">
+                        새 평가 캠페인이 생성되었습니다. 바로 사용자 관점 평가를 진행할 수 있습니다.
+                    </div>
+                    <button
+                        type="button"
+                        onClick={handleStartEvaluationNow}
+                        className="ml-4 inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary/90"
+                    >
+                        바로 평가 시작
+                    </button>
+                </div>
+            )}
             {isAdminMode ? (
                 <AdminEvaluationView
                     evaluations={filteredEvaluations}
@@ -146,6 +202,7 @@ const EvaluationManagement = memo(() => {
                     onOpenMonitoring={setMonitoringEvaluation}
                     weights={evaluationWeights}
                     onOpenSettings={() => setIsSettingsModalOpen(true)}
+                    highlightedId={highlightedId}
                 />
             ) : (
                 <UserEvaluationView

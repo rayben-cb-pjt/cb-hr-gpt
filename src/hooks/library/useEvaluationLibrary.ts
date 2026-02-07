@@ -22,6 +22,7 @@ export const useEvaluationLibrary = () => {
     const [showStartModal, setShowStartModal] = useState(false);
     const [showConversationalModal, setShowConversationalModal] = useState(false);
     const [listViewMode, setListViewMode] = useState<ViewMode>('grid');
+    const [highlightedTemplateId, setHighlightedTemplateId] = useState<string | number | null>(null);
 
     // 3. Filters & Import/Export Hooks
     const filters = useLibraryFilters(manager.templates);
@@ -38,14 +39,24 @@ export const useEvaluationLibrary = () => {
     const handleConversationalSave = useCallback(
         async (newTemplate: Omit<EvaluationTemplate, 'id' | 'lastUpdated' | 'author'>) => {
             try {
-                await manager.addTemplate(newTemplate);
+                const today = new Date().toISOString().slice(0, 10);
+                const newTemplateId = await manager.addTemplate({
+                    ...newTemplate,
+                    author: user?.displayName || user?.email || '시스템',
+                    lastUpdated: today,
+                    questions: newTemplate.questions ?? newTemplate.items?.length ?? 0,
+                    archived: false,
+                    version: newTemplate.version ?? 1,
+                });
+                setHighlightedTemplateId(newTemplateId);
+                setTimeout(() => setHighlightedTemplateId(null), 6000);
                 setShowConversationalModal(false);
             } catch (error) {
                 console.error('Failed to save template:', error);
                 // Optionally add error handling UI here
             }
         },
-        [manager]
+        [manager, user]
     );
 
     const handleSelectBlank = useCallback(() => {
@@ -174,6 +185,7 @@ export const useEvaluationLibrary = () => {
                     createdBy: user.uid,
                     weights: { firstHalf: 0, secondHalf: 0, peer: 0 },
                     ...recurringFields,
+                    targetOverrides: draft.targetOverrides,
                 };
 
             // 4. Submit
@@ -202,6 +214,7 @@ export const useEvaluationLibrary = () => {
         handleConversationalSave,
         listViewMode,
         setListViewMode,
+        highlightedTemplateId,
         handleCreateNew,
         handleSelectBlank,
         handleSelectPreset,

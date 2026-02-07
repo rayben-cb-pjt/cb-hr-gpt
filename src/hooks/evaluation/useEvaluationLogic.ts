@@ -32,12 +32,20 @@ export const useEvaluationLogic = () => {
 
     const { createCampaign } = useFirestoreEvaluation();
 
+    const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
     const handleLaunchEvaluation = useCallback(
         async (data: { campaign: any; assignments: any[] }) => {
             try {
-                await createCampaign(data.campaign, data.assignments);
+                const newCampaignId = await createCampaign(data.campaign, data.assignments);
                 setIsModalOpen(false);
                 await evaluationData.refreshEvaluations();
+
+                if (newCampaignId) {
+                    setHighlightedId(newCampaignId);
+                    // Keep highlight long enough for the user to notice and use the CTA.
+                    setTimeout(() => setHighlightedId(null), 6000);
+                }
             } catch (error) {
                 console.error('Campaign creation failed', error);
                 // Error handling is done inside useFirestoreEvaluation
@@ -67,8 +75,18 @@ export const useEvaluationLogic = () => {
             targetEvaluation?.templateSnapshot ||
             evaluationData.templates.find((t) => t.type === targetEvaluation?.type) ||
             evaluationData.templates[0];
-        return { targetEvaluation, targetTemplate };
-    }, [executingEvaluationId, evaluationData.normalizedEvaluations, evaluationData.templates]);
+
+        // Find overrides from campaign
+        const campaign = evaluationData.campaigns.find((c: any) => c.id === targetEvaluation?.campaignId);
+        const targetOverrides = campaign?.targetOverrides?.[targetEvaluation?.subjectId || ''] || undefined;
+
+        return { targetEvaluation, targetTemplate, targetOverrides };
+    }, [
+        executingEvaluationId,
+        evaluationData.normalizedEvaluations,
+        evaluationData.templates,
+        evaluationData.campaigns,
+    ]);
 
     return {
         isAdmin,
@@ -98,6 +116,7 @@ export const useEvaluationLogic = () => {
         confirmCancelExecution,
         evaluationData,
         executionViewData,
+        highlightedId,
     };
 };
 

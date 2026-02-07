@@ -29,6 +29,7 @@ interface LibraryContentProps {
     toggleSelectItem: (id: string | number) => void;
     onSeedMockData?: (() => Promise<void>) | undefined;
     handleDeleteTemplate: (id: string | number, name: string) => void;
+    highlightedTemplateId: string | number | null;
 }
 
 export const LibraryContent = memo((props: LibraryContentProps) => {
@@ -54,6 +55,7 @@ export const LibraryContent = memo((props: LibraryContentProps) => {
         toggleSelectItem,
         onSeedMockData,
         handleDeleteTemplate,
+        highlightedTemplateId,
     } = props;
 
     if (isLoading) {
@@ -115,6 +117,7 @@ export const LibraryContent = memo((props: LibraryContentProps) => {
             selectedIds={selectedIds}
             onToggleSelect={toggleSelectItem}
             onDelete={handleDeleteTemplate}
+            highlightedTemplateId={highlightedTemplateId}
         />
     ) : (
         <TemplateListView
@@ -130,6 +133,7 @@ export const LibraryContent = memo((props: LibraryContentProps) => {
             selectedIds={selectedIds}
             onToggleSelect={toggleSelectItem}
             onDelete={handleDeleteTemplate}
+            highlightedTemplateId={highlightedTemplateId}
         />
     );
 });

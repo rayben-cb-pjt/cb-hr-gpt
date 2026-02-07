@@ -42,6 +42,7 @@ const LibraryViews: React.FC<LibraryLogic> = memo((props) => {
         handleBatchExportAction,
         listViewMode,
         setListViewMode,
+        highlightedTemplateId,
         sortField,
         setSortField,
         sortOrder,
@@ -127,6 +128,7 @@ const LibraryViews: React.FC<LibraryLogic> = memo((props) => {
                     handleLaunch={handleLaunch}
                     toggleSelectItem={toggleSelectItem}
                     selectedIds={selectedIds}
+                    highlightedTemplateId={highlightedTemplateId}
                     onCreateTemplate={handleCreateNew}
                 />
             )}

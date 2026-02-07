@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { CaretRight, Check } from '@phosphor-icons/react';
-import React, { memo, useCallback, useEffect, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { ProgressBar } from '../../components/feedback/Progress';
 import { Evaluation, EvaluationItem as EvaluationItemType, EvaluationTemplate } from '../../constants';
 import { calculateKpiScore } from './utils/kpiScoring';
@@ -17,6 +17,7 @@ interface EvaluationExecutionProps {
     template: EvaluationTemplate;
     onSave: (executionResult: EvaluationExecutionResult) => void;
     onCancel: () => void;
+    targetOverrides?: Record<number, number>;
 }
 
 interface ItemScoreState {
@@ -32,9 +33,21 @@ interface EvaluationHeaderProps {
     totalScore: number;
     answers: Record<number, ItemScoreState>;
     template: EvaluationTemplate;
+    estimatedMinutes: number;
+    remainingMinutes: number;
+    autosaveMessage: string;
 }
 
-const EvaluationHeader = memo(({ evaluation, totalScore, answers, template }: EvaluationHeaderProps) => {
+const EvaluationHeader = memo(
+    ({
+        evaluation,
+        totalScore,
+        answers,
+        template,
+        estimatedMinutes,
+        remainingMinutes,
+        autosaveMessage,
+    }: EvaluationHeaderProps) => {
     const completedCount = Object.values(answers).filter((a) => a.score > 0).length;
     const totalItems = template.items?.length || 0;
     const progressPercent = totalItems > 0 ? Math.min(100, (completedCount / totalItems) * 100) : 0;
@@ -74,10 +87,17 @@ const EvaluationHeader = memo(({ evaluation, totalScore, answers, template }: Ev
                     </span>
                 </div>
                 <ProgressBar progress={progressPercent} size="md" color="primary" showPercentage={false} />
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mt-2">
+                    <span>
+                        예상 소요 {estimatedMinutes}분 · 남은 시간 약 {remainingMinutes}분
+                    </span>
+                    <span>{autosaveMessage}</span>
+                </div>
             </div>
         </div>
     );
-});
+}
+);
 EvaluationHeader.displayName = 'EvaluationHeader';
 
 interface ScoringOptionsProps {
@@ -343,19 +363,71 @@ const EvaluationItem = memo(
 );
 EvaluationItem.displayName = 'EvaluationItem';
 
-const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({ evaluation, template, onSave, onCancel }) => {
+const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({
+    evaluation,
+    template,
+    onSave,
+    onCancel,
+    targetOverrides,
+}) => {
     const [answers, setAnswers] = useState<Record<number, ItemScoreState>>({});
     const [totalScore, setTotalScore] = useState(0);
+    const [isReviewMode, setIsReviewMode] = useState(false);
+    const [autosaveMessage, setAutosaveMessage] = useState('임시저장 대기 중');
 
     useEffect(() => {
-        if (Object.keys(answers).length === 0 && template.items) {
-            const initialAnswers: Record<number, ItemScoreState> = {};
-            template.items.forEach((item) => {
-                initialAnswers[item.id] = { itemId: item.id, score: 0, grade: undefined, comment: '' };
-            });
-            setAnswers(initialAnswers);
+        if (!template.items) return;
+        const draftKey = `evaluation-draft:${evaluation.id}`;
+        const initialAnswers: Record<number, ItemScoreState> = {};
+
+        template.items.forEach((item) => {
+            const kpiScore =
+                item.details?.kpiMode === 'targetActual' && targetOverrides?.[item.id] !== undefined
+                    ? {
+                          target: targetOverrides[item.id],
+                          actual: 0,
+                          ratio: 0,
+                          autoScore: 0,
+                      }
+                    : undefined;
+
+            initialAnswers[item.id] = {
+                itemId: item.id,
+                score: 0,
+                grade: undefined,
+                comment: '',
+                ...(kpiScore ? { kpi: kpiScore } : {}),
+            };
+        });
+
+        try {
+            const saved = localStorage.getItem(draftKey);
+            if (saved) {
+                const parsed = JSON.parse(saved) as {
+                    answers?: Record<number, ItemScoreState>;
+                    updatedAt?: string;
+                };
+                if (parsed.answers && typeof parsed.answers === 'object') {
+                    Object.entries(parsed.answers).forEach(([itemId, savedAnswer]) => {
+                        const numericItemId = Number(itemId);
+                        if (initialAnswers[numericItemId]) {
+                            initialAnswers[numericItemId] = {
+                                ...initialAnswers[numericItemId],
+                                ...savedAnswer,
+                                itemId: numericItemId,
+                            };
+                        }
+                    });
+                    setAutosaveMessage('임시저장본을 불러왔습니다.');
+                }
+            }
+        } catch (error) {
+            console.warn('Failed to load evaluation draft', error);
         }
-    }, [template.items, answers]);
+
+        setAnswers(initialAnswers);
+        setIsReviewMode(false);
+    }, [evaluation.id, template.items, targetOverrides]);
 
     useEffect(() => {
         if (!template.items?.length) return;
@@ -396,6 +468,27 @@ const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({ evaluation, t
         setTotalScore(Math.round(totalScore * 10) / 10);
     }, [answers, template.items, evaluation.scoringRule]);
 
+    useEffect(() => {
+        const draftKey = `evaluation-draft:${evaluation.id}`;
+        const timer = window.setTimeout(() => {
+            try {
+                localStorage.setItem(
+                    draftKey,
+                    JSON.stringify({
+                        answers,
+                        updatedAt: new Date().toISOString(),
+                    })
+                );
+                setAutosaveMessage(`임시저장됨 (${new Date().toLocaleTimeString('ko-KR')})`);
+            } catch (error) {
+                console.warn('Failed to persist evaluation draft', error);
+                setAutosaveMessage('임시저장 실패');
+            }
+        }, 250);
+
+        return () => window.clearTimeout(timer);
+    }, [answers, evaluation.id]);
+
     const handleScoreChange = useCallback(
         (itemId: number, score: number, grade?: string) =>
             setAnswers((prev) => ({ ...prev, [itemId]: { ...prev[itemId], itemId, score, grade } })),
@@ -434,19 +527,59 @@ const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({ evaluation, t
     );
 
     const handleSaveEvaluation = useCallback(
-        () =>
+        () => {
+            localStorage.removeItem(`evaluation-draft:${evaluation.id}`);
             onSave({
                 evaluationId: evaluation.id,
                 answers: Object.values(answers),
                 totalScore,
                 completedAt: new Date().toISOString(),
-            }),
+            });
+        },
         [evaluation.id, answers, totalScore, onSave]
     );
 
+    const totalItems = template.items?.length || 0;
+    const completedCount = useMemo(
+        () => Object.values(answers).filter((answer) => answer.score > 0).length,
+        [answers]
+    );
+    const unansweredItems = useMemo(
+        () => template.items?.filter((item) => (answers[item.id]?.score ?? 0) === 0) || [],
+        [answers, template.items]
+    );
+    const lowScoreItems = useMemo(
+        () => template.items?.filter((item) => (answers[item.id]?.score ?? 0) > 0 && (answers[item.id]?.score ?? 0) <= 60) || [],
+        [answers, template.items]
+    );
+    const emptyCommentItems = useMemo(
+        () =>
+            template.items?.filter((item) => {
+                const score = answers[item.id]?.score ?? 0;
+                if (score === 0) return false;
+                return !(answers[item.id]?.comment || '').trim();
+            }) || [],
+        [answers, template.items]
+    );
+    const estimatedMinutes = useMemo(() => Math.max(3, Math.ceil(totalItems * 1.5)), [totalItems]);
+    const remainingMinutes = useMemo(() => {
+        if (totalItems === 0) return estimatedMinutes;
+        const progress = completedCount / totalItems;
+        return Math.max(0, Math.ceil((1 - progress) * estimatedMinutes));
+    }, [completedCount, estimatedMinutes, totalItems]);
+    const canFinalize = unansweredItems.length === 0;
+
     return (
         <div className="max-w-4xl mx-auto space-y-4 pb-20">
-            <EvaluationHeader evaluation={evaluation} totalScore={totalScore} answers={answers} template={template} />
+            <EvaluationHeader
+                evaluation={evaluation}
+                totalScore={totalScore}
+                answers={answers}
+                template={template}
+                estimatedMinutes={estimatedMinutes}
+                remainingMinutes={remainingMinutes}
+                autosaveMessage={autosaveMessage}
+            />
 
             <div className="flex items-center gap-4 my-8">
                 <div className="h-px bg-slate-200 flex-1"></div>
@@ -471,18 +604,41 @@ const EvaluationExecution: React.FC<EvaluationExecutionProps> = ({ evaluation, t
                 ))}
             </div>
 
+            {isReviewMode && (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                    <h3 className="text-base font-bold text-slate-900 mb-3">제출 전 최종 검토</h3>
+                    <ul className="space-y-2 text-sm text-slate-700">
+                        <li className={unansweredItems.length > 0 ? 'text-rose-600 font-medium' : ''}>
+                            미응답 항목: {unansweredItems.length}개
+                        </li>
+                        <li>저점수 항목(60점 이하): {lowScoreItems.length}개</li>
+                        <li>코멘트 미입력 항목: {emptyCommentItems.length}개</li>
+                    </ul>
+                    {unansweredItems.length > 0 && (
+                        <p className="mt-3 text-xs text-rose-600">미응답 항목을 모두 입력해야 제출할 수 있습니다.</p>
+                    )}
+                    <button
+                        type="button"
+                        onClick={() => setIsReviewMode(false)}
+                        className="mt-4 text-xs font-medium text-slate-500 hover:text-slate-700 underline underline-offset-2"
+                    >
+                        수정하러 돌아가기
+                    </button>
+                </div>
+            )}
+
             <div className="sticky bottom-6 z-20 flex justify-end gap-3 p-4 bg-white/90 backdrop-blur-lg border border-white/20 shadow-xl rounded-2xl ring-1 ring-slate-200 mt-10 max-w-4xl mx-auto">
                 <Button variant="secondary" onClick={onCancel}>
                     취소 (목록으로)
                 </Button>
                 <Button
                     variant="default"
-                    onClick={handleSaveEvaluation}
-                    disabled={Object.values(answers).some((a) => a.score === 0)}
+                    onClick={isReviewMode ? handleSaveEvaluation : () => setIsReviewMode(true)}
+                    disabled={isReviewMode && !canFinalize}
                     className="shadow-lg"
                 >
                     <Check className="w-4 h-4 mr-2" weight="bold" />
-                    평가 제출하기
+                    {isReviewMode ? '최종 제출' : '최종 검토'}
                 </Button>
             </div>
         </div>

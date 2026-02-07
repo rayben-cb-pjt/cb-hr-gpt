@@ -15,6 +15,7 @@ interface TemplateGridViewProps {
     selectedIds: Set<string | number>;
     onToggleSelect: (id: string | number) => void;
     onDelete: (id: string | number, name: string) => void;
+    highlightedTemplateId: string | number | null;
 }
 
 export const TemplateGridView = memo(
@@ -31,6 +32,7 @@ export const TemplateGridView = memo(
         selectedIds,
         onToggleSelect,
         onDelete,
+        highlightedTemplateId,
     }: TemplateGridViewProps) => {
         return (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -49,6 +51,7 @@ export const TemplateGridView = memo(
                         isSelected={selectedIds.has(template.id)}
                         onToggleSelect={onToggleSelect}
                         onDelete={onDelete}
+                        isHighlighted={highlightedTemplateId !== null && template.id === highlightedTemplateId}
                     />
                 ))}
             </div>

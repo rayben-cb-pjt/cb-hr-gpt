@@ -15,6 +15,7 @@ interface TemplateListViewProps {
     selectedIds?: Set<string | number>;
     onToggleSelect?: (id: string | number) => void;
     onDelete: (id: string | number, name: string) => void; // Added
+    highlightedTemplateId: string | number | null;
 }
 
 const TemplateListView: React.FC<TemplateListViewProps> = memo(
@@ -31,6 +32,7 @@ const TemplateListView: React.FC<TemplateListViewProps> = memo(
         selectedIds = new Set(),
         onToggleSelect,
         onDelete,
+        highlightedTemplateId,
     }) => {
         const columns = useMemo(
             () => [
@@ -78,6 +80,7 @@ const TemplateListView: React.FC<TemplateListViewProps> = memo(
                             isSelected={selectedIds.has(template.id)}
                             onToggleSelect={onToggleSelect}
                             onDelete={onDelete}
+                            isHighlighted={highlightedTemplateId !== null && template.id === highlightedTemplateId}
                         />
                     ))}
                 </div>

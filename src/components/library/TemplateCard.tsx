@@ -1,5 +1,5 @@
 import { Gear, GraduationCap, IconProps, Medal, UserCheck, Users } from '@phosphor-icons/react';
-import React, { memo, useMemo } from 'react';
+import React, { memo, useEffect, useMemo, useRef } from 'react';
 import { EvaluationTemplate } from '../../constants';
 import { HighlightedText } from '../common/HighlightedText';
 import { TemplateCardActions } from './TemplateCardActions';
@@ -19,6 +19,7 @@ interface TemplateCardProps {
     isSelected?: boolean;
     onToggleSelect?: (id: string | number) => void;
     searchTerm?: string;
+    isHighlighted?: boolean;
 }
 
 const CATEGORY_ICONS: Record<string, React.ElementType<IconProps>> = {
@@ -97,6 +98,7 @@ export const TemplateCard = memo((props: TemplateCardProps) => {
         onToggleSelect,
         searchTerm = '',
         onDelete,
+        isHighlighted = false,
     } = props;
 
     const { style, Icon, itemCount, versionLabel, tags, isArchived, handleClick, handleKeyDown } =
@@ -104,10 +106,16 @@ export const TemplateCard = memo((props: TemplateCardProps) => {
 
     const cardClassName = `bg-card rounded-xl shadow-sm hover:shadow-lg transition-all flex flex-col group relative ${
         isArchived ? 'opacity-60' : ''
-    } ${isSelected ? 'ring-2 ring-primary' : ''}`;
+    } ${isSelected ? 'ring-2 ring-primary' : ''} ${isHighlighted ? 'ring-2 ring-yellow-300 bg-yellow-50/40' : ''}`;
+    const cardRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        if (!isHighlighted || !cardRef.current) return;
+        cardRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, [isHighlighted]);
 
     return (
-        <div className={cardClassName}>
+        <div ref={cardRef} className={cardClassName}>
             <div className="p-6 flex-grow flex flex-col">
                 <div className="flex items-start justify-between relative z-10">
                     <div className="flex items-center gap-3">
@@ -170,6 +178,20 @@ export const TemplateCard = memo((props: TemplateCardProps) => {
                                 {tag}
                             </span>
                         ))}
+                    </div>
+                )}
+                {isHighlighted && !isArchived && (
+                    <div className="mt-4">
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onLaunch(template.id);
+                            }}
+                            className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-primary/90"
+                        >
+                            바로 평가 시작
+                        </button>
                     </div>
                 )}
             </div>

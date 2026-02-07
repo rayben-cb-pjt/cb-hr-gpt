@@ -54,6 +54,7 @@ interface LibraryListModeProps {
     setPreviewTemplate: (template: EvaluationTemplate | null) => void;
     toggleSelectItem: (id: string | number) => void;
     selectedIds: Set<string | number>;
+    highlightedTemplateId: string | number | null;
 
     onCreateTemplate: () => void;
     handleLaunch: (id: string | number) => void;
@@ -98,6 +99,7 @@ export const LibraryListMode = memo((props: LibraryListModeProps) => {
                 toggleSelectItem={props.toggleSelectItem}
                 onSeedMockData={props.seedMockData}
                 handleDeleteTemplate={props.handleDeleteTemplate}
+                highlightedTemplateId={props.highlightedTemplateId}
             />
         </>
     );
